@@ -63,11 +63,14 @@ Fonte única dos valores de design; **sempre use esses tokens** em vez de valore
 
 ### Módulo Japonês (port do learnJP)
 
-- Lógica e dados em `src/modules/japanese/`: `data/` (grupos de hiragana e palavras, em TS), `game/` (`deck.ts`, `pools.ts`, `answers.ts` puros; `reducer.ts` + `GameProvider`/`gameContext.ts` com `useReducer` + Context; o provider envolve as rotas em `AppRoutes`).
-- Telas em `src/pages/Japanese/<Nome>/` (uma pasta por componente, como em `components/`), uma rota por tela (`japanesePaths` em `navigation/pages.ts`): módulos → letras/palavras → configuração (modo livre) ou aleatório → partida (`/practice/game`) → resultado. `/game` e `/result` sem sessão redirecionam para os módulos; as telas iniciais de Letras e Palavras limpam a sessão ao montar.
+- Lógica e dados em `src/modules/japanese/`: `data/` (grupos de hiragana e palavras, em TS), `game/` (`deck.ts`, `pools.ts`, `answers.ts` puros; `reducer.ts` + `GameProvider`/`gameContext.ts` com `useReducer` + Context; o provider envolve as rotas em `AppRoutes`) e `learning/` (catálogo de cartões, fila diária, persistência local e agendamento FSRS com `ts-fsrs`).
+- Telas em `src/pages/Japanese/<Nome>/` (uma pasta por componente, como em `components/`), uma rota por tela (`japanesePaths` em `navigation/pages.ts`): painel → revisão diária (`/practice/review`) ou treino livre de letras/palavras → partida → resultado. A revisão e a partida são imersivas; sessões de treino livre sem estado redirecionam aos módulos.
+- A tela inicial do módulo mostra revisões vencidas, novos cartões, cartões acompanhados, revisões de hoje e precisão dos últimos 7 dias. A revisão diária mistura itens vencidos com até 5 hiraganas e 5 cartões de vocabulário novos por dia. As modalidades de leitura e significado de uma palavra têm cartões SRS separados.
+- `ts-fsrs` agenda cada cartão e cada avaliação salva o novo estado e um evento de revisão. A sessão de revisão permanece em memória; o progresso fica em `localStorage` na chave `ultrahub-japanese-progress`.
+- `ts-fsrs` v6 exige Node.js 24 ou superior; o requisito também está declarado em `package.json`.
 - Componentes genéricos criados para o jogo: `CardGrid` (grade de cartões), `ChoiceButton` (alternativa selecionável ou quadradinho de navegação), `ActionCard` (link, botão ou estático), `ToggleChip`, `Slider`, `ConfirmDialog` (`@radix-ui/react-alert-dialog`), `BackLink`; `Input` ganhou `success`.
 - O fluxo completo é testado em `src/pages/Japanese/JapaneseGame/JapaneseGame.stories.tsx` (o play lê o card na tela e responde pelo dataset).
-- A pasta `learnJP/` continua só como referência; só `localStorage` é permitido (o jogo não persiste nada além do tema).
+- A pasta `learnJP/` continua só como referência; sessões de partida não são persistidas. Até existir backend, o progresso de aprendizagem e o tema usam somente `localStorage`.
 
 ### Módulo Heurísticas de Nielsen (port do heuristicasNielsen)
 

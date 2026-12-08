@@ -5,6 +5,7 @@ export type WordMode = 'sound' | 'meaning'
 export interface Word {
   japanese: string
   romanization: string
+  readingKana?: string
   meaning: string
   type: WordType
   acceptedAnswers: Record<WordMode, string[]>

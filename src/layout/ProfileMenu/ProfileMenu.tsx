@@ -1,4 +1,5 @@
 import { Avatar, Button, Popover, PopoverContent, PopoverTrigger, Typography } from '../../components'
+import { useNavigate } from 'react-router'
 import styles from './ProfileMenu.module.css'
 
 export interface UserInfo {
@@ -12,6 +13,13 @@ export interface ProfileMenuProps {
 }
 
 export function ProfileMenu({ user, onViewProfile }: ProfileMenuProps) {
+  const navigate = useNavigate()
+
+  const viewProfile = () => {
+    if (onViewProfile) onViewProfile()
+    else navigate('/profile')
+  }
+
   return (
     <Popover>
       <PopoverTrigger asChild>
@@ -26,7 +34,7 @@ export function ProfileMenu({ user, onViewProfile }: ProfileMenuProps) {
             {user.name}
           </Typography>
         </div>
-        <Button variant="soft" fullWidth onClick={onViewProfile}>
+        <Button variant="soft" fullWidth onClick={viewProfile}>
           Ver perfil
         </Button>
       </PopoverContent>

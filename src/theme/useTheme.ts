@@ -25,6 +25,12 @@ export function useTheme() {
     applyMode(mode)
   }, [mode])
 
+  useEffect(() => {
+    const syncMode = () => setModeState(readStoredMode())
+    window.addEventListener('ultrahub-theme-change', syncMode)
+    return () => window.removeEventListener('ultrahub-theme-change', syncMode)
+  }, [])
+
   const setMode = (next: ThemeMode) => {
     try {
       if (next === 'system') localStorage.removeItem(THEME_STORAGE_KEY)
@@ -33,6 +39,7 @@ export function useTheme() {
       /* storage unavailable: the choice only lasts for this session */
     }
     setModeState(next)
+    window.dispatchEvent(new Event('ultrahub-theme-change'))
   }
 
   return { mode, setMode }

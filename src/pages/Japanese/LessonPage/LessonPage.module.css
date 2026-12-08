@@ -1,0 +1,585 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: min(100%, 116rem);
+  margin: 0 auto;
+}
+
+.breadcrumb,
+.heading,
+.headingCopy,
+.eyebrow,
+.sectionHeading,
+.storyActions,
+.inputNote,
+.wordRow,
+.wordMain,
+.wordDefinition,
+.wordActions,
+.wordDetails,
+.wordDetailsHeading,
+.wordContextExample,
+.wordKanjiNotes,
+.wordKanjiNote,
+.wordKanjiHeading,
+.wordDetailsBlock,
+.wordReviewAction,
+.grammarExampleActions,
+.recallHeading,
+.example,
+.components,
+.lessonSequence,
+.lessonFooter,
+.kanjiHeading {
+  display: flex;
+}
+
+.breadcrumb {
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.breadcrumb button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-blue-solid);
+  font: inherit;
+  cursor: pointer;
+}
+
+.heading {
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.headingCopy {
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.eyebrow {
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.mainGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(21rem, 0.88fr);
+  align-items: start;
+  gap: var(--space-4);
+}
+
+.leftColumn,
+.rightColumn {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.sectionHeading {
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.grammarExampleActions {
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.sectionHeading > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.passage {
+  margin-block: var(--space-2);
+  font-size: clamp(2rem, 3.2vw, 3.2rem);
+  font-weight: 500;
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+  white-space: pre-line;
+}
+
+.knownKana {
+  border-radius: var(--radius-sm);
+  background: var(--color-blue-soft);
+  color: var(--color-blue-solid);
+  text-decoration: underline;
+  text-decoration-color: var(--color-blue-solid);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.12em;
+}
+
+.kanaGuide {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-blue-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-alt);
+}
+
+.kanaGuideHeader,
+.kanaGuideWord {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.kanaGuideExample {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.kanaGuideLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.kanaLegendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.kanaLegendKnown,
+.kanaLegendNew {
+  display: inline-grid;
+  width: 1.5rem;
+  height: 1.5rem;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-md);
+  line-height: 1;
+}
+
+.kanaLegendKnown {
+  background: var(--color-blue-soft);
+  color: var(--color-blue-solid);
+  text-decoration: underline;
+  text-decoration-color: var(--color-blue-solid);
+  text-underline-offset: 0.12em;
+}
+
+.kanaLegendNew {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+}
+
+.lessonSequence {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.lessonSequence span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.lessonSequence b {
+  display: inline-grid;
+  width: 1.5rem;
+  height: 1.5rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-blue-soft);
+  color: var(--color-blue-solid);
+}
+
+.storyActions {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.translation {
+  padding: var(--space-3);
+  border-left: 3px solid var(--color-blue-solid);
+  background: var(--color-blue-soft);
+}
+
+.inputNote {
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+.inputNote svg {
+  flex: 0 0 auto;
+  color: var(--color-blue-solid);
+}
+
+.vocabulary {
+  display: flex;
+  flex-direction: column;
+}
+
+.wordRow {
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.wordRow:last-child {
+  border-bottom: 0;
+}
+
+.wordMain,
+.wordDefinition {
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.wordMain {
+  flex: 0 0 8rem;
+}
+
+.wordDefinition {
+  flex: 1;
+}
+
+.wordActions {
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.wordDetails {
+  flex: 1 1 100%;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--color-blue-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-alt);
+}
+
+.wordDetailsHeading,
+.wordDetailsBlock {
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.wordDetailsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.wordDetailsBlock p,
+.wordContextExample p,
+.wordKanjiNote p {
+  margin: 0;
+}
+
+.wordContextExample {
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.wordContextExample > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.wordKanjiNotes {
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.wordKanjiNote {
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-left: 3px solid var(--color-blue-solid);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+.wordKanjiHeading {
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.wordKanjiHeading > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.wordKanjiCharacter {
+  color: var(--color-blue-solid);
+  font-size: var(--font-size-2xl);
+  line-height: 1;
+}
+
+.wordReviewAction {
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.wordReviewAction > p {
+  flex: 1 1 16rem;
+}
+
+.savedIcon {
+  flex: 0 0 auto;
+  color: var(--color-green-solid);
+}
+
+.recallHeading {
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.options > button {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.recallFeedback {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.example {
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-alt);
+}
+
+.example p {
+  margin: 0;
+}
+
+.grammarExamples {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.buildSentence {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+}
+
+.criteria {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.kanjiFocus {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+}
+
+.kanjiFocus > p {
+  margin: 0;
+}
+
+.kanjiHeading {
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.kanjiHeading > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.kanjiCharacter {
+  color: var(--color-blue-solid);
+  font-size: 3.5rem;
+  line-height: 1;
+}
+
+.lessonFooter {
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-2);
+}
+
+.kanjiCharacter {
+  color: var(--color-blue-solid);
+  font-size: 4.8rem;
+  line-height: 1;
+}
+
+.components {
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-alt);
+}
+
+.components > span[lang='ja'] {
+  color: var(--color-text);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+}
+
+@media (max-width: 1024px) {
+  .mainGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rightColumn {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .rightColumn > .card:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 700px) {
+  .heading,
+  .sectionHeading {
+    align-items: flex-start;
+  }
+
+  .kanaGuideExample {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .heading {
+    flex-direction: column;
+  }
+
+  .heading > button {
+    align-self: flex-start;
+  }
+
+  .rightColumn {
+    display: flex;
+  }
+
+  .passage {
+    font-size: clamp(1.8rem, 8vw, 2.5rem);
+  }
+
+  .wordRow {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .wordMain {
+    flex: 0 0 7rem;
+  }
+
+  .wordDefinition {
+    flex: 1 1 10rem;
+  }
+
+  .wordActions {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .wordDetailsGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wordContextExample {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .recallHeading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .lessonSequence {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .lessonFooter {
+    align-items: stretch;
+    flex-direction: column-reverse;
+  }
+
+  .lessonFooter > button {
+    width: 100%;
+  }
+}

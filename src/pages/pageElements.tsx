@@ -9,6 +9,11 @@ import { HeuristicsPage } from './Heuristics/HeuristicsPage/HeuristicsPage'
 import { HeuristicsPracticePage } from './Heuristics/HeuristicsPracticePage/HeuristicsPracticePage'
 import { HeuristicsResultPage } from './Heuristics/HeuristicsResultPage/HeuristicsResultPage'
 import { JapanesePage } from './Japanese/JapanesePage/JapanesePage'
+import { CoursePage } from './Japanese/CoursePage/CoursePage'
+import { LessonPage } from './Japanese/LessonPage/LessonPage'
+import { UnitCheckpointPage } from './Japanese/CheckpointPage/UnitCheckpointPage'
+import { StatisticsPage } from './Japanese/StatisticsPage/StatisticsPage'
+import { ProfileSettingsPage } from './ProfileSettingsPage/ProfileSettingsPage'
 import { GamePage } from './Japanese/GamePage/GamePage'
 import { JapanesePracticePage } from './Japanese/JapanesePracticePage/JapanesePracticePage'
 import { LettersConfigPage } from './Japanese/LettersConfigPage/LettersConfigPage'
@@ -16,6 +21,7 @@ import { LettersHomePage } from './Japanese/LettersHomePage/LettersHomePage'
 import { ResultPage } from './Japanese/ResultPage/ResultPage'
 import { WordsConfigPage } from './Japanese/WordsConfigPage/WordsConfigPage'
 import { WordsHomePage } from './Japanese/WordsHomePage/WordsHomePage'
+import { ReviewPage } from './Japanese/ReviewPage/ReviewPage'
 import { PlaceholderPage } from './PlaceholderPage'
 import { PromptingGamePage } from './Prompting/PromptingGamePage/PromptingGamePage'
 import { PromptingPage } from './Prompting/PromptingPage/PromptingPage'
@@ -40,13 +46,19 @@ export const pageElements: Record<string, ReactElement> = {
   'prompting-game': <PromptingGamePage />,
   'prompting-result': <PromptingResultPage />,
   japanese: <JapanesePage />,
+  'japanese-course': <CoursePage />,
+  'japanese-lesson': <LessonPage />,
+  'japanese-checkpoint': <UnitCheckpointPage />,
+  'japanese-statistics': <StatisticsPage />,
   'japanese-practice': <JapanesePracticePage />,
   'japanese-letters': <LettersHomePage />,
   'japanese-letters-config': <LettersConfigPage />,
   'japanese-words': <WordsHomePage />,
   'japanese-words-config': <WordsConfigPage />,
+  'japanese-review': <ReviewPage />,
   'japanese-game': <GamePage />,
   'japanese-result': <ResultPage />,
+  profile: <ProfileSettingsPage />,
 }
 
 export const placeholderElement = <PlaceholderPage />

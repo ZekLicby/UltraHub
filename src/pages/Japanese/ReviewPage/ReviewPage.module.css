@@ -1,0 +1,237 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: min(100%, 80rem);
+  margin: 0 auto;
+}
+
+.pageHeading,
+.top,
+.cardHeading,
+.meaningRow,
+.example,
+.gradingHeading,
+.srsNote {
+  display: flex;
+}
+
+.pageHeading,
+.cardHeading {
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.pageHeading > div {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.top {
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.progress {
+  flex: 1;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: min(100%, 58rem);
+  margin: var(--space-2) auto 0;
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.prompt {
+  display: flex;
+  min-height: 18rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-alt);
+  text-align: center;
+}
+
+.promptText {
+  margin: 0;
+  font-size: clamp(3.2rem, 10vw, 5.6rem);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.revealButton {
+  align-self: center;
+  min-width: min(100%, 25rem);
+}
+
+.answerForm {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+
+.answerForm > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.skipAnswer {
+  align-self: center;
+}
+
+.revealed,
+.grading,
+.selfAssessment,
+.gradedState {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.selfAssessment {
+  gap: var(--space-2);
+}
+
+.revealed {
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-alt);
+}
+
+.meaningRow {
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.example {
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+.example p {
+  margin: 0;
+}
+
+.gradingHeading {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.gradeButtons,
+.summaryActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.gradeButtons > button {
+  display: flex;
+  flex: 1 1 8rem;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-height: 5.2rem;
+}
+
+.gradeLabel {
+  font-weight: 600;
+}
+
+.gradeDetail {
+  font-size: var(--font-size-xs);
+  font-weight: 400;
+}
+
+.srsNote {
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  color: var(--color-text-subtle);
+  text-align: center;
+}
+
+.srsNote svg {
+  flex: 0 0 auto;
+}
+
+.summary {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--space-4);
+  width: min(100%, 56rem);
+  margin: var(--space-5) auto;
+}
+
+@media (max-width: 700px) {
+  .pageHeading,
+  .cardHeading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .pageHeading > p {
+    display: none;
+  }
+
+  .top {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .panel {
+    margin-top: 0;
+    padding: var(--space-3);
+  }
+
+  .prompt {
+    min-height: 15rem;
+    padding: var(--space-3);
+  }
+
+  .answerForm {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .answerForm > div,
+  .answerForm > button {
+    width: 100%;
+  }
+
+  .answerForm > button {
+    min-width: 0;
+  }
+
+  .gradeButtons > button,
+  .summaryActions > button {
+    flex: 1 1 calc(50% - var(--space-2));
+  }
+
+  .meaningRow {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+}

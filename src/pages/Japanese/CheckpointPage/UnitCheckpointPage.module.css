@@ -1,0 +1,166 @@
+.page {
+  display: flex;
+  width: min(100%, 72rem);
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0 auto;
+}
+
+.breadcrumb,
+.heading,
+.headingCopy,
+.overview,
+.questions,
+.question,
+.questionHeader,
+.summary,
+.summaryHeading,
+.skillResults,
+.recommendations,
+.recommendationRow,
+.footer,
+.previousAttempt {
+  display: flex;
+}
+
+.breadcrumb {
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+.heading {
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.headingCopy,
+.overview,
+.questions,
+.question,
+.summary,
+.recommendations {
+  flex-direction: column;
+}
+
+.headingCopy,
+.overview,
+.question,
+.summary,
+.recommendations {
+  gap: var(--space-3);
+}
+
+.headingCopy {
+  max-width: 48rem;
+}
+
+.overview {
+  flex: 0 1 20rem;
+  min-width: 14rem;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.questions {
+  gap: var(--space-3);
+}
+
+.question {
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.questionHeader,
+.recommendationRow {
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.options > button {
+  justify-content: flex-start;
+  min-height: 2.75rem;
+  text-align: left;
+}
+
+.summary {
+  padding: var(--space-4);
+  border: 1px solid var(--color-blue-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-blue-soft);
+}
+
+.summaryHeading {
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.summaryHeading > svg {
+  flex: 0 0 auto;
+  color: var(--color-blue-solid);
+}
+
+.skillResults {
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.recommendationRow {
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+}
+
+.recommendationRow > div:first-child {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.footer {
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+}
+
+.previousAttempt {
+  align-items: flex-start;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+.previousAttempt > svg {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 700px) {
+  .heading,
+  .footer,
+  .recommendationRow {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .overview {
+    width: 100%;
+  }
+
+  .recommendationRow > button,
+  .footer > button {
+    width: 100%;
+  }
+}

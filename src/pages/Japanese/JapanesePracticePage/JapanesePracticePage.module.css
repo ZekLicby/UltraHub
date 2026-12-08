@@ -11,8 +11,114 @@
   gap: var(--space-2);
 }
 
+.introTitle,
+.sectionHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.introTitle > div,
+.sectionHeading > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.activityLayout {
+  display: grid;
+  grid-template-columns: minmax(15rem, 20rem) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-4);
+}
+
+.activityNav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.activityTab {
+  justify-content: flex-start;
+  min-height: 5.6rem;
+  text-align: left;
+}
+
+.activityTabCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+
+.activityTabCopy > span:last-child {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: 400;
+}
+
+.activityContent {
+  min-width: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.freePractice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-2);
+}
+
 .section {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+}
+
+@media (max-width: 1024px) {
+  .activityLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .activityNav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .activityTab {
+    min-height: 5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .introTitle,
+  .sectionHeading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .activityNav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .activityTab {
+    min-height: 5.6rem;
+    padding-inline: var(--space-2);
+  }
+
+  .activityTabCopy > span:last-child {
+    display: none;
+  }
+
+  .activityContent {
+    padding: var(--space-3);
+  }
 }

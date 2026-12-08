@@ -23,3 +23,18 @@ body {
     font-size: 1.6rem;
   }
 }
+
+:root[data-high-contrast='true'] {
+  --color-border: var(--color-border-strong);
+  --color-text-muted: var(--color-text);
+  --color-text-subtle: var(--color-text-muted);
+}
+
+:root[data-reduced-motion='true'] *,
+:root[data-reduced-motion='true'] *::before,
+:root[data-reduced-motion='true'] *::after {
+  scroll-behavior: auto !important;
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}

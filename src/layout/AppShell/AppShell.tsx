@@ -1,6 +1,7 @@
 import { useEffect, useState, type CSSProperties } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import { useMediaQuery } from '../../hooks/useMediaQuery'
+import { applyJapanesePreferences, readJapanesePreferences } from '../../modules/japanese/learning/preferences'
 import type { NotificationItem } from '../../mocks/notifications'
 import { findPageByPath, notFoundPage, type NavigationGroup } from '../../navigation/pages'
 import { mediaQueries } from '../../tokens'
@@ -24,13 +25,17 @@ export function AppShell({ groups, notifications, user }: AppShellProps) {
   const page = findPageByPath(pathname) ?? notFoundPage
 
   useEffect(() => {
+    applyJapanesePreferences(readJapanesePreferences())
+  }, [])
+
+  useEffect(() => {
     if (!page.immersive) exitFullscreen()
   }, [page.immersive])
 
   if (page.immersive) {
     return (
       <main className={styles.immersive}>
-        <Outlet />
+        <Outlet context={{ user }} />
       </main>
     )
   }
@@ -53,7 +58,7 @@ export function AppShell({ groups, notifications, user }: AppShellProps) {
       <div className={styles.body}>
         {!compact && <Sidebar groups={groups} collapsed={collapsed} />}
         <main className={styles.content}>
-          <Outlet />
+          <Outlet context={{ user }} />
         </main>
       </div>
       {compact && <BottomNav groups={groups} />}

@@ -13,7 +13,7 @@ export const isWordCorrect = (word: Word, mode: WordMode, answer: string): boole
   matches(word.acceptedAnswers[mode], answer)
 
 export const expectedWordAnswer = (word: Word, mode: WordMode): string =>
-  mode === 'sound' ? word.romanization : word.meaning
+  mode === 'sound' ? word.readingKana ?? word.romanization : word.meaning
 
 export function formatAnswerList(answers: readonly string[]): string {
   const quoted = answers.map((answer) => `“${answer}”`)

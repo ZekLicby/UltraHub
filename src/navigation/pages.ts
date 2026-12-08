@@ -96,6 +96,12 @@ const practiceBase = '/languages/japanese/practice'
 
 export const japanesePaths = {
   practice: practiceBase,
+  course: '/languages/japanese/course/n5',
+  kanaCourse: `${practiceBase}?activity=kana&mode=course`,
+  lesson: '/languages/japanese/lesson',
+  checkpoint: '/languages/japanese/course/n5/checkpoint',
+  statistics: '/languages/japanese/statistics',
+  review: `${practiceBase}/review`,
   lettersHome: `${practiceBase}/letters`,
   lettersConfig: `${practiceBase}/letters/config`,
   wordsHome: `${practiceBase}/words`,
@@ -103,6 +109,15 @@ export const japanesePaths = {
   game: `${practiceBase}/game`,
   result: `${practiceBase}/result`,
 } as const
+
+export const profilePage: PageDefinition = {
+  id: 'profile',
+  path: '/profile',
+  label: 'Perfil e preferências',
+  icon: Pencil,
+  title: 'Perfil e preferências',
+  description: 'Personalize seu ritmo, tema e acessibilidade.',
+}
 
 const heuristicsBase = '/design/heuristics'
 
@@ -149,6 +164,11 @@ export const japanesePracticePage = detailPage(
 
 export const japaneseDetailPages: PageDefinition[] = [
   japanesePracticePage,
+  detailPage('japanese-course', japanesePaths.course, 'Trilha N5', 'Veja as unidades, objetivos e lições do curso de japonês.'),
+  detailPage('japanese-lesson', japanesePaths.lesson, 'Lição N5', 'Leia, escute e recupere o conteúdo em contexto.'),
+  detailPage('japanese-checkpoint', japanesePaths.checkpoint, 'Checkpoint N5', 'Recupere os principais conteúdos da unidade e veja o que revisar.'),
+  detailPage('japanese-statistics', japanesePaths.statistics, 'Estatísticas', 'Acompanhe seu estudo com dados registrados.'),
+  detailPage('japanese-review', japanesePaths.review, 'Revisão espaçada', 'Revise hiragana e palavras no momento certo.'),
   detailPage('japanese-letters', japanesePaths.lettersHome, 'Letras', 'Pratique hiragana, um caractere por vez.'),
   detailPage('japanese-letters-config', japanesePaths.lettersConfig, 'Letras: modo livre', 'Escolha os grupos e a quantidade de cards.'),
   detailPage('japanese-words', japanesePaths.wordsHome, 'Palavras', 'Pratique palavras simples escritas em hiragana.'),
@@ -189,6 +209,7 @@ export const notFoundPage: PageDefinition = {
 
 export const allPages: PageDefinition[] = [
   homePage,
+  profilePage,
   ...navigation.flatMap((group) => group.pages),
   ...japaneseDetailPages,
   ...heuristicsDetailPages,
