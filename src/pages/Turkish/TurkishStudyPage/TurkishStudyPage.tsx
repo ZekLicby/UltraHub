@@ -1,0 +1,21 @@
+import { useState } from 'react'
+import { BackLink, Bookcase, Box } from '../../../components'
+import { TURKISH_LEVELS } from '../../../modules/turkish/data/levels'
+import { readBookStatuses } from '../../../modules/turkish/progress/bookStatus'
+import { turkishPaths } from '../../../navigation/pages'
+import styles from './TurkishStudyPage.module.css'
+
+export function TurkishStudyPage() {
+  const [statuses] = useState(readBookStatuses)
+  const shelves = TURKISH_LEVELS.map((level) => ({
+    ...level,
+    books: level.books.map((book) => ({ ...book, to: turkishPaths.book(book.id), status: statuses[book.id] })),
+  }))
+
+  return (
+    <Box as="div" className={styles.screen}>
+      <BackLink to={turkishPaths.home}>Voltar</BackLink>
+      <Bookcase shelves={shelves} />
+    </Box>
+  )
+}

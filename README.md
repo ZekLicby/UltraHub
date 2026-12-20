@@ -10,6 +10,7 @@ Hub de módulos de estudo que roda no navegador, sem backend. Cada módulo reún
 | Tech | Prompting | Quiz para identificar tipos de prompt |
 | Design | Heurísticas de Nielsen | Jogo com situações de interface e gabarito comentado |
 | Línguas | Japonês | Trilha N5, revisão espaçada, estatísticas, prática paralela e treino de letras e palavras |
+| Línguas | Turco | Estante de estudo do nível 1 (mais níveis de exemplo para teste) com status de leitura e filtro; conteúdo dos livros e prática em breve |
 
 ## Pré-requisitos
 

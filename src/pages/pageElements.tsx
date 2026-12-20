@@ -1,5 +1,6 @@
 import type { ReactElement } from 'react'
 import { QUIZ_CATEGORIES } from '../modules/codeQuest/categories'
+import { TURKISH_LEVELS } from '../modules/turkish/data/levels'
 import { QuizGamePage } from './Quiz/QuizGamePage/QuizGamePage'
 import { QuizHomePage } from './Quiz/QuizHomePage/QuizHomePage'
 import { QuizPracticePage } from './Quiz/QuizPracticePage/QuizPracticePage'
@@ -27,6 +28,9 @@ import { PromptingGamePage } from './Prompting/PromptingGamePage/PromptingGamePa
 import { PromptingPage } from './Prompting/PromptingPage/PromptingPage'
 import { PromptingPracticePage } from './Prompting/PromptingPracticePage/PromptingPracticePage'
 import { PromptingResultPage } from './Prompting/PromptingResultPage/PromptingResultPage'
+import { TurkishBookPage } from './Turkish/TurkishBookPage/TurkishBookPage'
+import { TurkishPage } from './Turkish/TurkishPage/TurkishPage'
+import { TurkishStudyPage } from './Turkish/TurkishStudyPage/TurkishStudyPage'
 
 export const pageElements: Record<string, ReactElement> = {
   ...Object.fromEntries(
@@ -58,6 +62,13 @@ export const pageElements: Record<string, ReactElement> = {
   'japanese-review': <ReviewPage />,
   'japanese-game': <GamePage />,
   'japanese-result': <ResultPage />,
+  ...Object.fromEntries(
+    TURKISH_LEVELS.flatMap((level) =>
+      level.books.map((book) => [`turkish-book-${book.id}`, <TurkishBookPage key={book.id} bookId={book.id} />]),
+    ),
+  ),
+  turkish: <TurkishPage />,
+  'turkish-study': <TurkishStudyPage />,
   profile: <ProfileSettingsPage />,
 }
 
