@@ -16,7 +16,7 @@
     3px 3px 0 -1px var(--color-surface),
     3px 3px 0 0 var(--color-border-strong);
   overflow-wrap: break-word;
-  hyphens: auto;
+  hyphens: manual;
   text-decoration: none;
   transition:
     transform 220ms ease,
