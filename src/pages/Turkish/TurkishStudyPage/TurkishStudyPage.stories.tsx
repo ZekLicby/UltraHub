@@ -97,9 +97,29 @@ export const AlphabetChapterShowsItsContent: Story = {
 }
 
 export const ChaptersWithoutContentKeepThePlaceholder: Story = {
-  parameters: { initialEntries: [turkishPaths.chapter('alphabet', 'chapter-3')] },
+  parameters: { initialEntries: [turkishPaths.chapter('alphabet', 'chapter-5')] },
   play: async ({ canvas }) => {
     await expect(await canvas.findByRole('button', { name: 'Finalizar capítulo' })).toBeVisible()
     await expect(canvas.queryByText('Conteúdo em revisão')).toBeNull()
+  },
+}
+
+export const VowelsChapterClassifiesTheEightVowels: Story = {
+  parameters: { initialEntries: [turkishPaths.chapter('alphabet', 'chapter-3')] },
+  play: async ({ canvas }) => {
+    await expect(await canvas.findByText('Conteúdo em revisão')).toBeVisible()
+    await expect(canvas.getByRole('table', { name: 'Classificação das oito vogais turcas' })).toBeVisible()
+    await expect(canvas.getAllByRole('row')).toHaveLength(9)
+    await expect(canvas.getByText('Não são a mesma letra')).toBeVisible()
+  },
+}
+
+export const ConsonantsChapterHighlightsTheSpecialSounds: Story = {
+  parameters: { initialEntries: [turkishPaths.chapter('alphabet', 'chapter-4')] },
+  play: async ({ canvas }) => {
+    await expect(await canvas.findByText('Conteúdo em revisão')).toBeVisible()
+    await expect(canvas.getByRole('table', { name: 'Consoantes que merecem atenção' })).toBeVisible()
+    await expect(canvas.getAllByRole('row')).toHaveLength(7)
+    await expect(canvas.getByRole('button', { name: 'Finalizar capítulo' })).toBeVisible()
   },
 }

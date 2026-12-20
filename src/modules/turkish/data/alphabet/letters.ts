@@ -39,3 +39,21 @@ export const TURKISH_ALPHABET: TurkishLetter[] = [
   consonant('Y', 'y', 'ye'),
   consonant('Z', 'z', 'ze'),
 ]
+
+export interface VowelTraits {
+  letter: string
+  position: 'anterior' | 'posterior'
+  rounded: boolean
+  height: 'baixa' | 'média' | 'alta'
+}
+
+export const VOWEL_TRAITS: VowelTraits[] = [
+  { letter: 'a', position: 'posterior', rounded: false, height: 'baixa' },
+  { letter: 'e', position: 'anterior', rounded: false, height: 'média' },
+  { letter: 'ı', position: 'posterior', rounded: false, height: 'alta' },
+  { letter: 'i', position: 'anterior', rounded: false, height: 'alta' },
+  { letter: 'o', position: 'posterior', rounded: true, height: 'média' },
+  { letter: 'ö', position: 'anterior', rounded: true, height: 'média' },
+  { letter: 'u', position: 'posterior', rounded: true, height: 'alta' },
+  { letter: 'ü', position: 'anterior', rounded: true, height: 'alta' },
+]
