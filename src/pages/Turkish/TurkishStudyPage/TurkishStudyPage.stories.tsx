@@ -39,7 +39,7 @@ export const BookStatusFollowsItsChapters: Story = {
     await expect(shelf().getAllByRole('link', { name: /Novo/ })).toHaveLength(3)
 
     await openBook()
-    await expect(await canvas.findAllByRole('link', { name: /Novo/ })).toHaveLength(3)
+    await expect(await canvas.findAllByRole('link', { name: /Novo/ })).toHaveLength(8)
     await back()
     await expect(await canvas.findByRole('link', { name: /Alfabeto.*Novo/ })).toBeVisible()
 
@@ -57,7 +57,9 @@ export const BookStatusFollowsItsChapters: Story = {
     await expect(await canvas.findByRole('link', { name: /Alfabeto.*Lendo/ })).toBeVisible()
 
     await openBook()
-    await finish(/Letras especiais/)
+    for (const chapter of [/Introdução/, /As 29 letras/, /Pronúncia/, /Regras ortográficas/, /Formação de sílabas/, /Prática e avaliação/]) {
+      await finish(chapter)
+    }
     await back()
     await expect(await canvas.findByRole('link', { name: /Alfabeto.*Concluído/ })).toBeVisible()
 
