@@ -23,4 +23,4 @@ Traduzir as pranchetas Dashboard Desktop e Dashboard Mobile de `untitled.pen` pa
 
 ## Limites atuais
 
-O progresso de estudo e o progresso curricular ficam no navegador, sem sincronização de conta. O N5 tem um percurso v1 de 10 unidades, 20 lições de idioma e 16 etapas de kana; a revisão por estudante iniciante e por pessoa proficiente ainda está pendente. N4–N1 são etapas planejadas, sem lições ou domínio simulados. A sequência reflete apenas dias com atividade registrada. A evolução curricular está detalhada no [roadmap de japonês](../../../../ROADMAP_JAPONES.md).
+O progresso de estudo e o progresso curricular ficam no navegador, sem sincronização de conta. O N5 tem um percurso v1 de 10 unidades, 20 lições de idioma e 16 etapas de kana; a revisão por estudante iniciante e por pessoa proficiente ainda está pendente. N4–N1 são etapas planejadas, sem lições ou domínio simulados. A sequência reflete apenas dias com atividade registrada.
