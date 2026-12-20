@@ -1,5 +1,5 @@
 import type { ChapterContentData } from '../levels'
-import { TURKISH_ALPHABET, VOWEL_TRAITS } from './letters'
+import { SORTING_EXAMPLE, SOUND_VALUES, TURKISH_ALPHABET, VOWEL_TRAITS } from './letters'
 
 const SOURCES = [
   { label: 'Türk Dil Kurumu — Ses, Harf ve Alfabe', url: 'https://tdk.gov.tr/icerik/yazim-kurallari/ses-harf-ve-alfabe/' },
@@ -395,6 +395,197 @@ export const ALPHABET_CHAPTER_4: ChapterContentData = {
       tone: 'info',
       title: 'Áudio ainda indisponível',
       text: 'Os sons descritos aqui são aproximações com o português e não substituem a pronúncia real. O áudio de referência será adicionado em uma próxima etapa. O Ğ, em especial, só se aprende bem ouvindo.',
+    },
+  ],
+}
+
+const SOURCES_SOUNDS = [
+  ...SOURCES,
+  { label: 'Turkish alphabet — Wikipedia (valores em IPA, regras do Ğ e do circunflexo)', url: 'https://en.wikipedia.org/wiki/Turkish_alphabet' },
+]
+
+const upper = (word: string) => word.toLocaleUpperCase('tr-TR')
+
+export const ALPHABET_CHAPTER_5: ChapterContentData = {
+  inReview: true,
+  objective: 'Relacionar letras e sons, ler a transcrição fonética básica e conhecer os sons que o português não tem.',
+  sources: SOURCES_SOUNDS,
+  blocks: [
+    { type: 'heading', text: 'Letra, nome da letra e som' },
+    {
+      type: 'paragraph',
+      text: ['São três coisas diferentes. A letra é o símbolo (', { foreign: 'Ş' }, '). O nome é como a chamamos (', { foreign: 'şe' }, '). O som é o que ela representa dentro de uma palavra (/ʃ/ em ', { foreign: 'şeker' }, ').'],
+    },
+    { type: 'heading', text: 'Noções de fonética e IPA' },
+    {
+      type: 'paragraph',
+      text: 'A fonética estuda os sons da fala. Para escrever sons sem depender da ortografia, usamos o Alfabeto Fonético Internacional (IPA). Barras inclinadas, como /ʃ/, indicam o som que a letra representa. Colchetes, como [j], indicam uma pronúncia mais detalhada.',
+    },
+    {
+      type: 'list',
+      items: ['/ʃ/: o som de "ch" em "chuva".', '/tʃ/: o som de "tch" em "tchau".', '/dʒ/: o som de "dj" em "dia", em muitas variedades.', '/ʒ/: o som de "j" em "janela".', '/j/: o som de "i" em "iate".', '/ɯ/, /œ/, /y/: vogais sem equivalente simples no português.'],
+    },
+    { type: 'heading', text: 'O som de cada letra' },
+    {
+      type: 'table',
+      caption: 'Sons das 29 letras do alfabeto turco',
+      columns: ['Letra', 'IPA', 'Aproximação em português'],
+      rows: TURKISH_ALPHABET.map((letter) => [[{ foreign: `${letter.upper}/${letter.lower}` }], SOUND_VALUES[letter.upper].ipa, SOUND_VALUES[letter.upper].approximation]),
+    },
+    {
+      type: 'callout',
+      tone: 'info',
+      title: 'Áudio ainda indisponível',
+      text: 'As aproximações com o português ajudam a começar, mas não substituem ouvir a pronúncia. O áudio de referência e a escuta com repetição serão adicionados em uma próxima etapa.',
+    },
+    {
+      type: 'callout',
+      tone: 'danger',
+      title: 'T e D antes de I',
+      text: ['Em muitas variedades do português brasileiro, "ti" e "di" soam como "tchi" e "dji". No turco, ', { foreign: 'T' }, ' e ', { foreign: 'D' }, ' mantêm o som de /t/ e /d/ antes de qualquer vogal.'],
+    },
+    { type: 'heading', text: 'Vogais com lábios arredondados' },
+    {
+      type: 'paragraph',
+      text: [
+        { foreign: 'O' }, ', ', { foreign: 'Ö' }, ', ', { foreign: 'U' }, ' e ', { foreign: 'Ü' },
+        ' são pronunciadas com os lábios arredondados. Para ',
+        { foreign: 'Ü' }, ', diga "i" e, sem mexer a língua, arredonde os lábios. Para ',
+        { foreign: 'Ö' }, ', diga "e" e faça o mesmo.',
+      ],
+    },
+    { type: 'heading', text: 'O Ğ em diferentes contextos' },
+    {
+      type: 'paragraph',
+      text: [{ foreign: 'Ğ' }, ' não é uma letra muda em todos os casos. Seu efeito depende de onde ela aparece:'],
+    },
+    {
+      type: 'table',
+      caption: 'Comportamento do Ğ por contexto',
+      columns: ['Contexto', 'O que acontece', 'Exemplo'],
+      rows: [
+        ['Entre vogais, no início de uma sílaba', 'Não se pronuncia nenhuma consoante; as duas vogais ficam separadas por uma pequena pausa.', [{ foreign: 'soğan' }, ' (cebola), /so.an/']],
+        ['Depois de e, no fim de uma sílaba', 'Soa como /j/, o "i" de "iate".', [{ foreign: 'eğri' }, ' (torto), /ej.ɾi/']],
+        ['Nos demais casos', 'Alonga a vogal anterior.', [{ foreign: 'dağ' }, ' (montanha), /daː/']],
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'info',
+      title: 'Variação de pronúncia',
+      text: 'Esta é a pronúncia padrão. Em alguns dialetos, o Ğ pode ter um som próprio, e a fala de cada pessoa varia. Palavras de origem estrangeira também podem ter pronúncias particulares.',
+    },
+    { type: 'heading', text: 'Pronúncia isolada e dentro das palavras' },
+    {
+      type: 'paragraph',
+      text: [
+        'O nome da letra não diz como ela soa numa palavra. Além disso, ',
+        { foreign: 'K' }, ', ', { foreign: 'G' }, ' e ', { foreign: 'L' },
+        ' ficam mais palatais perto de vogais anteriores (e, i, ö, ü) e mais posteriores perto de vogais posteriores. É um detalhe que se aprende ouvindo.',
+      ],
+    },
+    {
+      type: 'example',
+      foreign: 'kedi',
+      translation: 'gato',
+      focus: 'K/k',
+      note: ['O ', { foreign: 'k' }, ' vem antes de uma vogal anterior e fica mais palatal.'],
+    },
+  ],
+}
+
+export const ALPHABET_CHAPTER_6: ChapterContentData = {
+  inReview: true,
+  objective: 'Escrever corretamente os caracteres turcos, converter maiúsculas e minúsculas e ordenar palavras em ordem alfabética.',
+  sources: SOURCES_SOUNDS,
+  blocks: [
+    { type: 'heading', text: 'Maiúsculas e minúsculas' },
+    {
+      type: 'paragraph',
+      text: ['A maiúscula de ', { foreign: 'i' }, ' é ', { foreign: 'İ' }, ', e a de ', { foreign: 'ı' }, ' é ', { foreign: 'I' }, '. As outras letras seguem as formas conhecidas.'],
+    },
+    {
+      type: 'table',
+      caption: 'Conversão entre maiúsculas e minúsculas',
+      columns: ['Minúscula', 'Maiúscula', 'Tradução'],
+      rows: [
+        ['iş', 'trabalho'],
+        ['ışık', 'luz'],
+        ['şeker', 'açúcar'],
+        ['çay', 'chá'],
+        ['ağaç', 'árvore'],
+        ['göz', 'olho'],
+      ].map(([word, meaning]) => [[{ foreign: word }], [{ foreign: upper(word) }], meaning]),
+    },
+    {
+      type: 'callout',
+      tone: 'danger',
+      title: 'Erro comum: I no lugar de İ',
+      text: [
+        'Escrever ',
+        { foreign: 'IŞ' },
+        ' em vez de ',
+        { foreign: 'İŞ' },
+        ' não é só um descuido visual: a minúscula de ',
+        { foreign: 'IŞ' },
+        ' seria ',
+        { foreign: 'ış' },
+        ', outra grafia. Programas devem converter com a localidade turca (tr-TR); a conversão padrão do português ou do inglês erra essas letras.',
+      ],
+    },
+    { type: 'heading', text: 'Caracteres especiais' },
+    {
+      type: 'list',
+      items: [
+        [{ foreign: 'Ç/ç' }, ' e ', { foreign: 'Ş/ş' }, ': com cedilha, sempre. Sem ela, viram ', { foreign: 'C/c' }, ' e ', { foreign: 'S/s' }, ', que são outros sons.'],
+        [{ foreign: 'Ğ/ğ' }, ': a maiúscula e a minúscula têm o pequeno arco. Nunca começa uma palavra.'],
+        [{ foreign: 'Ö/ö' }, ' e ', { foreign: 'Ü/ü' }, ': os dois pontos são parte da letra, não enfeite.'],
+        [{ foreign: 'I/ı' }, ' e ', { foreign: 'İ/i' }, ': o ponto distingue letras diferentes.'],
+      ],
+    },
+    { type: 'heading', text: 'Ordem alfabética' },
+    {
+      type: 'paragraph',
+      text: ['Em listas e dicionários, as letras especiais têm lugar próprio: ', { foreign: 'C' }, ' vem antes de ', { foreign: 'Ç' }, ', ', { foreign: 'G' }, ' antes de ', { foreign: 'Ğ' }, ', ', { foreign: 'I' }, ' antes de ', { foreign: 'İ' }, ', ', { foreign: 'O' }, ' antes de ', { foreign: 'Ö' }, ', ', { foreign: 'S' }, ' antes de ', { foreign: 'Ş' }, ' e ', { foreign: 'U' }, ' antes de ', { foreign: 'Ü' }, '.'],
+    },
+    {
+      type: 'list',
+      ordered: true,
+      items: SORTING_EXAMPLE.map((word) => [{ foreign: word }]),
+    },
+    { type: 'heading', text: 'Q, W e X em palavras estrangeiras' },
+    {
+      type: 'paragraph',
+      text: [{ foreign: 'Q' }, ', ', { foreign: 'W' }, ' e ', { foreign: 'X' }, ' não são letras do alfabeto turco. Aparecem em nomes próprios, marcas, siglas e palavras estrangeiras, e não entram na ordem alfabética padrão.'],
+    },
+    { type: 'heading', text: 'O circunflexo: â, î e û' },
+    {
+      type: 'paragraph',
+      text: ['O circunflexo não cria letras novas: ', { foreign: 'â' }, ', ', { foreign: 'î' }, ' e ', { foreign: 'û' }, ' continuam sendo ', { foreign: 'a' }, ', ', { foreign: 'i' }, ' e ', { foreign: 'u' }, '. Ele aparece em usos específicos e não é usado livremente:'],
+    },
+    {
+      type: 'list',
+      items: [
+        ['Indicar que ', { foreign: 'k' }, ', ', { foreign: 'g' }, ' ou ', { foreign: 'l' }, ' antes de ', { foreign: 'a' }, ' ou ', { foreign: 'u' }, ' tem som palatal.'],
+        ['Distinguir palavras que seriam escritas igual: ', { foreign: 'kar' }, ' (neve) e ', { foreign: 'kâr' }, ' (lucro).'],
+        ['Marcar vogal longa em empréstimos, principalmente do árabe e do persa.'],
+        ['Aparecer em nomes próprios, como ', { foreign: 'Dilâçar' }, '.'],
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'info',
+      title: 'Siga o TDK',
+      text: 'Para saber se uma palavra específica leva circunflexo, consulte o Türk Dil Kurumu (TDK). Muitas palavras antigas perderam o sinal, então não o acrescente por conta própria.',
+    },
+    { type: 'heading', text: 'Teclados, fontes e codificação' },
+    {
+      type: 'list',
+      items: [
+        'Para escrever em turco, adicione o teclado turco ao sistema. Ele tem teclas próprias para ç, ş, ğ, ö, ü, ı e i.',
+        'Em teclados sem essas teclas, não troque a letra por uma parecida (como c no lugar de ç): troque o teclado ou copie a letra certa.',
+        'Use textos em UTF-8 e fontes que tenham esses caracteres. Se aparecer um quadrado ou um ponto de interrogação, a fonte ou a codificação está errada.',
+      ],
     },
   ],
 }
