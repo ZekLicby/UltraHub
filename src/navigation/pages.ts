@@ -35,6 +35,7 @@ export const turkishPaths = {
   home: turkishBase,
   study: `${turkishBase}/study`,
   book: (bookId: string) => `${turkishBase}/study/${bookId}`,
+  chapter: (bookId: string, chapterId: string) => `${turkishBase}/study/${bookId}/${chapterId}`,
 } as const
 
 export const navigation: NavigationGroup[] = [
@@ -218,7 +219,17 @@ export const quizDetailPages:PageDefinition[] = QUIZ_CATEGORIES.flatMap((categor
 export const turkishDetailPages: PageDefinition[] = [
   detailPage('turkish-study', turkishPaths.study, 'Turco: estudo', 'Escolha um livro para estudar.'),
   ...TURKISH_LEVELS.flatMap((level) =>
-    level.books.map((book) => detailPage(`turkish-book-${book.id}`, turkishPaths.book(book.id), book.title, level.title)),
+    level.books.flatMap((book) => [
+      detailPage(`turkish-book-${book.id}`, turkishPaths.book(book.id), book.title, level.title),
+      ...book.chapters.map((chapter) =>
+        detailPage(
+          `turkish-chapter-${book.id}-${chapter.id}`,
+          turkishPaths.chapter(book.id, chapter.id),
+          chapter.title,
+          book.title,
+        ),
+      ),
+    ]),
   ),
 ]
 

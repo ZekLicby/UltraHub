@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, within } from 'storybook/test'
 import { AppRoutes } from '../../../AppRoutes'
-import { BOOKS_STORAGE_KEY } from '../../../modules/turkish/progress/bookStatus'
+import { CHAPTERS_STORAGE_KEY } from '../../../modules/turkish/progress/bookStatus'
 import { turkishPaths } from '../../../navigation/pages'
 
 const meta = {
@@ -10,7 +10,7 @@ const meta = {
   tags: ['ai-generated'],
   parameters: { layout: 'fullscreen' },
   beforeEach: () => {
-    localStorage.removeItem(BOOKS_STORAGE_KEY)
+    localStorage.removeItem(CHAPTERS_STORAGE_KEY)
   },
 } satisfies Meta<typeof AppRoutes>
 
@@ -25,21 +25,48 @@ export const HomeLinksToStudy: Story = {
   },
 }
 
-export const BookStatusFollowsReading: Story = {
+export const BookStatusFollowsItsChapters: Story = {
   parameters: { initialEntries: [turkishPaths.study] },
   play: async ({ canvas, userEvent }) => {
     const shelf = () => within(canvas.getByRole('region', { name: 'Nível 1' }))
+    const openBook = () => userEvent.click(shelf().getByRole('link', { name: /Alfabeto/ }))
+    const back = async () => userEvent.click(await canvas.findByRole('link', { name: 'Voltar' }))
+    const finish = async (chapter: RegExp) => {
+      await userEvent.click(await canvas.findByRole('link', { name: chapter }))
+      await userEvent.click(await canvas.findByRole('button', { name: 'Finalizar capítulo' }))
+      await back()
+    }
     await expect(shelf().getAllByRole('link', { name: /Novo/ })).toHaveLength(3)
 
-    await userEvent.click(shelf().getByRole('link', { name: /Alfabeto/ }))
-    await userEvent.click(await canvas.findByRole('link', { name: 'Voltar' }))
+    await openBook()
+    await expect(await canvas.findAllByRole('link', { name: /Novo/ })).toHaveLength(3)
+    await back()
+    await expect(await canvas.findByRole('link', { name: /Alfabeto.*Novo/ })).toBeVisible()
+
+    await openBook()
+    await userEvent.click(await canvas.findByRole('link', { name: /Vogais/ }))
+    await back()
+    await expect(await canvas.findByRole('link', { name: /Vogais/ })).toHaveTextContent('Lendo')
+    await back()
     await expect(await canvas.findByRole('link', { name: /Alfabeto.*Lendo/ })).toBeVisible()
 
-    await userEvent.click(canvas.getByRole('link', { name: /Alfabeto/ }))
-    await userEvent.click(await canvas.findByRole('button', { name: 'Concluído' }))
-    await expect(canvas.getByRole('button', { name: 'Marcar como não concluído' })).toBeVisible()
-    await userEvent.click(canvas.getByRole('link', { name: 'Voltar' }))
+    await openBook()
+    await finish(/Vogais/)
+    await finish(/Consoantes/)
+    await back()
+    await expect(await canvas.findByRole('link', { name: /Alfabeto.*Lendo/ })).toBeVisible()
+
+    await openBook()
+    await finish(/Letras especiais/)
+    await back()
     await expect(await canvas.findByRole('link', { name: /Alfabeto.*Concluído/ })).toBeVisible()
+
+    await openBook()
+    await userEvent.click(await canvas.findByRole('link', { name: /Vogais/ }))
+    await userEvent.click(await canvas.findByRole('button', { name: 'Marcar como não concluído' }))
+    await back()
+    await back()
+    await expect(await canvas.findByRole('link', { name: /Alfabeto.*Lendo/ })).toBeVisible()
   },
 }
 
@@ -47,6 +74,9 @@ export const BackKeepsTheStatusFilter: Story = {
   parameters: { initialEntries: [`${turkishPaths.study}?status=new`] },
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('link', { name: /Apresentações/ }))
+    await userEvent.click(await canvas.findByRole('link', { name: /Exemplo A/ }))
+    await expect(await canvas.findByRole('button', { name: 'Finalizar capítulo' })).toBeVisible()
+    await userEvent.click(canvas.getByRole('link', { name: 'Voltar' }))
     await userEvent.click(await canvas.findByRole('link', { name: 'Voltar' }))
     await expect(await canvas.findByRole('button', { name: 'Novos' })).toHaveAttribute('aria-pressed', 'true')
     await expect(canvas.queryByRole('link', { name: /Apresentações/ })).toBeNull()

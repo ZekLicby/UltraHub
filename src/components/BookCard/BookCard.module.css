@@ -30,17 +30,6 @@
   margin-left: auto;
 }
 
-.status {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-}
-
-.status svg {
-  width: 1.4rem;
-  height: 1.4rem;
-}
-
 .page,
 .cover {
   position: absolute;
@@ -56,9 +45,13 @@
   padding-right: var(--space-2);
   border: 1px solid var(--color-border-strong);
   background:
-    repeating-linear-gradient(to bottom, transparent 0 0.9rem, var(--color-border) 0.9rem 1rem),
-    var(--color-surface);
-  color: var(--color-text);
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 0.9rem,
+      color-mix(in srgb, var(--color-text-subtle) 25%, var(--color-on-solid)) 0.9rem 1rem
+    ),
+    var(--color-on-solid);
+  color: var(--c-solid);
   font-size: var(--font-size-lg);
   font-weight: 700;
 }

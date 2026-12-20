@@ -1,0 +1,97 @@
+.page {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 14rem;
+  min-width: 0;
+  aspect-ratio: 3 / 4;
+  padding: var(--space-2);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 2px var(--radius-sm) var(--radius-sm) 2px;
+  background: var(--color-surface);
+  box-shadow:
+    3px 3px 0 -1px var(--color-surface),
+    3px 3px 0 0 var(--color-border-strong);
+  overflow-wrap: break-word;
+  hyphens: auto;
+  text-decoration: none;
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.page::before {
+  content: '';
+  position: absolute;
+  inset: 3.8rem var(--space-2) var(--space-4);
+  background: repeating-linear-gradient(to bottom, transparent 0 1.1rem, var(--color-border) 1.1rem 1.2rem);
+}
+
+.page::after {
+  content: '';
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: var(--space-4);
+  height: var(--space-4);
+  border-top: 1px solid var(--color-border-strong);
+  border-left: 1px solid var(--color-border-strong);
+  border-top-left-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--color-border) 50%, var(--color-surface) 50%);
+}
+
+.title {
+  position: relative;
+  padding: var(--space-1) var(--space-2);
+  -webkit-text-stroke: 0.6rem var(--color-surface);
+  paint-order: stroke fill;
+}
+
+.header {
+  position: absolute;
+  top: calc(var(--space-2) + var(--space-1) / 2);
+  right: var(--space-1);
+  left: var(--space-2);
+  display: flex;
+  align-items: center;
+}
+
+.tag {
+  display: flex;
+  margin-left: auto;
+}
+
+.page:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 4px;
+  transform: translateY(-0.4rem);
+}
+
+@media (hover: hover) {
+  .page:hover {
+    transform: translateY(-0.4rem);
+    box-shadow:
+      3px 3px 0 -1px var(--color-surface),
+      3px 3px 0 0 var(--color-border-strong),
+      0.8rem 0.8rem 1.6rem var(--color-border-strong);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page {
+    transition: none;
+  }
+
+  .page:hover,
+  .page:focus-visible {
+    transform: none;
+  }
+}
+
+:global(:root[data-reduced-motion='true']) .page {
+  transform: none;
+  transition: none;
+}
