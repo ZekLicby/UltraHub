@@ -1,5 +1,5 @@
 import type { ChapterContentProps } from '../../../components'
-import { ALPHABET_CHAPTER_1, ALPHABET_CHAPTER_2, ALPHABET_CHAPTER_3, ALPHABET_CHAPTER_4, ALPHABET_CHAPTER_5, ALPHABET_CHAPTER_6 } from './alphabet/chapters'
+import { ALPHABET_CHAPTER_1, ALPHABET_CHAPTER_2, ALPHABET_CHAPTER_3, ALPHABET_CHAPTER_4, ALPHABET_CHAPTER_5, ALPHABET_CHAPTER_6, ALPHABET_CHAPTER_7 } from './alphabet/chapters'
 
 export type ChapterContentData = Omit<ChapterContentProps, 'lang'>
 
@@ -61,7 +61,7 @@ export const TURKISH_LEVELS: TurkishLevel[] = [
             'Formação de sílabas e leitura',
             'Prática e avaliação',
           ),
-          [ALPHABET_CHAPTER_1, ALPHABET_CHAPTER_2, ALPHABET_CHAPTER_3, ALPHABET_CHAPTER_4, ALPHABET_CHAPTER_5, ALPHABET_CHAPTER_6],
+          [ALPHABET_CHAPTER_1, ALPHABET_CHAPTER_2, ALPHABET_CHAPTER_3, ALPHABET_CHAPTER_4, ALPHABET_CHAPTER_5, ALPHABET_CHAPTER_6, ALPHABET_CHAPTER_7],
         ),
       },
       { id: 'greetings', title: 'Saudações e despedidas', chapters: sampleChapters() },

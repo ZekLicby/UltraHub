@@ -4,8 +4,8 @@ import { TURKISH_LEVELS } from './levels'
 const alphabet = TURKISH_LEVELS.flatMap((level) => level.books).find((book) => book.id === 'alphabet')!
 
 describe('alphabet book content', () => {
-  it('has written content for chapters 1 to 6', () => {
-    for (const chapter of alphabet.chapters.slice(0, 6)) {
+  it('has written content for chapters 1 to 7', () => {
+    for (const chapter of alphabet.chapters.slice(0, 7)) {
       expect(chapter.content).toBeDefined()
     }
   })
