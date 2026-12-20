@@ -1,6 +1,7 @@
 import { QUIZ_CATEGORIES } from '../modules/codeQuest/categories'
 import type { QuestionCategory } from '../modules/codeQuest/data/questions'
-import { Atom, Code, House, Landmark, Languages, MessageSquareText, Palette, Pencil, Puzzle, type LucideIcon } from 'lucide-react'
+import { TURKISH_LEVELS } from '../modules/turkish/data/levels'
+import { Atom, Code, House, Landmark, Languages, MessageSquareText, MoonStar, Palette, Pencil, Puzzle, type LucideIcon } from 'lucide-react'
 
 export interface PageDefinition {
   id: string
@@ -27,6 +28,14 @@ export const homePage: PageDefinition = {
   title: 'Início',
   description: 'Visão geral dos módulos de estudo do UltraHub.',
 }
+
+const turkishBase = '/languages/turkish'
+
+export const turkishPaths = {
+  home: turkishBase,
+  study: `${turkishBase}/study`,
+  book: (bookId: string) => `${turkishBase}/study/${bookId}`,
+} as const
 
 export const navigation: NavigationGroup[] = [
   {
@@ -87,6 +96,14 @@ export const navigation: NavigationGroup[] = [
         icon: Landmark,
         title: 'Japonês',
         description: 'Prática de kana, vocabulário e frases em japonês.',
+      },
+      {
+        id: 'turkish',
+        path: turkishBase,
+        label: 'Turco',
+        icon: MoonStar,
+        title: 'Turco',
+        description: 'Alfabeto, vocabulário e gramática do turco.',
       },
     ],
   },
@@ -198,6 +215,13 @@ export const quizDetailPages:PageDefinition[] = QUIZ_CATEGORIES.flatMap((categor
   ]
 })
 
+export const turkishDetailPages: PageDefinition[] = [
+  detailPage('turkish-study', turkishPaths.study, 'Turco: estudo', 'Escolha um livro para estudar.'),
+  ...TURKISH_LEVELS.flatMap((level) =>
+    level.books.map((book) => detailPage(`turkish-book-${book.id}`, turkishPaths.book(book.id), book.title, level.title)),
+  ),
+]
+
 export const notFoundPage: PageDefinition = {
   id: 'not-found',
   path: '*',
@@ -215,6 +239,7 @@ export const allPages: PageDefinition[] = [
   ...heuristicsDetailPages,
   ...promptingDetailPages,
   ...quizDetailPages,
+  ...turkishDetailPages,
 ]
 
 export const findPageByPath = (pathname: string): PageDefinition | undefined => {

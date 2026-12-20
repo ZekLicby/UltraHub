@@ -8,6 +8,7 @@ import styles from './ModuleHome.module.css'
 
 export interface ModuleHomeProps {
   studyDescription: string
+  studyTo?: string
   practiceDescription?: string
   practiceTo?: string
   practiceDisabled?: boolean
@@ -15,6 +16,7 @@ export interface ModuleHomeProps {
 
 export function ModuleHome({
   studyDescription,
+  studyTo,
   practiceDescription = 'Pratique o que você estudou',
   practiceTo,
   practiceDisabled,
@@ -34,11 +36,14 @@ export function ModuleHome({
         <CardGrid>
           <ActionCard
             visual={<BookOpen />}
-            disabled
+            to={studyTo}
+            disabled={!studyTo}
             badge={
-              <Tag size="sm" color="gray">
-                Em breve
-              </Tag>
+              !studyTo && (
+                <Tag size="sm" color="gray">
+                  Em breve
+                </Tag>
+              )
             }
           >
             {studyDescription}

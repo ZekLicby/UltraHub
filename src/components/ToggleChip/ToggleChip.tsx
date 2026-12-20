@@ -6,6 +6,7 @@ export interface ToggleChipProps extends Omit<ComponentPropsWithRef<'button'>, '
   sample?: ReactNode
   label: ReactNode
   count?: ReactNode
+  indicator?: boolean
 }
 
 export function ToggleChip({
@@ -13,6 +14,7 @@ export function ToggleChip({
   sample,
   label,
   count,
+  indicator = true,
   type = 'button',
   className,
   ...rest
@@ -30,7 +32,8 @@ export function ToggleChip({
         </span>
       )}
       <span className={styles.label}>
-        <span aria-hidden="true">{selected ? '☑' : '☐'}</span> {label}
+        {indicator && <span aria-hidden="true">{selected ? '☑ ' : '☐ '}</span>}
+        {label}
       </span>
       {count && <span className={styles.count}>{count}</span>}
     </button>
