@@ -1,6 +1,12 @@
+import type { ChapterContentProps } from '../../../components'
+import { ALPHABET_CHAPTER_1, ALPHABET_CHAPTER_2 } from './alphabet/chapters'
+
+export type ChapterContentData = Omit<ChapterContentProps, 'lang'>
+
 export interface TurkishChapter {
   id: string
   title: string
+  content?: ChapterContentData
 }
 
 export interface TurkishBook {
@@ -18,6 +24,9 @@ export interface TurkishLevel {
 
 const chapters = (...titles: string[]): TurkishChapter[] =>
   titles.map((title, index) => ({ id: `chapter-${index + 1}`, title }))
+
+const withContent = (list: TurkishChapter[], contents: ChapterContentData[]): TurkishChapter[] =>
+  list.map((chapter, index) => ({ ...chapter, content: contents[index] }))
 
 const sampleChapters = () => chapters('Exemplo A', 'Exemplo B', 'Exemplo C')
 
@@ -38,16 +47,23 @@ export const TURKISH_LEVELS: TurkishLevel[] = [
     title: 'Nível 1',
     description: 'Primeiras palavras',
     books: [
-      { id: 'alphabet', title: 'Alfabeto', chapters: chapters(
-          'Introdução ao alfabeto turco',
-          'As 29 letras do alfabeto',
-          'Vogais turcas',
-          'Consoantes turcas',
-          'Pronúncia e fonética',
-          'Regras ortográficas e caracteres especiais',
-          'Formação de sílabas e leitura',
-          'Prática e avaliação',
-        ) },
+      {
+        id: 'alphabet',
+        title: 'Alfabeto',
+        chapters: withContent(
+          chapters(
+            'Introdução ao alfabeto turco',
+            'As 29 letras do alfabeto',
+            'Vogais turcas',
+            'Consoantes turcas',
+            'Pronúncia e fonética',
+            'Regras ortográficas e caracteres especiais',
+            'Formação de sílabas e leitura',
+            'Prática e avaliação',
+          ),
+          [ALPHABET_CHAPTER_1, ALPHABET_CHAPTER_2],
+        ),
+      },
       { id: 'greetings', title: 'Saudações e despedidas', chapters: sampleChapters() },
       { id: 'introductions', title: 'Apresentações', chapters: sampleChapters() },
     ],

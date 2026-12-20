@@ -69,7 +69,7 @@ export const pageElements: Record<string, ReactElement> = {
         [`turkish-book-${book.id}`, <TurkishBookPage key={book.id} book={book} />],
         ...book.chapters.map((chapter) => [
           `turkish-chapter-${book.id}-${chapter.id}`,
-          <TurkishChapterPage key={`${book.id}-${chapter.id}`} bookId={book.id} chapterId={chapter.id} />,
+          <TurkishChapterPage key={`${book.id}-${chapter.id}`} bookId={book.id} chapter={chapter} />,
         ]),
       ]),
     ),
