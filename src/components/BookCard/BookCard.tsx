@@ -1,18 +1,12 @@
-import { Book, BookOpen, Check, type LucideIcon } from 'lucide-react'
 import { Link } from 'react-router'
-import type { ColorName } from '../../tokens'
 import { colorVars } from '../colorVars'
+import { StatusTag } from '../StatusTag/StatusTag'
+import { STUDY_STATUSES, type StudyStatus } from '../studyStatus'
 import { Tag } from '../Tag/Tag'
 import { Typography } from '../Typography/Typography'
 import styles from './BookCard.module.css'
 
-export type BookStatus = 'new' | 'reading' | 'done'
-
-const STATUSES: Record<BookStatus, { label: string; color: ColorName; icon: LucideIcon }> = {
-  new: { label: 'Novo', color: 'blue', icon: Book },
-  reading: { label: 'Lendo', color: 'orange', icon: BookOpen },
-  done: { label: 'Concluído', color: 'green', icon: Check },
-}
+export type BookStatus = StudyStatus
 
 export interface BookCardProps {
   title: string
@@ -22,7 +16,8 @@ export interface BookCardProps {
 }
 
 export function BookCard({ title, to, status = 'new', number }: BookCardProps) {
-  const { label, color, icon: Icon } = STATUSES[to ? status : 'new']
+  const shownStatus = to ? status : 'new'
+  const { color } = STUDY_STATUSES[shownStatus]
   const content = (
     <>
       <span className={styles.page} aria-hidden="true">
@@ -39,16 +34,13 @@ export function BookCard({ title, to, status = 'new', number }: BookCardProps) {
             </Typography>
           )}
           <span className={styles.tag}>
-            <Tag size="sm" color="gray">
-              {to ? (
-                <span className={styles.status}>
-                  <Icon aria-hidden="true" />
-                  {label}
-                </span>
-              ) : (
-                'Em breve'
-              )}
-            </Tag>
+            {to ? (
+              <StatusTag status={shownStatus} />
+            ) : (
+              <Tag size="sm" color="gray">
+                Em breve
+              </Tag>
+            )}
           </span>
         </span>
       </span>

@@ -29,6 +29,7 @@ import { PromptingPage } from './Prompting/PromptingPage/PromptingPage'
 import { PromptingPracticePage } from './Prompting/PromptingPracticePage/PromptingPracticePage'
 import { PromptingResultPage } from './Prompting/PromptingResultPage/PromptingResultPage'
 import { TurkishBookPage } from './Turkish/TurkishBookPage/TurkishBookPage'
+import { TurkishChapterPage } from './Turkish/TurkishChapterPage/TurkishChapterPage'
 import { TurkishPage } from './Turkish/TurkishPage/TurkishPage'
 import { TurkishStudyPage } from './Turkish/TurkishStudyPage/TurkishStudyPage'
 
@@ -64,7 +65,13 @@ export const pageElements: Record<string, ReactElement> = {
   'japanese-result': <ResultPage />,
   ...Object.fromEntries(
     TURKISH_LEVELS.flatMap((level) =>
-      level.books.map((book) => [`turkish-book-${book.id}`, <TurkishBookPage key={book.id} bookId={book.id} />]),
+      level.books.flatMap((book) => [
+        [`turkish-book-${book.id}`, <TurkishBookPage key={book.id} book={book} />],
+        ...book.chapters.map((chapter) => [
+          `turkish-chapter-${book.id}-${chapter.id}`,
+          <TurkishChapterPage key={`${book.id}-${chapter.id}`} bookId={book.id} chapterId={chapter.id} />,
+        ]),
+      ]),
     ),
   ),
   turkish: <TurkishPage />,

@@ -1,15 +1,15 @@
 import { useState } from 'react'
 import { BackLink, Bookcase, Box } from '../../../components'
 import { TURKISH_LEVELS } from '../../../modules/turkish/data/levels'
-import { readBookStatuses } from '../../../modules/turkish/progress/bookStatus'
+import { getBookStatus, readChapterStatuses } from '../../../modules/turkish/progress/bookStatus'
 import { turkishPaths } from '../../../navigation/pages'
 import styles from './TurkishStudyPage.module.css'
 
 export function TurkishStudyPage() {
-  const [statuses] = useState(readBookStatuses)
+  const [statuses] = useState(readChapterStatuses)
   const shelves = TURKISH_LEVELS.map((level) => ({
     ...level,
-    books: level.books.map((book) => ({ ...book, to: turkishPaths.book(book.id), status: statuses[book.id] })),
+    books: level.books.map((book) => ({ ...book, to: turkishPaths.book(book.id), status: getBookStatus(book, statuses) })),
   }))
 
   return (

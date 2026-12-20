@@ -1,6 +1,12 @@
+export interface TurkishChapter {
+  id: string
+  title: string
+}
+
 export interface TurkishBook {
   id: string
   title: string
+  chapters: TurkishChapter[]
 }
 
 export interface TurkishLevel {
@@ -10,11 +16,20 @@ export interface TurkishLevel {
   books: TurkishBook[]
 }
 
+const chapters = (...titles: string[]): TurkishChapter[] =>
+  titles.map((title, index) => ({ id: `chapter-${index + 1}`, title }))
+
+const sampleChapters = () => chapters('Exemplo A', 'Exemplo B', 'Exemplo C')
+
 const testLevel = (level: number, letters: string): TurkishLevel => ({
   id: `level-${level}`,
   title: `Nível ${level}`,
   description: 'Exemplo para teste',
-  books: [...letters].map((letter) => ({ id: `test-${letter.toLowerCase()}`, title: letter })),
+  books: [...letters].map((letter) => ({
+    id: `test-${letter.toLowerCase()}`,
+    title: letter,
+    chapters: chapters('Exemplo A'),
+  })),
 })
 
 export const TURKISH_LEVELS: TurkishLevel[] = [
@@ -23,9 +38,9 @@ export const TURKISH_LEVELS: TurkishLevel[] = [
     title: 'Nível 1',
     description: 'Primeiras palavras',
     books: [
-      { id: 'alphabet', title: 'Alfabeto' },
-      { id: 'greetings', title: 'Saudações e despedidas' },
-      { id: 'introductions', title: 'Apresentações' },
+      { id: 'alphabet', title: 'Alfabeto', chapters: chapters('Vogais', 'Consoantes', 'Letras especiais') },
+      { id: 'greetings', title: 'Saudações e despedidas', chapters: sampleChapters() },
+      { id: 'introductions', title: 'Apresentações', chapters: sampleChapters() },
     ],
   },
   testLevel(2, 'ABCD'),
