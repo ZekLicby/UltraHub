@@ -90,4 +90,5 @@ Painel, trilha N5 (kana → lições → checkpoint), revisão SRS (FSRS), estat
 - **Persistência só em `localStorage`** até haver atividade de backend (nada de APIs, banco, cookies de sessão ou libs de dados remotos). Use `try/catch` e prefixo `ultrahub-`.
 - **Sem comentários no código**, salvo regra muito específica ou aviso necessário. Exceção atual: `font-size: 62.5%` em `src/index.css`.
 - **Código em inglês** (incluindo classes CSS, nomes de stories e comentários); em português só textos visíveis ao usuário e a documentação (`docs/`, `CLAUDE.md`).
+- **Commits em português do Brasil**: título e descrição da mensagem de commit são escritos em pt-BR; o rodapé de coautoria segue o formato padrão.
 - Em decisões de implementação, **inclua sempre opções de bibliotecas existentes** (prós e contras) ao lado da solução feita à mão.

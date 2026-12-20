@@ -38,7 +38,16 @@ export const TURKISH_LEVELS: TurkishLevel[] = [
     title: 'Nível 1',
     description: 'Primeiras palavras',
     books: [
-      { id: 'alphabet', title: 'Alfabeto', chapters: chapters('Vogais', 'Consoantes', 'Letras especiais') },
+      { id: 'alphabet', title: 'Alfabeto', chapters: chapters(
+          'Introdução ao alfabeto turco',
+          'As 29 letras do alfabeto',
+          'Vogais turcas',
+          'Consoantes turcas',
+          'Pronúncia e fonética',
+          'Regras ortográficas e caracteres especiais',
+          'Formação de sílabas e leitura',
+          'Prática e avaliação',
+        ) },
       { id: 'greetings', title: 'Saudações e despedidas', chapters: sampleChapters() },
       { id: 'introductions', title: 'Apresentações', chapters: sampleChapters() },
     ],
