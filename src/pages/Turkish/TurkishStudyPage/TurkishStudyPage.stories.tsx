@@ -97,7 +97,7 @@ export const AlphabetChapterShowsItsContent: Story = {
 }
 
 export const ChaptersWithoutContentKeepThePlaceholder: Story = {
-  parameters: { initialEntries: [turkishPaths.chapter('alphabet', 'chapter-7')] },
+  parameters: { initialEntries: [turkishPaths.chapter('alphabet', 'chapter-8')] },
   play: async ({ canvas }) => {
     await expect(await canvas.findByRole('button', { name: 'Finalizar capítulo' })).toBeVisible()
     await expect(canvas.queryByText('Conteúdo em revisão')).toBeNull()
@@ -140,5 +140,16 @@ export const SpellingChapterConvertsCaseWithTheTurkishRules: Story = {
     const table = canvas.getByRole('table', { name: 'Conversão entre maiúsculas e minúsculas' })
     await expect(table).toHaveTextContent('İŞ')
     await expect(table).toHaveTextContent('IŞIK')
+  },
+}
+
+export const SyllablesChapterTeachesToSplitAndRead: Story = {
+  parameters: { initialEntries: [turkishPaths.chapter('alphabet', 'chapter-7')] },
+  play: async ({ canvas }) => {
+    await expect(await canvas.findByText('Conteúdo em revisão')).toBeVisible()
+    await expect(canvas.getByRole('table', { name: 'Estruturas de sílaba frequentes' })).toBeVisible()
+    await expect(canvas.getByRole('table', { name: 'Uma palavra com cada vogal' })).toBeVisible()
+    await expect(canvas.getByRole('table', { name: 'Palavras com letras especiais' })).toBeVisible()
+    await expect(canvas.getByText('Nem toda palavra segue um único padrão')).toBeVisible()
   },
 }
