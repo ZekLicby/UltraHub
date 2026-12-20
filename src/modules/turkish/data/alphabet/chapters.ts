@@ -1,5 +1,5 @@
 import type { ChapterContentData } from '../levels'
-import { TURKISH_ALPHABET } from './letters'
+import { TURKISH_ALPHABET, VOWEL_TRAITS } from './letters'
 
 const SOURCES = [
   { label: 'Türk Dil Kurumu — Ses, Harf ve Alfabe', url: 'https://tdk.gov.tr/icerik/yazim-kurallari/ses-harf-ve-alfabe/' },
@@ -163,6 +163,238 @@ export const ALPHABET_CHAPTER_2: ChapterContentData = {
         { foreign: 'X' },
         ' não fazem parte do alfabeto turco. Elas podem surgir em nomes e palavras estrangeiras, mas isso não as torna letras do alfabeto: um caractere pode aparecer num texto sem pertencer ao alfabeto da língua.',
       ],
+    },
+  ],
+}
+
+const consonants = TURKISH_ALPHABET.filter((letter) => letter.kind === 'consonant')
+
+export const ALPHABET_CHAPTER_3: ChapterContentData = {
+  inReview: true,
+  objective: 'Reconhecer as oito vogais turcas e entender as classificações básicas: anterior ou posterior, arredondada ou não, alta, média ou baixa.',
+  sources: SOURCES,
+  blocks: [
+    { type: 'heading', text: 'O que são vogais' },
+    {
+      type: 'paragraph',
+      text: 'Vogais são sons produzidos sem que o ar encontre obstáculo na boca. Cada sílaba turca tem uma vogal. O turco tem oito vogais, e cada uma é uma letra própria.',
+    },
+    {
+      type: 'paragraph',
+      text: ['As vogais são ', { foreign: 'A' }, ', ', { foreign: 'E' }, ', ', { foreign: 'I' }, ', ', { foreign: 'İ' }, ', ', { foreign: 'O' }, ', ', { foreign: 'Ö' }, ', ', { foreign: 'U' }, ' e ', { foreign: 'Ü' }, '.'],
+    },
+    { type: 'heading', text: 'Como classificar as vogais' },
+    {
+      type: 'list',
+      items: [
+        'Anterior ou posterior: a língua fica mais à frente ou mais atrás na boca.',
+        'Arredondada ou não arredondada: os lábios ficam arredondados ou esticados.',
+        'Alta, média ou baixa: a boca fica mais fechada ou mais aberta.',
+      ],
+    },
+    {
+      type: 'table',
+      caption: 'Classificação das oito vogais turcas',
+      columns: ['Vogal', 'Anterior/posterior', 'Arredondamento', 'Altura'],
+      rows: VOWEL_TRAITS.map((vowel) => [
+        [{ foreign: vowel.letter }],
+        vowel.position === 'anterior' ? 'Anterior' : 'Posterior',
+        vowel.rounded ? 'Arredondada' : 'Não arredondada',
+        vowel.height[0].toUpperCase() + vowel.height.slice(1),
+      ]),
+    },
+    {
+      type: 'callout',
+      tone: 'info',
+      title: 'Altura: três níveis ou dois?',
+      text: 'Este livro usa três níveis (alta, média e baixa). Outras gramáticas agrupam as vogais em dois: abertas (a, e, o, ö) e fechadas (ı, i, u, ü). Os dois jeitos descrevem as mesmas vogais; muda só o nível de detalhe.',
+    },
+    { type: 'heading', text: 'I sem ponto e İ com ponto' },
+    {
+      type: 'callout',
+      tone: 'danger',
+      title: 'Não são a mesma letra',
+      text: [
+        { foreign: 'I/ı' },
+        ' (sem ponto) e ',
+        { foreign: 'İ/i' },
+        ' (com ponto) são letras distintas, cada uma com maiúscula e minúscula próprias. A maiúscula de ',
+        { foreign: 'i' },
+        ' é ',
+        { foreign: 'İ' },
+        ', e a de ',
+        { foreign: 'ı' },
+        ' é ',
+        { foreign: 'I' },
+        '. Trocar uma pela outra pode mudar a palavra.',
+      ],
+    },
+    {
+      type: 'example',
+      foreign: 'ışık',
+      translation: 'luz',
+      focus: 'I/ı',
+      note: ['Aqui aparece o ', { foreign: 'ı' }, ' sem ponto, vogal posterior não arredondada.'],
+    },
+    {
+      type: 'example',
+      foreign: 'iş',
+      translation: 'trabalho',
+      focus: 'İ/i',
+      note: ['Aqui aparece o ', { foreign: 'i' }, ' com ponto, vogal anterior não arredondada.'],
+    },
+    { type: 'heading', text: 'O e Ö, U e Ü' },
+    {
+      type: 'paragraph',
+      text: [
+        { foreign: 'O' },
+        ' e ',
+        { foreign: 'U' },
+        ' são posteriores. ',
+        { foreign: 'Ö' },
+        ' e ',
+        { foreign: 'Ü' },
+        ' têm os mesmos lábios arredondados, mas a língua vai mais para a frente. Os dois pontos indicam essa diferença. ',
+        { foreign: 'Ü' },
+        ' não tem som igual ao do "u" do português.',
+      ],
+    },
+    {
+      type: 'example',
+      foreign: 'göz',
+      translation: 'olho',
+      focus: 'Ö/ö',
+      note: ['Vogal anterior arredondada, de altura média.'],
+    },
+    {
+      type: 'example',
+      foreign: 'üç',
+      translation: 'três',
+      focus: 'Ü/ü',
+      note: ['Vogal anterior arredondada, de altura alta.'],
+    },
+    {
+      type: 'callout',
+      tone: 'info',
+      title: 'Áudio ainda indisponível',
+      text: 'Os sons de ö e ü não têm equivalente simples no português, e ler a descrição não basta para pronunciá-los bem. O áudio de referência será adicionado em uma próxima etapa. Até lá, a classificação é só uma orientação.',
+    },
+  ],
+}
+
+export const ALPHABET_CHAPTER_4: ChapterContentData = {
+  inReview: true,
+  objective: 'Reconhecer as 21 consoantes turcas e identificar os sons que mais se afastam do que um falante de português espera.',
+  sources: SOURCES,
+  blocks: [
+    { type: 'heading', text: 'O que são consoantes' },
+    {
+      type: 'paragraph',
+      text: 'Consoantes são sons produzidos com algum obstáculo ao ar na boca ou na garganta. O turco tem 21 consoantes.',
+    },
+    {
+      type: 'paragraph',
+      text: ['As consoantes são ', consonants.map((letter) => letter.upper).join(', '), '.'],
+    },
+    { type: 'heading', text: 'Consoantes com valores próximos aos do português' },
+    {
+      type: 'paragraph',
+      text: [
+        'Muitas consoantes lembram as do português, como ',
+        { foreign: 'B' },
+        ', ',
+        { foreign: 'D' },
+        ', ',
+        { foreign: 'F' },
+        ', ',
+        { foreign: 'M' },
+        ', ',
+        { foreign: 'N' },
+        ', ',
+        { foreign: 'P' },
+        ', ',
+        { foreign: 'T' },
+        ' e ',
+        { foreign: 'Z' },
+        '. Isso é só um ponto de partida: o som exato pode variar, e o áudio de referência vai ajudar a conferir.',
+      ],
+    },
+    { type: 'heading', text: 'Consoantes que merecem atenção' },
+    {
+      type: 'table',
+      caption: 'Consoantes que merecem atenção',
+      columns: ['Letra', 'Ponto de atenção'],
+      rows: [
+        [[{ foreign: 'C/c' }], 'Representa o som /dʒ/, parecido com o "dj" de "dia" em muitas variedades do português brasileiro, e com o "j" do inglês em "jam".'],
+        [[{ foreign: 'Ç/ç' }], 'Representa o som /tʃ/, parecido com o "tch" de "tchau".'],
+        [[{ foreign: 'Ğ/ğ' }], ['É o ', { foreign: 'yumuşak ge' }, ' (g suave). Não deve ser lido como um "g" comum, e sua realização depende do contexto.']],
+        [[{ foreign: 'J/j' }], 'Representa o som /ʒ/, como o "j" de "janela".'],
+        [[{ foreign: 'Ş/ş' }], 'Representa o som /ʃ/, como o "ch" de "chuva".'],
+        [[{ foreign: 'Y/y' }], 'Representa o som /j/, como o início de "iate".'],
+      ],
+    },
+    { type: 'heading', text: 'C e Ç' },
+    {
+      type: 'paragraph',
+      text: [
+        { foreign: 'C' },
+        ' e ',
+        { foreign: 'Ç' },
+        ' são sons diferentes: o primeiro é sonoro (/dʒ/) e o segundo é surdo (/tʃ/). Trocar um pelo outro muda a palavra.',
+      ],
+    },
+    {
+      type: 'example',
+      foreign: 'cam',
+      translation: 'vidro',
+      focus: 'C/c',
+      note: ['Começa com o som /dʒ/.'],
+    },
+    {
+      type: 'example',
+      foreign: 'çay',
+      translation: 'chá',
+      focus: 'Ç/ç',
+      note: ['Começa com o som /tʃ/.'],
+    },
+    { type: 'heading', text: 'S e Ş' },
+    {
+      type: 'paragraph',
+      text: [
+        { foreign: 'S' },
+        ' é o "s" de "sapo"; ',
+        { foreign: 'Ş' },
+        ' é o "ch" de "chuva". A cedilha muda o som.',
+      ],
+    },
+    {
+      type: 'example',
+      foreign: 'su',
+      translation: 'água',
+      focus: 'S/s',
+      note: ['Começa com o som /s/.'],
+    },
+    {
+      type: 'example',
+      foreign: 'şeker',
+      translation: 'açúcar',
+      focus: 'Ş/ş',
+      note: ['Começa com o som /ʃ/.'],
+    },
+    { type: 'heading', text: 'Ğ, J e Y' },
+    {
+      type: 'list',
+      items: [
+        [{ foreign: 'Ğ' }, ' nunca começa uma palavra e não tem som de "g" de "gato".'],
+        [{ foreign: 'J' }, ' tem o som do "j" de "janela" e aparece em palavras como ', { foreign: 'jilet' }, ' (lâmina).'],
+        [{ foreign: 'Y' }, ' não é uma vogal no turco: é a consoante /j/, como em ', { foreign: 'yok' }, ' (não há).'],
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'info',
+      title: 'Áudio ainda indisponível',
+      text: 'Os sons descritos aqui são aproximações com o português e não substituem a pronúncia real. O áudio de referência será adicionado em uma próxima etapa. O Ğ, em especial, só se aprende bem ouvindo.',
     },
   ],
 }

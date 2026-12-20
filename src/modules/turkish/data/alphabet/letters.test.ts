@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { TURKISH_ALPHABET } from './letters'
+import { TURKISH_ALPHABET, VOWEL_TRAITS } from './letters'
 
 describe('turkish alphabet', () => {
   it('has 29 letters: 8 vowels and 21 consonants', () => {
@@ -29,5 +29,14 @@ describe('turkish alphabet', () => {
   it('has unique letters and names', () => {
     expect(new Set(TURKISH_ALPHABET.map((letter) => letter.upper)).size).toBe(29)
     expect(new Set(TURKISH_ALPHABET.map((letter) => letter.name)).size).toBe(29)
+  })
+
+  it('describes every vowel exactly once', () => {
+    const vowels = TURKISH_ALPHABET.filter((letter) => letter.kind === 'vowel').map((letter) => letter.lower)
+    expect(VOWEL_TRAITS.map((item) => item.letter)).toEqual(vowels)
+  })
+
+  it('rounds exactly o, ö, u and ü', () => {
+    expect(VOWEL_TRAITS.filter((item) => item.rounded).map((item) => item.letter)).toEqual(['o', 'ö', 'u', 'ü'])
   })
 })
