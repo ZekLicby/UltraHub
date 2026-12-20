@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router'
-import { BackLink, Box, Button, Typography } from '../../../components'
+import { BackLink, Box, ChapterContent, Button, Typography } from '../../../components'
+import type { TurkishChapter } from '../../../modules/turkish/data/levels'
 import {
   getChapterStatus,
   readChapterStatuses,
@@ -15,7 +16,8 @@ const PLACEHOLDER = [
   'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.',
 ]
 
-export function TurkishChapterPage({ bookId, chapterId }: { bookId: string; chapterId: string }) {
+export function TurkishChapterPage({ bookId, chapter }: { bookId: string; chapter: TurkishChapter }) {
+  const chapterId = chapter.id
   const { search } = useLocation()
   const [done, setDone] = useState(() => getChapterStatus(readChapterStatuses(), bookId, chapterId) === 'done')
 
@@ -33,13 +35,17 @@ export function TurkishChapterPage({ bookId, chapterId }: { bookId: string; chap
   return (
     <Box as="div" className={styles.screen}>
       <BackLink to={`${turkishPaths.book(bookId)}${search}`}>Voltar</BackLink>
-      <Box as="article" className={styles.content}>
-        {PLACEHOLDER.map((paragraph) => (
-          <Typography key={paragraph} lang="la">
-            {paragraph}
-          </Typography>
-        ))}
-      </Box>
+      {chapter.content ? (
+        <ChapterContent {...chapter.content} />
+      ) : (
+        <Box as="article" className={styles.content}>
+          {PLACEHOLDER.map((paragraph) => (
+            <Typography key={paragraph} lang="la">
+              {paragraph}
+            </Typography>
+          ))}
+        </Box>
+      )}
       <Button variant={done ? 'outline' : 'solid'} color={done ? 'gray' : 'green'} onClick={toggle}>
         {done ? 'Marcar como não concluído' : 'Finalizar capítulo'}
       </Button>

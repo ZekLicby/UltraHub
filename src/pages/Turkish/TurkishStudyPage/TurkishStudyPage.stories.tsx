@@ -84,3 +84,22 @@ export const BackKeepsTheStatusFilter: Story = {
     await expect(canvas.queryByRole('link', { name: /Apresentações/ })).toBeNull()
   },
 }
+
+export const AlphabetChapterShowsItsContent: Story = {
+  parameters: { initialEntries: [turkishPaths.chapter('alphabet', 'chapter-2')] },
+  play: async ({ canvas }) => {
+    await expect(await canvas.findByText('Conteúdo em revisão')).toBeVisible()
+    await expect(canvas.getByRole('table', { name: 'As 29 letras do alfabeto turco' })).toBeVisible()
+    await expect(canvas.getAllByRole('row')).toHaveLength(30)
+    await expect(canvas.getByRole('heading', { name: 'Fontes consultadas' })).toBeVisible()
+    await expect(canvas.getByRole('button', { name: 'Finalizar capítulo' })).toBeVisible()
+  },
+}
+
+export const ChaptersWithoutContentKeepThePlaceholder: Story = {
+  parameters: { initialEntries: [turkishPaths.chapter('alphabet', 'chapter-3')] },
+  play: async ({ canvas }) => {
+    await expect(await canvas.findByRole('button', { name: 'Finalizar capítulo' })).toBeVisible()
+    await expect(canvas.queryByText('Conteúdo em revisão')).toBeNull()
+  },
+}
