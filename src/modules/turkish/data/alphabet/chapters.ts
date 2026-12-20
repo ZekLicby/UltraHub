@@ -1,4 +1,5 @@
 import type { ChapterContentData } from '../levels'
+import { SIMPLE_SENTENCES, SPECIAL_LETTER_WORDS, SYLLABLE_DIVISIONS, SYLLABLE_STRUCTURES, VOWEL_WORDS } from './syllables'
 import { SORTING_EXAMPLE, SOUND_VALUES, TURKISH_ALPHABET, VOWEL_TRAITS } from './letters'
 
 const SOURCES = [
@@ -586,6 +587,96 @@ export const ALPHABET_CHAPTER_6: ChapterContentData = {
         'Em teclados sem essas teclas, não troque a letra por uma parecida (como c no lugar de ç): troque o teclado ou copie a letra certa.',
         'Use textos em UTF-8 e fontes que tenham esses caracteres. Se aparecer um quadrado ou um ponto de interrogação, a fonte ou a codificação está errada.',
       ],
+    },
+  ],
+}
+
+const dotted = (syllables: string[]) => syllables.join(' · ')
+
+export const ALPHABET_CHAPTER_7: ChapterContentData = {
+  inReview: true,
+  objective: 'Usar o que você aprendeu sobre letras e sons para dividir palavras em sílabas e ler palavras e frases simples.',
+  sources: SOURCES,
+  blocks: [
+    { type: 'heading', text: 'O que é uma sílaba' },
+    {
+      type: 'paragraph',
+      text: 'Sílaba é um grupo de sons pronunciado de uma vez. Em turco, toda sílaba tem uma vogal, e só uma. Por isso, uma palavra tem tantas sílabas quanto vogais.',
+    },
+    {
+      type: 'example',
+      foreign: 'Tür-ki-ye',
+      translation: 'Turquia',
+      focus: 'três vogais, três sílabas',
+      note: ['As vogais são ', { foreign: 'ü' }, ', ', { foreign: 'i' }, ' e ', { foreign: 'e' }, '.'],
+    },
+    { type: 'heading', text: 'Estruturas de sílaba frequentes' },
+    {
+      type: 'table',
+      caption: 'Estruturas de sílaba frequentes',
+      columns: ['Estrutura', 'Composição', 'Exemplo', 'Significado'],
+      rows: SYLLABLE_STRUCTURES.map((item) => [item.pattern, item.description, [{ foreign: item.example.word }], item.example.meaning]),
+    },
+    {
+      type: 'callout',
+      tone: 'info',
+      title: 'Nem toda palavra segue um único padrão',
+      text: ['Essas são as estruturas mais comuns, não uma regra para todas as palavras. Palavras de origem estrangeira podem começar com duas consoantes, como ', { foreign: 'spor' }, ' (esporte), algo raro em palavras turcas de origem.'],
+    },
+    { type: 'heading', text: 'Como separar em sílabas' },
+    {
+      type: 'list',
+      items: [
+        'Cada vogal forma o centro de uma sílaba.',
+        'Uma consoante entre duas vogais vai para a sílaba da segunda vogal.',
+        'Quando há duas consoantes entre vogais, elas se separam, uma em cada sílaba.',
+        'Duas vogais seguidas ficam em sílabas diferentes: não existem ditongos na escrita.',
+      ],
+    },
+    {
+      type: 'table',
+      caption: 'Separação silábica em exemplos',
+      columns: ['Palavra', 'Sílabas', 'Significado'],
+      rows: SYLLABLE_DIVISIONS.map((item) => [[{ foreign: item.word }], [{ foreign: dotted(item.syllables) }], item.meaning]),
+    },
+    { type: 'heading', text: 'Leitura progressiva' },
+    {
+      type: 'paragraph',
+      text: 'Comece por palavras curtas e familiares e vá aumentando. Para ler uma palavra, leia letra por letra, junte em sílabas e depois pronuncie a palavra inteira.',
+    },
+    {
+      type: 'table',
+      caption: 'Uma palavra com cada vogal',
+      columns: ['Vogal', 'Palavra', 'Sílabas', 'Significado'],
+      rows: VOWEL_WORDS.map((item) => [[{ foreign: item.vowel }], [{ foreign: item.example.word }], [{ foreign: dotted(item.example.syllables) }], item.example.meaning]),
+    },
+    {
+      type: 'table',
+      caption: 'Palavras com letras especiais',
+      columns: ['Letra', 'Palavra', 'Sílabas', 'Significado'],
+      rows: SPECIAL_LETTER_WORDS.map((item) => [[{ foreign: item.letter }], [{ foreign: item.example.word }], [{ foreign: dotted(item.example.syllables) }], item.example.meaning]),
+    },
+    { type: 'heading', text: 'Frases muito simples' },
+    {
+      type: 'list',
+      items: SIMPLE_SENTENCES.map((sentence) => [{ foreign: sentence.text }, ' — ', sentence.meaning]),
+    },
+    { type: 'heading', text: 'Grafia e pronúncia na leitura' },
+    {
+      type: 'paragraph',
+      text: 'A escrita turca é bastante regular: ao ler, você pode confiar nas letras e nos sons dos capítulos anteriores. Cuidado com as armadilhas: I sem ponto e İ com ponto, C e Ç, S e Ş, e o Ğ, que alonga a vogal anterior em palavras como dağ.',
+    },
+    {
+      type: 'callout',
+      tone: 'info',
+      title: 'O que este capítulo não cobre',
+      text: 'Acentuação das palavras e harmonia vocálica não fazem parte deste capítulo. Elas aparecem em livros mais adiante.',
+    },
+    {
+      type: 'callout',
+      tone: 'info',
+      title: 'Áudio ainda indisponível',
+      text: 'As palavras e frases aparecem só por escrito. O áudio de referência, para conferir sua leitura, será adicionado em uma próxima etapa.',
     },
   ],
 }
