@@ -48,7 +48,7 @@ Antes de rodar as stories como testes pela primeira vez, instale o navegador usa
 npx playwright install chromium
 ```
 
-No GitHub, o workflow [`ci.yml`](.github/workflows/ci.yml) roda lint, build e todos os testes em cada pull request e em cada push na `main`.
+No GitHub, o workflow [`ci.yml`](.github/workflows/ci.yml) roda lint, build e todos os testes em cada pull request e em cada push na `main` ou na `develop`.
 
 ## Tecnologias
 

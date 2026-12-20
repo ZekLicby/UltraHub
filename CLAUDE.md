@@ -78,6 +78,11 @@ Painel, trilha N5 (kana → lições → checkpoint), revisão SRS (FSRS), estat
 - Stories geradas por IA: `tags: ['ai-generated']`, mais `'needs-work'` até passarem no Vitest.
 - Em `play`, `canvas` e `userEvent` vêm dos argumentos; `expect` de `storybook/test`.
 
+## Fluxo de branches
+
+- Branches de trabalho saem da `develop`, e os pull requests vão para ela.
+- A `main` só recebe o pacote da `develop`, por um único pull request: cada merge nela publica na Vercel.
+
 ## Preferências de trabalho
 
 - **README antes de cada commit**: verifique se a implementação toca em algum tópico que o `README.md` já tem e, se tocar, atualize-o. Não adicione tópicos novos sem solicitação do usuário.
