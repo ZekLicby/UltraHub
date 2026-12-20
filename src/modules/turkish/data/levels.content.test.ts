@@ -4,8 +4,8 @@ import { TURKISH_LEVELS } from './levels'
 const alphabet = TURKISH_LEVELS.flatMap((level) => level.books).find((book) => book.id === 'alphabet')!
 
 describe('alphabet book content', () => {
-  it('has written content for chapters 1 to 4', () => {
-    for (const chapter of alphabet.chapters.slice(0, 4)) {
+  it('has written content for chapters 1 to 6', () => {
+    for (const chapter of alphabet.chapters.slice(0, 6)) {
       expect(chapter.content).toBeDefined()
     }
   })
@@ -13,6 +13,11 @@ describe('alphabet book content', () => {
   it('classifies the 8 vowels in the table of chapter 3', () => {
     const table = alphabet.chapters[2].content?.blocks.find((block) => block.type === 'table')
     expect(table?.type === 'table' && table.rows).toHaveLength(8)
+  })
+
+  it('has a sound table with the 29 letters in chapter 5', () => {
+    const table = alphabet.chapters[4].content?.blocks.find((block) => block.type === 'table')
+    expect(table?.type === 'table' && table.rows).toHaveLength(29)
   })
 
   it('registers the sources of every written chapter', () => {

@@ -97,7 +97,7 @@ export const AlphabetChapterShowsItsContent: Story = {
 }
 
 export const ChaptersWithoutContentKeepThePlaceholder: Story = {
-  parameters: { initialEntries: [turkishPaths.chapter('alphabet', 'chapter-5')] },
+  parameters: { initialEntries: [turkishPaths.chapter('alphabet', 'chapter-7')] },
   play: async ({ canvas }) => {
     await expect(await canvas.findByRole('button', { name: 'Finalizar capítulo' })).toBeVisible()
     await expect(canvas.queryByText('Conteúdo em revisão')).toBeNull()
@@ -121,5 +121,24 @@ export const ConsonantsChapterHighlightsTheSpecialSounds: Story = {
     await expect(canvas.getByRole('table', { name: 'Consoantes que merecem atenção' })).toBeVisible()
     await expect(canvas.getAllByRole('row')).toHaveLength(7)
     await expect(canvas.getByRole('button', { name: 'Finalizar capítulo' })).toBeVisible()
+  },
+}
+
+export const PronunciationChapterListsTheSoundOfEveryLetter: Story = {
+  parameters: { initialEntries: [turkishPaths.chapter('alphabet', 'chapter-5')] },
+  play: async ({ canvas }) => {
+    await expect(await canvas.findByText('Conteúdo em revisão')).toBeVisible()
+    await expect(canvas.getByRole('table', { name: 'Sons das 29 letras do alfabeto turco' })).toBeVisible()
+    await expect(canvas.getByRole('table', { name: 'Comportamento do Ğ por contexto' })).toBeVisible()
+  },
+}
+
+export const SpellingChapterConvertsCaseWithTheTurkishRules: Story = {
+  parameters: { initialEntries: [turkishPaths.chapter('alphabet', 'chapter-6')] },
+  play: async ({ canvas }) => {
+    await expect(await canvas.findByText('Conteúdo em revisão')).toBeVisible()
+    const table = canvas.getByRole('table', { name: 'Conversão entre maiúsculas e minúsculas' })
+    await expect(table).toHaveTextContent('İŞ')
+    await expect(table).toHaveTextContent('IŞIK')
   },
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { TURKISH_ALPHABET, VOWEL_TRAITS } from './letters'
+import { SORTING_EXAMPLE, SOUND_VALUES, TURKISH_ALPHABET, VOWEL_TRAITS } from './letters'
 
 describe('turkish alphabet', () => {
   it('has 29 letters: 8 vowels and 21 consonants', () => {
@@ -38,5 +38,14 @@ describe('turkish alphabet', () => {
 
   it('rounds exactly o, ö, u and ü', () => {
     expect(VOWEL_TRAITS.filter((item) => item.rounded).map((item) => item.letter)).toEqual(['o', 'ö', 'u', 'ü'])
+  })
+
+  it('describes the sound of every letter', () => {
+    expect(Object.keys(SOUND_VALUES).sort()).toEqual(TURKISH_ALPHABET.map((letter) => letter.upper).sort())
+  })
+
+  it('keeps the sorting example in Turkish alphabetical order', () => {
+    const collator = new Intl.Collator('tr')
+    expect([...SORTING_EXAMPLE].sort(collator.compare)).toEqual(SORTING_EXAMPLE)
   })
 })
