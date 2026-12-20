@@ -7,9 +7,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Node.js 24 ou superior (exigência do `ts-fsrs` v6).
 
 - `npm run dev` · `npm run build` (inclui typecheck; só os tipos: `npx tsc -b`) · `npm run lint`
-- `npm run test:unit` — testes de lógica (`src/**/*.test.ts`, hoje só no Japonês)
+- `npm test` — unitários + stories; rode após mudar telas
+- `npm run test:unit` — testes de lógica e proteções do projeto (`src/**/*.test.ts`, `scripts/**/*.test.ts`)
 - `npm run storybook` — http://localhost:6006
-- `npx vitest --project storybook run [arquivo]` — stories como testes (cada story com `play` é um teste)
+- `npm run test:stories -- [arquivo]` — stories como testes (cada story com `play` é um teste)
+- Use os scripts do `npm` em vez de `npx vitest`: no Windows, caminho iniciado em `c:` minúsculo quebra o Vitest, e `scripts/run-vitest.mjs` corrige isso.
 
 ## Arquitetura
 
@@ -72,7 +74,7 @@ Painel, trilha N5 (kana → lições → checkpoint), revisão SRS (FSRS), estat
 
 ## Storybook
 
-- `.storybook/preview.tsx` carrega o CSS real e o `MemoryRouter` (URL inicial: `parameters.initialEntries`). Providers, portais ou mocks globais entram ali, não em cada story.
+- `.storybook/preview.tsx` carrega o CSS real e o `MemoryRouter` (URL inicial: `parameters.initialEntries`). Providers, portais ou mocks globais entram ali, não em cada story. Não adicione router em story (`src/stories.test.ts` barra).
 - Stories geradas por IA: `tags: ['ai-generated']`, mais `'needs-work'` até passarem no Vitest.
 - Em `play`, `canvas` e `userEvent` vêm dos argumentos; `expect` de `storybook/test`.
 

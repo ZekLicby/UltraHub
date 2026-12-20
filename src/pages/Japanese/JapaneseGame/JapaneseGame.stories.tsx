@@ -32,35 +32,39 @@ async function waitForNextCard(canvas: ReturnType<typeof within>) {
   await waitFor(() => expect(canvas.getByRole('textbox')).toBeEnabled(), slow)
 }
 
-export const ModulesPageGroupsAlphabetAndWords: Story = {
+export const PracticePageOffersActivitiesAndFreeTraining: Story = {
   parameters: { initialEntries: [japanesePaths.practice] },
   play: async ({ canvas, userEvent }) => {
-    const alphabet = within(canvas.getByRole('region', { name: 'Alfabeto' }))
-    const words = within(canvas.getByRole('region', { name: 'Palavras' }))
-    for (const section of [alphabet, words]) {
-      await expect(section.getByText('Hiragana')).toBeVisible()
-      await expect(section.getByText('Katakana')).toBeVisible()
-      await expect(section.getByText('Kanji')).toBeVisible()
-    }
-    await expect(canvas.getAllByText('Em breve')).toHaveLength(4)
-    await expect(canvas.getByText('Memorize os katakanas um a um.').closest('[aria-disabled]')).not.toBeNull()
-    await expect(alphabet.getByRole('link', { name: /Hiragana/ })).not.toHaveAttribute('aria-disabled')
-    await expect(alphabet.getAllByRole('link')).toHaveLength(1)
-    await expect(words.getAllByRole('link')).toHaveLength(1)
+    const tabs = within(canvas.getByRole('tablist', { name: 'Atividades de japonês' })).getAllByRole('tab')
+    await expect(tabs).toHaveLength(6)
+    await expect(tabs[0]).toHaveAttribute('aria-selected', 'true')
 
-    await userEvent.click(alphabet.getByRole('link', { name: /Hiragana/ }))
+    const free = within(canvas.getByRole('region', { name: 'Treinos livres' }))
+    await expect(free.getAllByRole('link')).toHaveLength(2)
+
+    await userEvent.click(free.getByRole('link', { name: /Hiragana/ }))
     await expect(canvas.getByRole('heading', { name: 'Praticar hiragana' })).toBeVisible()
     await userEvent.click(canvas.getByRole('link', { name: 'Módulos' }))
-    await userEvent.click(within(canvas.getByRole('region', { name: 'Palavras' })).getByRole('link', { name: /Hiragana/ }))
+    await userEvent.click(within(canvas.getByRole('region', { name: 'Treinos livres' })).getByRole('link', { name: /Palavras/ }))
     await expect(canvas.getByRole('heading', { name: 'Praticar palavras' })).toBeVisible()
   },
 }
 
-export const ModulesPageHasBackLinkToJapanese: Story = {
+export const PracticeTabsSwitchTheActivity: Story = {
+  parameters: { initialEntries: [`${japanesePaths.practice}?activity=unknown`] },
+  play: async ({ canvas, userEvent }) => {
+    await expect(canvas.getByRole('tab', { name: /Hiragana e Katakana/ })).toHaveAttribute('aria-selected', 'true')
+    await userEvent.click(canvas.getByRole('tab', { name: /Ditado/ }))
+    await expect(canvas.getByRole('tab', { name: /Ditado/ })).toHaveAttribute('aria-selected', 'true')
+    await expect(canvas.getByRole('heading', { name: 'Escreva o que ouviu em japonês' })).toBeVisible()
+  },
+}
+
+export const PracticePageHasBackLinkToJapanese: Story = {
   parameters: { initialEntries: [japanesePaths.practice] },
   play: async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole('link', { name: 'Voltar' }))
-    await expect(await canvas.findByRole('heading', { name: 'Suas atividades' })).toBeVisible()
+    await userEvent.click(canvas.getByRole('link', { name: 'Voltar ao japonês' }))
+    await expect(await canvas.findByRole('heading', { name: 'Visão geral' })).toBeVisible()
   },
 }
 
@@ -207,16 +211,16 @@ export const WordsMeaningModeHidesMeaning: Story = {
   },
 }
 
-export const GameWithoutSessionRedirectsToModules: Story = {
+export const GameWithoutSessionRedirectsToPractice: Story = {
   parameters: { initialEntries: [japanesePaths.game] },
   play: async ({ canvas }) => {
-    await expect(await canvas.findByRole('heading', { name: 'O que você quer praticar?' })).toBeVisible()
+    await expect(await canvas.findByRole('heading', { name: 'Treine japonês em uso' })).toBeVisible()
   },
 }
 
-export const ResultWithoutSessionRedirectsToModules: Story = {
+export const ResultWithoutSessionRedirectsToPractice: Story = {
   parameters: { initialEntries: [japanesePaths.result] },
   play: async ({ canvas }) => {
-    await expect(await canvas.findByRole('heading', { name: 'O que você quer praticar?' })).toBeVisible()
+    await expect(await canvas.findByRole('heading', { name: 'Treine japonês em uso' })).toBeVisible()
   },
 }

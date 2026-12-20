@@ -37,15 +37,18 @@ O terminal mostra o endereço local do app.
 | Comando | O que faz |
 | --- | --- |
 | `npm run lint` | Analisa o código com ESLint |
+| `npm test` | Roda os testes unitários e, em seguida, as stories |
 | `npm run test:unit` | Roda os testes unitários de lógica |
 | `npm run storybook` | Abre o Storybook em http://localhost:6006 |
-| `npx vitest --project storybook run` | Roda as stories como testes no navegador |
+| `npm run test:stories` | Roda as stories como testes no navegador |
 
 Antes de rodar as stories como testes pela primeira vez, instale o navegador usado por elas:
 
 ```bash
 npx playwright install chromium
 ```
+
+No GitHub, o workflow [`ci.yml`](.github/workflows/ci.yml) roda lint, build e todos os testes em cada pull request e em cada push na `main`.
 
 ## Tecnologias
 
