@@ -9,7 +9,12 @@ export function TurkishStudyPage() {
   const [statuses] = useState(readChapterStatuses)
   const shelves = TURKISH_LEVELS.map((level) => ({
     ...level,
-    books: level.books.map((book) => ({ ...book, to: turkishPaths.book(book.id), status: getBookStatus(book, statuses) })),
+    books: level.books.map((book) => ({
+      id: book.id,
+      title: book.title,
+      to: book.comingSoon ? undefined : turkishPaths.book(book.id),
+      status: getBookStatus(book, statuses),
+    })),
   }))
 
   return (

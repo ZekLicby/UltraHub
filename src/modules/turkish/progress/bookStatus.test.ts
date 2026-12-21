@@ -10,12 +10,14 @@ import {
 
 const store = new Map<string, string>()
 
+const content = { objective: 'Objetivo', blocks: [] }
+
 const book: TurkishBook = {
   id: 'alphabet',
   title: 'Alfabeto',
   chapters: [
-    { id: 'chapter-1', title: 'Um' },
-    { id: 'chapter-2', title: 'Dois' },
+    { id: 'chapter-1', title: 'Um', content },
+    { id: 'chapter-2', title: 'Dois', content },
   ],
 }
 

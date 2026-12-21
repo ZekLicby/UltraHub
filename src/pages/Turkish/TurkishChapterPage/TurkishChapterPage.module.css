@@ -5,13 +5,6 @@
   gap: var(--space-5);
 }
 
-.content {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  max-width: 70ch;
-}
-
 .finish {
   align-self: flex-start;
 }

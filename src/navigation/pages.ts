@@ -219,7 +219,7 @@ export const quizDetailPages:PageDefinition[] = QUIZ_CATEGORIES.flatMap((categor
 export const turkishDetailPages: PageDefinition[] = [
   detailPage('turkish-study', turkishPaths.study, 'Turco: estudo', 'Escolha um livro para estudar.'),
   ...TURKISH_LEVELS.flatMap((level) =>
-    level.books.flatMap((book) => [
+    level.books.filter((book) => !book.comingSoon).flatMap((book) => [
       detailPage(`turkish-book-${book.id}`, turkishPaths.book(book.id), book.title, level.title),
       ...book.chapters.map((chapter) =>
         detailPage(
