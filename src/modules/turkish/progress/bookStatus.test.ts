@@ -63,4 +63,12 @@ describe('book status', () => {
   it('stays new for a book without chapters', () => {
     expect(getBookStatus({ ...book, chapters: [] }, {})).toBe('new')
   })
+
+  it('ignores saved chapters that no longer exist in the book', () => {
+    saveChapterStatus('alphabet', 'chapter-8', 'done')
+    expect(status()).toBe('new')
+    saveChapterStatus('alphabet', 'chapter-1', 'done')
+    saveChapterStatus('alphabet', 'chapter-2', 'done')
+    expect(status()).toBe('done')
+  })
 })
