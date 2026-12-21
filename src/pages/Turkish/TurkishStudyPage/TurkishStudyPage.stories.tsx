@@ -37,7 +37,7 @@ export const BookStatusFollowsItsChapters: Story = {
       await userEvent.click(await canvas.findByRole('button', { name: 'Finalizar capítulo' }))
       await back()
     }
-    await expect(shelf().getAllByRole('link', { name: /Novo/ })).toHaveLength(3)
+    await expect(shelf().getAllByRole('link', { name: /Novo/ })).toHaveLength(1)
 
     await openBook()
     await expect(await canvas.findAllByRole('link', { name: /Novo/ })).toHaveLength(7)
@@ -76,13 +76,35 @@ export const BookStatusFollowsItsChapters: Story = {
 export const BackKeepsTheStatusFilter: Story = {
   parameters: { initialEntries: [`${turkishPaths.study}?status=new`] },
   play: async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole('link', { name: /Apresentações/ }))
-    await userEvent.click(await canvas.findByRole('link', { name: /Exemplo A/ }))
+    await userEvent.click(canvas.getByRole('link', { name: /Alfabeto/ }))
+    await userEvent.click(await canvas.findByRole('link', { name: /Introdução/ }))
     await expect(await canvas.findByRole('button', { name: 'Finalizar capítulo' })).toBeVisible()
     await userEvent.click(canvas.getByRole('link', { name: 'Voltar' }))
     await userEvent.click(await canvas.findByRole('link', { name: 'Voltar' }))
     await expect(await canvas.findByRole('button', { name: 'Novos' })).toHaveAttribute('aria-pressed', 'true')
-    await expect(canvas.queryByRole('link', { name: /Apresentações/ })).toBeNull()
+    await expect(canvas.queryByRole('link', { name: /Alfabeto/ })).toBeNull()
+  },
+}
+
+export const FutureBooksAreDisabledWithComingSoon: Story = {
+  parameters: { initialEntries: [turkishPaths.study] },
+  play: async ({ canvas }) => {
+    const shelf = within(await canvas.findByRole('region', { name: 'Nível 1' }))
+    await expect(shelf.getByText('Saudações e despedidas')).toBeVisible()
+    await expect(shelf.getByText('Apresentações')).toBeVisible()
+    await expect(shelf.getAllByText('Em breve')).toHaveLength(2)
+    await expect(shelf.queryByRole('link', { name: /Saudações/ })).toBeNull()
+    await expect(shelf.queryByRole('link', { name: /Apresentações/ })).toBeNull()
+    await expect(shelf.getByRole('link', { name: /Alfabeto/ })).toBeVisible()
+  },
+}
+
+export const FutureBooksDoNotAppearInStatusFilters: Story = {
+  parameters: { initialEntries: [`${turkishPaths.study}?status=new`] },
+  play: async ({ canvas }) => {
+    await expect(await canvas.findByRole('link', { name: /Alfabeto/ })).toBeVisible()
+    await expect(canvas.queryByText('Saudações e despedidas')).toBeNull()
+    await expect(canvas.queryByText('Em breve')).toBeNull()
   },
 }
 
@@ -94,14 +116,6 @@ export const AlphabetChapterShowsItsContent: Story = {
     await expect(canvas.getAllByRole('row')).toHaveLength(30)
     await expect(canvas.getByRole('heading', { name: 'Fontes consultadas' })).toBeVisible()
     await expect(canvas.getByRole('button', { name: 'Finalizar capítulo' })).toBeVisible()
-  },
-}
-
-export const ChaptersWithoutContentKeepThePlaceholder: Story = {
-  parameters: { initialEntries: [turkishPaths.chapter('greetings', 'chapter-1')] },
-  play: async ({ canvas }) => {
-    await expect(await canvas.findByRole('button', { name: 'Finalizar capítulo' })).toBeVisible()
-    await expect(canvas.queryByText('Conteúdo em revisão')).toBeNull()
   },
 }
 
