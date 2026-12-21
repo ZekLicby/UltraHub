@@ -4,6 +4,13 @@
   gap: var(--space-2);
 }
 
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
 .books {
   --book-width: 14rem;
   --board: var(--space-2);

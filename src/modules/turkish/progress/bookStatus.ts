@@ -30,6 +30,25 @@ export function saveChapterStatus(bookId: string, chapterId: string, status: Sto
   }
 }
 
+export function resetBooksProgress(bookIds: string[]): void {
+  try {
+    const kept = Object.fromEntries(
+      Object.entries(readChapterStatuses()).filter(([key]) => !bookIds.some((bookId) => key.startsWith(`${bookId}/`))),
+    )
+    localStorage.setItem(CHAPTERS_STORAGE_KEY, JSON.stringify(kept))
+  } catch {
+    return
+  }
+}
+
+export function resetBookProgress(bookId: string): void {
+  resetBooksProgress([bookId])
+}
+
+export function hasBooksProgress(bookIds: string[], statuses: ChapterStatuses): boolean {
+  return Object.keys(statuses).some((key) => bookIds.some((bookId) => key.startsWith(`${bookId}/`)))
+}
+
 export function getChapterStatus(statuses: ChapterStatuses, bookId: string, chapterId: string): StudyStatus {
   return statuses[chapterKey(bookId, chapterId)] ?? 'new'
 }

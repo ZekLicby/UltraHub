@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { useSearchParams } from 'react-router'
 import { BookCard, type BookStatus } from '../BookCard/BookCard'
 import { Bookshelf } from '../Bookshelf/Bookshelf'
@@ -10,6 +11,7 @@ export interface BookcaseShelf {
   id: string
   title: string
   description?: string
+  actions?: ReactNode
   books: { id: string; title: string; to?: string; status?: BookStatus }[]
 }
 
@@ -92,7 +94,7 @@ export function Bookcase({ shelves }: BookcaseProps) {
       </Box>
       {visible.length === 0 && <Typography role="status">Nenhum livro com esse status.</Typography>}
       {visible.map((shelf) => (
-        <Bookshelf key={shelf.id} title={shelf.title} description={shelf.description}>
+        <Bookshelf key={shelf.id} title={shelf.title} description={shelf.description} actions={shelf.actions}>
           {shelf.books.map((book) => (
             <BookCard key={book.id} number={book.number} title={book.title} to={book.to && `${book.to}${search}`} status={book.status} />
           ))}

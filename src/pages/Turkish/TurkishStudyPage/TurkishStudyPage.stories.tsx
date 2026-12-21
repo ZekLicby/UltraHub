@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect, within } from 'storybook/test'
+import { expect, screen, waitFor, within } from 'storybook/test'
 import { AppRoutes } from '../../../AppRoutes'
 import { TURKISH_LEVELS } from '../../../modules/turkish/data/levels'
 import { CHAPTERS_STORAGE_KEY } from '../../../modules/turkish/progress/bookStatus'
@@ -210,5 +210,79 @@ export const EveryLevelBecomesAShelfWithItsFilter: Story = {
     } else {
       await expect(filter).toBeNull()
     }
+  },
+}
+
+const withProgress = () =>
+  localStorage.setItem(
+    CHAPTERS_STORAGE_KEY,
+    JSON.stringify({
+      'alphabet/chapter-1': 'done',
+      'alphabet/chapter-2': 'reading',
+      'greetings/chapter-1': 'reading',
+    }),
+  )
+
+const stored = () => JSON.parse(localStorage.getItem(CHAPTERS_STORAGE_KEY) ?? '{}') as Record<string, string>
+
+export const ResetBookProgressAfterConfirming: Story = {
+  parameters: { initialEntries: [turkishPaths.book('alphabet')] },
+  beforeEach: withProgress,
+  play: async ({ canvas, userEvent }) => {
+    await expect(await canvas.findByRole('link', { name: /Introdução/ })).toHaveTextContent('Concluído')
+    await userEvent.click(canvas.getByRole('button', { name: 'Ações do livro Alfabeto' }))
+    await userEvent.click(await screen.findByRole('button', { name: 'Reiniciar progresso do livro' }))
+    const dialog = await screen.findByRole('alertdialog')
+    await expect(within(dialog).getByText('Reiniciar o livro Alfabeto?')).toBeVisible()
+    await expect(within(dialog).getByText(/dos 7 capítulos/)).toBeVisible()
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Reiniciar' }))
+    await waitFor(() => expect(canvas.getAllByRole('link', { name: /Novo/ })).toHaveLength(7))
+    await expect(canvas.queryByRole('button', { name: 'Ações do livro Alfabeto' })).toBeNull()
+    await expect(stored()).toEqual({ 'greetings/chapter-1': 'reading' })
+  },
+}
+
+export const CancelingKeepsTheBookProgress: Story = {
+  parameters: { initialEntries: [turkishPaths.book('alphabet')] },
+  beforeEach: withProgress,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(await canvas.findByRole('button', { name: 'Ações do livro Alfabeto' }))
+    await userEvent.click(await screen.findByRole('button', { name: 'Reiniciar progresso do livro' }))
+    await userEvent.click(within(await screen.findByRole('alertdialog')).getByRole('button', { name: 'Cancelar' }))
+    await waitFor(() => expect(screen.queryByRole('alertdialog')).toBeNull())
+    await expect(canvas.getByRole('link', { name: /Introdução/ })).toHaveTextContent('Concluído')
+    await expect(stored()).toHaveProperty('alphabet/chapter-1', 'done')
+  },
+}
+
+export const BookWithoutProgressHasNoResetMenu: Story = {
+  parameters: { initialEntries: [turkishPaths.book('alphabet')] },
+  play: async ({ canvas }) => {
+    await expect(await canvas.findAllByRole('link', { name: /Novo/ })).toHaveLength(7)
+    await expect(canvas.queryByRole('button', { name: 'Ações do livro Alfabeto' })).toBeNull()
+  },
+}
+
+export const ResetShelfProgressAfterConfirming: Story = {
+  parameters: { initialEntries: [turkishPaths.study] },
+  beforeEach: withProgress,
+  play: async ({ canvas, userEvent }) => {
+    await expect(await canvas.findByRole('link', { name: /Alfabeto.*Lendo/ })).toBeVisible()
+    await userEvent.click(canvas.getByRole('button', { name: 'Ações da estante Nível 1' }))
+    await userEvent.click(await screen.findByRole('button', { name: 'Reiniciar progresso da estante' }))
+    const dialog = await screen.findByRole('alertdialog')
+    await expect(within(dialog).getByText('Reiniciar a estante Nível 1?')).toBeVisible()
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Reiniciar' }))
+    await waitFor(() => expect(canvas.getByRole('link', { name: /Alfabeto.*Novo/ })).toBeVisible())
+    await expect(canvas.queryByRole('button', { name: 'Ações da estante Nível 1' })).toBeNull()
+    await expect(stored()).toEqual({})
+  },
+}
+
+export const ShelfWithoutProgressHasNoResetMenu: Story = {
+  parameters: { initialEntries: [turkishPaths.study] },
+  play: async ({ canvas }) => {
+    await expect(await canvas.findByRole('region', { name: 'Nível 1' })).toBeVisible()
+    await expect(canvas.queryByRole('button', { name: 'Ações da estante Nível 1' })).toBeNull()
   },
 }
