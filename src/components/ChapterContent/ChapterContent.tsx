@@ -1,4 +1,6 @@
 import { Fragment, type ReactNode } from 'react'
+import * as Collapsible from '@radix-ui/react-collapsible'
+import { ChevronDown } from 'lucide-react'
 import { Callout, type CalloutProps } from '../Callout/Callout'
 import { ChapterOutline } from '../ChapterOutline/ChapterOutline'
 import { Tag } from '../Tag/Tag'
@@ -15,10 +17,18 @@ export type ChapterBlock =
   | { type: 'callout'; tone?: CalloutProps['tone']; title: string; text: RichText }
   | { type: 'example'; foreign: string; translation: string; focus?: string; note?: RichText }
 
+export type ChapterSourceRole = 'supports' | 'to-verify'
+
 export interface ChapterSource {
   label: string
   url?: string
+  role?: ChapterSourceRole
 }
+
+const SOURCE_GROUPS: { role: ChapterSourceRole; title: string }[] = [
+  { role: 'supports', title: 'Embasa este capítulo' },
+  { role: 'to-verify', title: 'Base do livro, a conferir na revisão' },
+]
 
 export interface ChapterContentProps {
   objective: RichText
@@ -169,24 +179,40 @@ export function ChapterContent({ objective, blocks, sources = [], inReview, lang
           )}
           {blocks.map(block)}
           {sources.length > 0 && (
-            <section className={styles.sources} aria-labelledby="chapter-sources">
-              <Typography id="chapter-sources" as="h2" variant="label" uppercase>
-                Fontes consultadas
+            <Collapsible.Root className={styles.sources}>
+              <Typography as="h2" variant="label" uppercase>
+                <Collapsible.Trigger className={styles.sourcesTrigger}>
+                  Referências ({sources.length})
+                  <ChevronDown className={styles.sourcesChevron} size={16} aria-hidden="true" />
+                </Collapsible.Trigger>
               </Typography>
-              <ul className={styles.list}>
-                {sources.map((source) => (
-                  <li key={source.label}>
-                    {source.url ? (
-                      <a href={source.url} target="_blank" rel="noopener noreferrer">
-                        {source.label}
-                      </a>
-                    ) : (
-                      source.label
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </section>
+              <Collapsible.Content className={styles.sourcesPanel}>
+                {SOURCE_GROUPS.map((group) => {
+                  const items = sources.filter((source) => (source.role ?? 'supports') === group.role)
+                  if (items.length === 0) return null
+                  return (
+                    <div key={group.role} className={styles.sourcesGroup}>
+                      <Typography as="h3" variant="caption" weight="bold">
+                        {group.title}
+                      </Typography>
+                      <ul className={styles.list}>
+                        {items.map((source) => (
+                          <li key={source.label}>
+                            {source.url ? (
+                              <a href={source.url} target="_blank" rel="noopener noreferrer">
+                                {source.label}
+                              </a>
+                            ) : (
+                              source.label
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )
+                })}
+              </Collapsible.Content>
+            </Collapsible.Root>
           )}
           {footer}
         </article>
