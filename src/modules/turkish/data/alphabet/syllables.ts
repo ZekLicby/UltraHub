@@ -21,7 +21,7 @@ export const SYLLABLE_STRUCTURES: { pattern: string; description: string; exampl
 
 export const SYLLABLE_DIVISIONS: SyllableExample[] = [
   example('ma-sa', 'mesa'),
-  example('ka-lem', 'caneta'),
+  example('ka-lem', 'caneta, lápis'),
   example('ço-cuk', 'criança'),
   example('şe-ker', 'açúcar'),
   example('a-ğaç', 'árvore'),
