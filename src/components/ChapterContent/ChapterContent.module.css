@@ -124,3 +124,9 @@
   color: var(--color-text-muted);
   font-size: var(--font-size-sm);
 }
+
+.exampleWord {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}

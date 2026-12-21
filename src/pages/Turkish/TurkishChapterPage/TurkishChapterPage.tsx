@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router'
-import { BackLink, Box, ChapterContent, Button, Typography } from '../../../components'
+import { BackLink, Box, ChapterContent, Button, TurkishAudioButton, Typography } from '../../../components'
 import type { TurkishChapter } from '../../../modules/turkish/data/levels'
 import {
   getChapterStatus,
@@ -36,7 +36,7 @@ export function TurkishChapterPage({ bookId, chapter }: { bookId: string; chapte
     <Box as="div" className={styles.screen}>
       <BackLink to={`${turkishPaths.book(bookId)}${search}`}>Voltar</BackLink>
       {chapter.content ? (
-        <ChapterContent {...chapter.content} />
+        <ChapterContent {...chapter.content} renderAudio={(text) => <TurkishAudioButton text={text} />} />
       ) : (
         <Box as="article" className={styles.content}>
           {PLACEHOLDER.map((paragraph) => (
