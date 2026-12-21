@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, within } from 'storybook/test'
 import { AppRoutes } from '../../../AppRoutes'
+import { TURKISH_LEVELS } from '../../../modules/turkish/data/levels'
 import { CHAPTERS_STORAGE_KEY } from '../../../modules/turkish/progress/bookStatus'
 import { turkishPaths } from '../../../navigation/pages'
 
@@ -179,5 +180,21 @@ export const ChapterHasAButtonToGoBackToTheTop: Story = {
     scroller.scrollTop = 1500
     scroller.dispatchEvent(new Event('scroll'))
     await expect(await canvas.findByRole('button', { name: 'Voltar ao topo' })).toBeVisible()
+  },
+}
+
+export const EveryLevelBecomesAShelfWithItsFilter: Story = {
+  parameters: { initialEntries: [turkishPaths.study] },
+  play: async ({ canvas }) => {
+    await expect(await canvas.findAllByRole('region')).toHaveLength(TURKISH_LEVELS.length)
+    const filter = canvas.queryByRole('group', { name: 'Filtrar por prateleira' })
+    if (TURKISH_LEVELS.length > 1) {
+      await expect(within(filter!).getAllByRole('button')).toHaveLength(TURKISH_LEVELS.length + 1)
+      for (const level of TURKISH_LEVELS) {
+        await expect(within(filter!).getByRole('button', { name: level.title })).toBeVisible()
+      }
+    } else {
+      await expect(filter).toBeNull()
+    }
   },
 }
