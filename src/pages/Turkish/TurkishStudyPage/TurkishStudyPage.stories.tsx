@@ -153,3 +153,19 @@ export const SyllablesChapterTeachesToSplitAndRead: Story = {
     await expect(canvas.getByText('Nem toda palavra segue um único padrão')).toBeVisible()
   },
 }
+
+export const ChaptersWithAudioExplainTheSyntheticVoice: Story = {
+  parameters: { initialEntries: [turkishPaths.chapter('alphabet', 'chapter-7')] },
+  play: async ({ canvas }) => {
+    await expect(await canvas.findByText('Áudio com voz sintética')).toBeVisible()
+    await expect(canvas.getAllByRole('button', { name: /em turco \(voz sintética\)/ }).length).toBeGreaterThan(10)
+    await expect(canvas.getByRole('button', { name: 'Ouvir "Bu bir ev." em turco (voz sintética)' })).toBeVisible()
+  },
+}
+
+export const LetterNamesHaveAudio: Story = {
+  parameters: { initialEntries: [turkishPaths.chapter('alphabet', 'chapter-2')] },
+  play: async ({ canvas }) => {
+    await expect(await canvas.findByRole('button', { name: 'Ouvir "yumuşak ge" em turco (voz sintética)' })).toBeVisible()
+  },
+}
