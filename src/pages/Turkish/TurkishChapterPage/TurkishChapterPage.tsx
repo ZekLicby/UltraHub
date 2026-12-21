@@ -32,11 +32,17 @@ export function TurkishChapterPage({ bookId, chapter }: { bookId: string; chapte
     setDone(!done)
   }
 
+  const finishButton = (
+    <Button variant={done ? 'outline' : 'solid'} color={done ? 'gray' : 'green'} onClick={toggle} className={styles.finish}>
+      {done ? 'Marcar como não concluído' : 'Finalizar capítulo'}
+    </Button>
+  )
+
   return (
     <Box as="div" className={styles.screen}>
       <BackLink sticky to={`${turkishPaths.book(bookId)}${search}`}>Voltar</BackLink>
       {chapter.content ? (
-        <ChapterContent {...chapter.content} renderAudio={(text) => <TurkishAudioButton text={text} />} />
+        <ChapterContent {...chapter.content} renderAudio={(text) => <TurkishAudioButton text={text} />} footer={finishButton} />
       ) : (
         <Box as="article" className={styles.content}>
           {PLACEHOLDER.map((paragraph) => (
@@ -46,9 +52,7 @@ export function TurkishChapterPage({ bookId, chapter }: { bookId: string; chapte
           ))}
         </Box>
       )}
-      <Button variant={done ? 'outline' : 'solid'} color={done ? 'gray' : 'green'} onClick={toggle}>
-        {done ? 'Marcar como não concluído' : 'Finalizar capítulo'}
-      </Button>
+      {!chapter.content && finishButton}
       <ScrollToTopButton />
     </Box>
   )
