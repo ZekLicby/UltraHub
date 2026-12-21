@@ -114,7 +114,7 @@ export const AlphabetChapterShowsItsContent: Story = {
     await expect(await canvas.findByText('Conteúdo em revisão')).toBeVisible()
     await expect(canvas.getByRole('table', { name: 'As 29 letras do alfabeto turco' })).toBeVisible()
     await expect(canvas.getAllByRole('row')).toHaveLength(30)
-    await expect(canvas.getByRole('heading', { name: 'Fontes consultadas' })).toBeVisible()
+    await expect(canvas.getByRole('button', { name: 'Referências (2)' })).toBeVisible()
     await expect(canvas.getByRole('button', { name: 'Finalizar capítulo' })).toBeVisible()
   },
 }
@@ -284,5 +284,25 @@ export const ShelfWithoutProgressHasNoResetMenu: Story = {
   play: async ({ canvas }) => {
     await expect(await canvas.findByRole('region', { name: 'Nível 1' })).toBeVisible()
     await expect(canvas.queryByRole('button', { name: 'Ações da estante Nível 1' })).toBeNull()
+  },
+}
+
+export const SoundsChapterCitesWikipediaAsSupport: Story = {
+  parameters: { initialEntries: [turkishPaths.chapter('alphabet', 'chapter-5')] },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(await canvas.findByRole('button', { name: 'Referências (2)' }))
+    await expect(canvas.getByRole('heading', { name: 'Embasa este capítulo' })).toBeVisible()
+    await expect(canvas.getByRole('link', { name: /Wikipedia/ })).toHaveAttribute('href', 'https://en.wikipedia.org/wiki/Turkish_alphabet')
+    await expect(canvas.getByRole('heading', { name: 'Base do livro, a conferir na revisão' })).toBeVisible()
+    await expect(canvas.getByRole('link', { name: /Yunus Emre/ })).toBeVisible()
+  },
+}
+
+export const ReferencesStartClosedInEveryChapter: Story = {
+  parameters: { initialEntries: [turkishPaths.chapter('alphabet', 'chapter-3')] },
+  play: async ({ canvas }) => {
+    const trigger = await canvas.findByRole('button', { name: /Referências/ })
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false')
+    await expect(canvas.queryByRole('heading', { name: 'Embasa este capítulo' })).toBeNull()
   },
 }
