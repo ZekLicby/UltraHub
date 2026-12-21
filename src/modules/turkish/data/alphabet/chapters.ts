@@ -112,7 +112,7 @@ export const ALPHABET_CHAPTER_2: ChapterContentData = {
         String(index + 1),
         [{ foreign: letter.upper }],
         [{ foreign: letter.lower }],
-        [{ foreign: letter.name }],
+        [{ foreign: letter.name, audio: true }],
       ]),
     },
     {
@@ -125,12 +125,6 @@ export const ALPHABET_CHAPTER_2: ChapterContentData = {
         { foreign: 'İ/i' },
         ' na ordem alfabética turca. São duas letras diferentes, e não duas formas da mesma letra.',
       ],
-    },
-    {
-      type: 'callout',
-      tone: 'info',
-      title: 'Áudio ainda indisponível',
-      text: 'Os nomes das letras aparecem aqui só por escrito. O áudio de referência será adicionado em uma próxima etapa. Até lá, não use aproximações com palavras do português como se fossem a pronúncia correta.',
     },
     { type: 'heading', text: 'Letras que você já conhece' },
     {
@@ -277,8 +271,8 @@ export const ALPHABET_CHAPTER_3: ChapterContentData = {
     {
       type: 'callout',
       tone: 'info',
-      title: 'Áudio ainda indisponível',
-      text: 'Os sons de ö e ü não têm equivalente simples no português, e ler a descrição não basta para pronunciá-los bem. O áudio de referência será adicionado em uma próxima etapa. Até lá, a classificação é só uma orientação.',
+      title: 'Limite do áudio',
+      text: 'Os sons de ö e ü não têm equivalente simples no português, e ler a descrição não basta para pronunciá-los bem. Ouça os exemplos mais de uma vez, mas lembre que a voz é sintética: para a pronúncia exata, compare com a fala de uma pessoa nativa.',
     },
   ],
 }
@@ -394,8 +388,8 @@ export const ALPHABET_CHAPTER_4: ChapterContentData = {
     {
       type: 'callout',
       tone: 'info',
-      title: 'Áudio ainda indisponível',
-      text: 'Os sons descritos aqui são aproximações com o português e não substituem a pronúncia real. O áudio de referência será adicionado em uma próxima etapa. O Ğ, em especial, só se aprende bem ouvindo.',
+      title: 'Limite do áudio',
+      text: 'Os sons descritos aqui são aproximações com o português e não substituem a pronúncia real. A voz dos exemplos é sintética; o Ğ, em especial, só se aprende bem ouvindo falantes nativos.',
     },
   ],
 }
@@ -403,6 +397,18 @@ export const ALPHABET_CHAPTER_4: ChapterContentData = {
 const SOURCES_SOUNDS = [
   ...SOURCES,
   { label: 'Turkish alphabet — Wikipedia (valores em IPA, regras do Ğ e do circunflexo)', url: 'https://en.wikipedia.org/wiki/Turkish_alphabet' },
+]
+
+const LISTENING_WORDS = [
+  { letter: 'C', word: 'cam', meaning: 'vidro' },
+  { letter: 'Ç', word: 'çay', meaning: 'chá' },
+  { letter: 'Ş', word: 'şeker', meaning: 'açúcar' },
+  { letter: 'J', word: 'jilet', meaning: 'lâmina' },
+  { letter: 'Ğ', word: 'dağ', meaning: 'montanha' },
+  { letter: 'I/ı', word: 'ışık', meaning: 'luz' },
+  { letter: 'İ/i', word: 'iş', meaning: 'trabalho' },
+  { letter: 'Ö', word: 'göz', meaning: 'olho' },
+  { letter: 'Ü', word: 'üç', meaning: 'três' },
 ]
 
 const upper = (word: string) => word.toLocaleUpperCase('tr-TR')
@@ -433,11 +439,16 @@ export const ALPHABET_CHAPTER_5: ChapterContentData = {
       columns: ['Letra', 'IPA', 'Aproximação em português'],
       rows: TURKISH_ALPHABET.map((letter) => [[{ foreign: `${letter.upper}/${letter.lower}` }], SOUND_VALUES[letter.upper].ipa, SOUND_VALUES[letter.upper].approximation]),
     },
+    { type: 'heading', text: 'Escute e repita' },
     {
-      type: 'callout',
-      tone: 'info',
-      title: 'Áudio ainda indisponível',
-      text: 'As aproximações com o português ajudam a começar, mas não substituem ouvir a pronúncia. O áudio de referência e a escuta com repetição serão adicionados em uma próxima etapa.',
+      type: 'paragraph',
+      text: 'As aproximações com o português ajudam a começar, mas não substituem ouvir. Toque no botão, escute a palavra e repita em voz alta, devagar. Depois repita de novo e compare.',
+    },
+    {
+      type: 'table',
+      caption: 'Palavras para ouvir e repetir',
+      columns: ['Som', 'Palavra', 'Significado'],
+      rows: LISTENING_WORDS.map((item) => [[{ foreign: item.letter }], [{ foreign: item.word, audio: true }], item.meaning]),
     },
     {
       type: 'callout',
@@ -637,7 +648,7 @@ export const ALPHABET_CHAPTER_7: ChapterContentData = {
       type: 'table',
       caption: 'Separação silábica em exemplos',
       columns: ['Palavra', 'Sílabas', 'Significado'],
-      rows: SYLLABLE_DIVISIONS.map((item) => [[{ foreign: item.word }], [{ foreign: dotted(item.syllables) }], item.meaning]),
+      rows: SYLLABLE_DIVISIONS.map((item) => [[{ foreign: item.word, audio: true }], [{ foreign: dotted(item.syllables) }], item.meaning]),
     },
     { type: 'heading', text: 'Leitura progressiva' },
     {
@@ -648,18 +659,18 @@ export const ALPHABET_CHAPTER_7: ChapterContentData = {
       type: 'table',
       caption: 'Uma palavra com cada vogal',
       columns: ['Vogal', 'Palavra', 'Sílabas', 'Significado'],
-      rows: VOWEL_WORDS.map((item) => [[{ foreign: item.vowel }], [{ foreign: item.example.word }], [{ foreign: dotted(item.example.syllables) }], item.example.meaning]),
+      rows: VOWEL_WORDS.map((item) => [[{ foreign: item.vowel }], [{ foreign: item.example.word, audio: true }], [{ foreign: dotted(item.example.syllables) }], item.example.meaning]),
     },
     {
       type: 'table',
       caption: 'Palavras com letras especiais',
       columns: ['Letra', 'Palavra', 'Sílabas', 'Significado'],
-      rows: SPECIAL_LETTER_WORDS.map((item) => [[{ foreign: item.letter }], [{ foreign: item.example.word }], [{ foreign: dotted(item.example.syllables) }], item.example.meaning]),
+      rows: SPECIAL_LETTER_WORDS.map((item) => [[{ foreign: item.letter }], [{ foreign: item.example.word, audio: true }], [{ foreign: dotted(item.example.syllables) }], item.example.meaning]),
     },
     { type: 'heading', text: 'Frases muito simples' },
     {
       type: 'list',
-      items: SIMPLE_SENTENCES.map((sentence) => [{ foreign: sentence.text }, ' — ', sentence.meaning]),
+      items: SIMPLE_SENTENCES.map((sentence) => [{ foreign: sentence.text, audio: true }, ' — ', sentence.meaning]),
     },
     { type: 'heading', text: 'Grafia e pronúncia na leitura' },
     {
@@ -671,12 +682,6 @@ export const ALPHABET_CHAPTER_7: ChapterContentData = {
       tone: 'info',
       title: 'O que este capítulo não cobre',
       text: 'Acentuação das palavras e harmonia vocálica não fazem parte deste capítulo. Elas aparecem em livros mais adiante.',
-    },
-    {
-      type: 'callout',
-      tone: 'info',
-      title: 'Áudio ainda indisponível',
-      text: 'As palavras e frases aparecem só por escrito. O áudio de referência, para conferir sua leitura, será adicionado em uma próxima etapa.',
     },
   ],
 }

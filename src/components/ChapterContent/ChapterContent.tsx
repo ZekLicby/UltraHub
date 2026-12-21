@@ -4,7 +4,7 @@ import { Tag } from '../Tag/Tag'
 import { Typography } from '../Typography/Typography'
 import styles from './ChapterContent.module.css'
 
-export type RichText = string | (string | { foreign: string })[]
+export type RichText = string | (string | { foreign: string; audio?: boolean })[]
 
 export type ChapterBlock =
   | { type: 'heading'; text: string }
@@ -25,17 +25,40 @@ export interface ChapterContentProps {
   sources?: ChapterSource[]
   inReview?: boolean
   lang?: string
+  renderAudio?: (text: string) => ReactNode
 }
 
-export function ChapterContent({ objective, blocks, sources = [], inReview, lang = 'tr' }: ChapterContentProps) {
+const richHasAudio = (value: RichText): boolean =>
+  typeof value !== 'string' && value.some((part) => typeof part !== 'string' && part.audio)
+
+const blockHasAudio = (item: ChapterBlock): boolean => {
+  switch (item.type) {
+    case 'example':
+      return true
+    case 'paragraph':
+    case 'callout':
+      return richHasAudio(item.text)
+    case 'list':
+      return item.items.some(richHasAudio)
+    case 'table':
+      return item.rows.some((row) => row.some(richHasAudio))
+    default:
+      return false
+  }
+}
+
+export function ChapterContent({ objective, blocks, sources = [], inReview, lang = 'tr', renderAudio }: ChapterContentProps) {
   const text = (value: RichText): ReactNode =>
     (typeof value === 'string' ? [value] : value).map((part, index) =>
       typeof part === 'string' ? (
         <Fragment key={index}>{part}</Fragment>
       ) : (
-        <span key={index} lang={lang} className={styles.foreign}>
-          {part.foreign}
-        </span>
+        <Fragment key={index}>
+          <span lang={lang} className={styles.foreign}>
+            {part.foreign}
+          </span>
+          {part.audio && renderAudio && <> {renderAudio(part.foreign)}</>}
+        </Fragment>
       ),
     )
 
@@ -94,8 +117,11 @@ export function ChapterContent({ objective, blocks, sources = [], inReview, lang
       case 'example':
         return (
           <figure key={index} className={styles.example}>
-            <span lang={lang} className={styles.exampleForeign}>
-              {item.foreign}
+            <span className={styles.exampleWord}>
+              <span lang={lang} className={styles.exampleForeign}>
+                {item.foreign}
+              </span>
+              {renderAudio && renderAudio(item.foreign)}
             </span>
             <figcaption className={styles.exampleDetails}>
               <span>{item.translation}</span>
@@ -111,6 +137,8 @@ export function ChapterContent({ objective, blocks, sources = [], inReview, lang
     }
   }
 
+  const hasAudio = !!renderAudio && blocks.some((item) => blockHasAudio(item))
+
   return (
     <article className={styles.content}>
       {inReview && (
@@ -124,6 +152,11 @@ export function ChapterContent({ objective, blocks, sources = [], inReview, lang
         </Typography>
         <Typography>{text(objective)}</Typography>
       </section>
+      {hasAudio && (
+        <Callout tone="info" title="Áudio com voz sintética">
+          Os botões de áudio usam a voz em turco do seu navegador e sistema. Ela é sintética, não é gravação de falante nativo, e a qualidade varia de um aparelho para outro.
+        </Callout>
+      )}
       {blocks.map(block)}
       {sources.length > 0 && (
         <section className={styles.sources} aria-labelledby="chapter-sources">
