@@ -14,7 +14,7 @@ export function TurkishStudyPage() {
 
   return (
     <Box as="div" className={styles.screen}>
-      <BackLink to={turkishPaths.home}>Voltar</BackLink>
+      <BackLink sticky to={turkishPaths.home}>Voltar</BackLink>
       <Bookcase shelves={shelves} />
     </Box>
   )

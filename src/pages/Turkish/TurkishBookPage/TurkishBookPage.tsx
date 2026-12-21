@@ -12,7 +12,7 @@ export function TurkishBookPage({ book }: { book: TurkishBook }) {
 
   return (
     <Box as="div" className={styles.screen}>
-      <BackLink to={`${turkishPaths.study}${search}`}>Voltar</BackLink>
+      <BackLink sticky to={`${turkishPaths.study}${search}`}>Voltar</BackLink>
       <CardGrid size="sm" className={styles.chapters}>
         {book.chapters.map((chapter, index) => (
           <ChapterCard
