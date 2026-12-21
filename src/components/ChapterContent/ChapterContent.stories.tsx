@@ -76,7 +76,7 @@ export const Default: Story = {
     await expect(canvas.getByText('Conteúdo em revisão')).toBeVisible()
     await expect(canvas.getByRole('heading', { name: 'Objetivo' })).toBeVisible()
     await expect(canvas.getByRole('heading', { name: 'O alfabeto turco em números' })).toBeVisible()
-    await expect(canvas.getByRole('heading', { name: 'Fontes consultadas' })).toBeVisible()
+    await expect(canvas.getByRole('button', { name: /Referências \(2\)/ })).toBeVisible()
   },
 }
 
@@ -98,7 +98,8 @@ export const TableIsAccessible: Story = {
 }
 
 export const SourcesOpenSafely: Story = {
-  play: async ({ canvas }) => {
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: /Referências/ }))
     const link = canvas.getByRole('link', { name: /Türk Dil Kurumu/ })
     await expect(link).toHaveAttribute('target', '_blank')
     await expect(link).toHaveAttribute('rel', 'noopener noreferrer')
@@ -110,7 +111,7 @@ export const WithoutReviewNoticeOrSources: Story = {
   args: { inReview: false, sources: [] },
   play: async ({ canvas }) => {
     await expect(canvas.queryByText('Conteúdo em revisão')).toBeNull()
-    await expect(canvas.queryByRole('heading', { name: 'Fontes consultadas' })).toBeNull()
+    await expect(canvas.queryByRole('button', { name: /Referências/ })).toBeNull()
   },
 }
 
@@ -294,5 +295,47 @@ export const ManualScrollReleasesTheClickedSection: Story = {
     scroller.scrollTop = 0
     scroller.dispatchEvent(new Event('scroll'))
     await waitFor(() => expect(within(nav).getByRole('link', { name: 'Seção 1' })).toHaveAttribute('aria-current', 'location'))
+  },
+}
+
+const groupedSources = [
+  { label: 'Wikipedia — Turkish alphabet', url: 'https://en.wikipedia.org/wiki/Turkish_alphabet', role: 'supports' as const },
+  { label: 'Türk Dil Kurumu', url: 'https://tdk.gov.tr/icerik/yazim-kurallari/ses-harf-ve-alfabe/', role: 'to-verify' as const },
+  { label: 'Ketrez — A Student Grammar of Turkish', role: 'to-verify' as const },
+]
+
+export const ReferencesStartClosedAndOpenWithTheKeyboard: Story = {
+  args: { sources: groupedSources },
+  play: async ({ canvas, userEvent }) => {
+    const trigger = canvas.getByRole('button', { name: 'Referências (3)' })
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false')
+    await expect(canvas.queryByRole('link', { name: /Wikipedia/ })).toBeNull()
+    trigger.focus()
+    await userEvent.keyboard('{Enter}')
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true')
+    await expect(canvas.getByRole('link', { name: /Wikipedia/ })).toBeVisible()
+    await userEvent.keyboard(' ')
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false')
+  },
+}
+
+export const ReferencesAreSplitIntoTheTwoGroups: Story = {
+  args: { sources: groupedSources },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: /Referências/ }))
+    await expect(canvas.getByRole('heading', { name: 'Embasa este capítulo' })).toBeVisible()
+    await expect(canvas.getByRole('heading', { name: 'Base do livro, a conferir na revisão' })).toBeVisible()
+    await expect(canvas.getAllByRole('list').at(-2)).toHaveTextContent('Wikipedia')
+    await expect(canvas.getAllByRole('list').at(-1)).toHaveTextContent('Türk Dil Kurumu')
+    await expect(canvas.getAllByRole('list').at(-1)).toHaveTextContent('Ketrez')
+  },
+}
+
+export const EmptyGroupIsNotShown: Story = {
+  args: { sources: [groupedSources[1]] },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Referências (1)' }))
+    await expect(canvas.queryByRole('heading', { name: 'Embasa este capítulo' })).toBeNull()
+    await expect(canvas.getByRole('heading', { name: 'Base do livro, a conferir na revisão' })).toBeVisible()
   },
 }

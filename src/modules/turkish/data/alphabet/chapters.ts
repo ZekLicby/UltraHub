@@ -1,19 +1,48 @@
+import type { ChapterSource } from '../../../../components'
 import type { ChapterContentData } from '../levels'
 import { SIMPLE_SENTENCES, SPECIAL_LETTER_WORDS, SYLLABLE_DIVISIONS, SYLLABLE_STRUCTURES, VOWEL_WORDS } from './syllables'
 import { SORTING_EXAMPLE, SOUND_VALUES, TURKISH_ALPHABET, VOWEL_TRAITS } from './letters'
 
-const SOURCES = [
-  { label: 'Türk Dil Kurumu — Ses, Harf ve Alfabe', url: 'https://tdk.gov.tr/icerik/yazim-kurallari/ses-harf-ve-alfabe/' },
-  {
-    label: 'Ketrez, F. Nihan. A Student Grammar of Turkish. Cambridge University Press',
-    url: 'https://www.cambridge.org/core/books/student-grammar-of-turkish/D0A828262BA02D073DC39FC155874B2B',
-  },
-]
+const TDK: ChapterSource = {
+  label: 'Türk Dil Kurumu — Ses, Harf ve Alfabe',
+  url: 'https://tdk.gov.tr/icerik/yazim-kurallari/ses-harf-ve-alfabe/',
+  role: 'to-verify',
+}
+
+const KETREZ: ChapterSource = {
+  label: 'Ketrez, F. Nihan. A Student Grammar of Turkish. Cambridge University Press',
+  url: 'https://www.cambridge.org/core/books/student-grammar-of-turkish/D0A828262BA02D073DC39FC155874B2B',
+  role: 'to-verify',
+}
+
+const KETREZ_SPELLING: ChapterSource = {
+  label: 'Ketrez, F. Nihan. A Student Grammar of Turkish, capítulo 39: Spelling and punctuation',
+  url: 'https://www.cambridge.org/core/books/abs/student-grammar-of-turkish/spelling-and-punctuation/C92529F7721607703A83C410671B9F0A',
+  role: 'to-verify',
+}
+
+const PLOS: ChapterSource = {
+  label: 'Vowel dyslexia in Turkish: A window to the complex structure of the sublexical route. PLOS ONE',
+  url: 'https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0249016',
+  role: 'to-verify',
+}
+
+const YUNUS_EMRE: ChapterSource = {
+  label: 'Yunus Emre Enstitüsü — materiais de ensino de turco',
+  url: 'https://www.yee.org.tr/',
+  role: 'to-verify',
+}
+
+const WIKIPEDIA: ChapterSource = {
+  label: 'Turkish alphabet — Wikipedia (valores em IPA, regras do Ğ e do circunflexo)',
+  url: 'https://en.wikipedia.org/wiki/Turkish_alphabet',
+  role: 'supports',
+}
 
 export const ALPHABET_CHAPTER_1: ChapterContentData = {
   inReview: true,
   objective: 'Entender o que é um alfabeto e conhecer as características gerais do alfabeto turco moderno.',
-  sources: SOURCES,
+  sources: [TDK, KETREZ],
   blocks: [
     { type: 'heading', text: 'Letra e som não são a mesma coisa' },
     {
@@ -97,7 +126,7 @@ const familiar = TURKISH_ALPHABET.filter((letter) => !'ÇĞIİÖŞÜ'.includes(l
 export const ALPHABET_CHAPTER_2: ChapterContentData = {
   inReview: true,
   objective: 'Reconhecer as 29 letras do alfabeto turco, suas formas maiúscula e minúscula, seus nomes e a ordem alfabética.',
-  sources: SOURCES,
+  sources: [TDK, KETREZ],
   blocks: [
     { type: 'heading', text: 'A sequência completa' },
     {
@@ -167,7 +196,7 @@ const consonants = TURKISH_ALPHABET.filter((letter) => letter.kind === 'consonan
 export const ALPHABET_CHAPTER_3: ChapterContentData = {
   inReview: true,
   objective: 'Reconhecer as oito vogais turcas e entender as classificações básicas: anterior ou posterior, arredondada ou não, alta, média ou baixa.',
-  sources: SOURCES,
+  sources: [PLOS],
   blocks: [
     { type: 'heading', text: 'O que são vogais' },
     {
@@ -280,7 +309,7 @@ export const ALPHABET_CHAPTER_3: ChapterContentData = {
 export const ALPHABET_CHAPTER_4: ChapterContentData = {
   inReview: true,
   objective: 'Reconhecer as 21 consoantes turcas e identificar os sons que mais se afastam do que um falante de português espera.',
-  sources: SOURCES,
+  sources: [KETREZ],
   blocks: [
     { type: 'heading', text: 'O que são consoantes' },
     {
@@ -394,11 +423,6 @@ export const ALPHABET_CHAPTER_4: ChapterContentData = {
   ],
 }
 
-const SOURCES_SOUNDS = [
-  ...SOURCES,
-  { label: 'Turkish alphabet — Wikipedia (valores em IPA, regras do Ğ e do circunflexo)', url: 'https://en.wikipedia.org/wiki/Turkish_alphabet' },
-]
-
 const LISTENING_WORDS = [
   { letter: 'C', word: 'cam', meaning: 'vidro' },
   { letter: 'Ç', word: 'çay', meaning: 'chá' },
@@ -416,7 +440,7 @@ const upper = (word: string) => word.toLocaleUpperCase('tr-TR')
 export const ALPHABET_CHAPTER_5: ChapterContentData = {
   inReview: true,
   objective: 'Relacionar letras e sons, ler a transcrição fonética básica e conhecer os sons que o português não tem.',
-  sources: SOURCES_SOUNDS,
+  sources: [WIKIPEDIA, YUNUS_EMRE],
   blocks: [
     { type: 'heading', text: 'Letra, nome da letra e som' },
     {
@@ -509,7 +533,7 @@ export const ALPHABET_CHAPTER_5: ChapterContentData = {
 export const ALPHABET_CHAPTER_6: ChapterContentData = {
   inReview: true,
   objective: 'Escrever corretamente os caracteres turcos, converter maiúsculas e minúsculas e ordenar palavras em ordem alfabética.',
-  sources: SOURCES_SOUNDS,
+  sources: [WIKIPEDIA, TDK, KETREZ_SPELLING],
   blocks: [
     { type: 'heading', text: 'Maiúsculas e minúsculas' },
     {
@@ -607,7 +631,7 @@ const dotted = (syllables: string[]) => syllables.join(' · ')
 export const ALPHABET_CHAPTER_7: ChapterContentData = {
   inReview: true,
   objective: 'Usar o que você aprendeu sobre letras e sons para dividir palavras em sílabas e ler palavras e frases simples.',
-  sources: SOURCES,
+  sources: [PLOS],
   blocks: [
     { type: 'heading', text: 'O que é uma sílaba' },
     {

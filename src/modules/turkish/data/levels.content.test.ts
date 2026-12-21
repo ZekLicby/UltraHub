@@ -58,4 +58,30 @@ describe('alphabet book content', () => {
       expect(JSON.stringify(chapter.content).toLowerCase()).not.toContain('lorem')
     }
   })
+
+  it('gives every reference a known role and no repeated label inside a chapter', () => {
+    for (const chapter of alphabet.chapters) {
+      const sources = chapter.content.sources ?? []
+      expect(new Set(sources.map((source) => source.label)).size, chapter.id).toBe(sources.length)
+      for (const source of sources) expect(['supports', 'to-verify']).toContain(source.role)
+    }
+  })
+
+  it('lists only what supported the writing as support, and the rest as to verify', () => {
+    const supports = (id: string) => alphabet.chapters.find((chapter) => chapter.id === id)!.content.sources!.filter((source) => source.role === 'supports')
+    expect(supports('chapter-5').map((source) => source.label)).toEqual([expect.stringContaining('Wikipedia')])
+    expect(supports('chapter-6').map((source) => source.label)).toEqual([expect.stringContaining('Wikipedia')])
+    for (const id of ['chapter-1', 'chapter-2', 'chapter-3', 'chapter-4', 'chapter-7']) expect(supports(id)).toHaveLength(0)
+  })
+
+  it('does not repeat the same list in every chapter', () => {
+    const lists = alphabet.chapters.map((chapter) => chapter.content.sources!.map((source) => source.label).join('|'))
+    expect(new Set(lists).size).toBeGreaterThan(3)
+  })
+
+  it('has links that open with https', () => {
+    for (const chapter of alphabet.chapters) {
+      for (const source of chapter.content.sources!) expect(source.url, source.label).toMatch(/^https:\/\//)
+    }
+  })
 })

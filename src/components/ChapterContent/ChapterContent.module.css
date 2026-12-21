@@ -178,3 +178,53 @@
   align-items: center;
   gap: var(--space-2);
 }
+
+.sourcesTrigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.sourcesTrigger:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 4px;
+}
+
+.sourcesChevron {
+  flex-shrink: 0;
+  transition: transform 140ms ease;
+}
+
+.sourcesTrigger[data-state='open'] .sourcesChevron {
+  transform: rotate(180deg);
+}
+
+.sourcesPanel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-2);
+}
+
+.sourcesGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sourcesChevron {
+    transition: none;
+  }
+}
