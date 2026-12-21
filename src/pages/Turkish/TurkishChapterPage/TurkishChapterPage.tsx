@@ -34,7 +34,7 @@ export function TurkishChapterPage({ bookId, chapter }: { bookId: string; chapte
 
   return (
     <Box as="div" className={styles.screen}>
-      <BackLink to={`${turkishPaths.book(bookId)}${search}`}>Voltar</BackLink>
+      <BackLink sticky to={`${turkishPaths.book(bookId)}${search}`}>Voltar</BackLink>
       {chapter.content ? (
         <ChapterContent {...chapter.content} renderAudio={(text) => <TurkishAudioButton text={text} />} />
       ) : (
