@@ -11,3 +11,7 @@
   gap: var(--space-4);
   max-width: 70ch;
 }
+
+.finish {
+  align-self: flex-start;
+}

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect, within } from 'storybook/test'
+import { expect, waitFor, within } from 'storybook/test'
 import { ChapterContent, type ChapterBlock } from './ChapterContent'
 
 const blocks: ChapterBlock[] = [
@@ -154,3 +154,145 @@ export const WideTableScrollsOnMobile: Story = {
 }
 
 export const DarkTheme: Story = { globals: { theme: 'dark' } }
+
+const longBlocks: ChapterBlock[] = Array.from({ length: 5 }, (_, section) => [
+  { type: 'heading', text: `Seção ${section + 1}` } as ChapterBlock,
+  ...Array.from({ length: 6 }, (_, index): ChapterBlock => ({
+    type: 'paragraph',
+    text: `Parágrafo ${index + 1} da seção ${section + 1}, com texto de apoio para o capítulo ficar longo.`,
+  })),
+]).flat()
+
+const endingBlocks: ChapterBlock[] = [
+  ...longBlocks.slice(0, 14),
+  { type: 'heading', text: 'Penúltima seção' },
+  { type: 'paragraph', text: 'Texto curto.' },
+  { type: 'heading', text: 'Última seção' },
+  { type: 'paragraph', text: 'Texto curto.' },
+]
+
+const inWidth = (width: string): Story['decorators'] => [
+  (Story) => (
+    <div data-testid="scroller" style={{ width, height: '50rem', overflowY: 'auto', background: 'var(--color-bg)', padding: 'var(--space-5)', boxSizing: 'border-box' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
+        <Story />
+      </div>
+    </div>
+  ),
+]
+
+export const WideScreenShowsTheOutlineBesideTheText: Story = {
+  args: { blocks: longBlocks },
+  decorators: inWidth('1300px'),
+  play: async ({ canvas }) => {
+    const nav = canvas.getByRole('navigation', { name: 'Neste capítulo' })
+    const links = within(nav).getAllByRole('link')
+    await expect(links).toHaveLength(5)
+    await expect(links[0]).toBeVisible()
+    await expect(within(nav).queryByRole('button', { name: 'Neste capítulo' })).toBeNull()
+    const article = canvas.getByRole('article')
+    await expect(nav.getBoundingClientRect().left).toBeGreaterThan(article.getBoundingClientRect().right)
+  },
+}
+
+export const NarrowScreenCollapsesTheOutline: Story = {
+  args: { blocks: longBlocks },
+  decorators: inWidth('480px'),
+  play: async ({ canvas, userEvent }) => {
+    const nav = canvas.getByRole('navigation', { name: 'Neste capítulo' })
+    const trigger = within(nav).getByRole('button', { name: 'Neste capítulo' })
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false')
+    await expect(within(nav).queryAllByRole('link')).toHaveLength(0)
+    await userEvent.click(trigger)
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true')
+    await expect(within(nav).getAllByRole('link')[0]).toBeVisible()
+  },
+}
+
+export const OutlineLinkScrollsToTheSectionAndFocusesIt: Story = {
+  args: { blocks: longBlocks },
+  decorators: inWidth('1300px'),
+  play: async ({ canvas, userEvent }) => {
+    const scroller = canvas.getByTestId('scroller')
+    const nav = canvas.getByRole('navigation', { name: 'Neste capítulo' })
+    await userEvent.click(within(nav).getByRole('link', { name: 'Seção 4' }))
+    await waitFor(() => expect(scroller.scrollTop).toBeGreaterThan(0))
+    await expect(canvas.getByRole('heading', { name: 'Seção 4' })).toHaveFocus()
+    await waitFor(() => expect(within(nav).getByRole('link', { name: 'Seção 4' })).toHaveAttribute('aria-current', 'location'))
+  },
+}
+
+export const OutlineHighlightsTheSectionBeingRead: Story = {
+  args: { blocks: longBlocks },
+  decorators: inWidth('1300px'),
+  play: async ({ canvas }) => {
+    const scroller = canvas.getByTestId('scroller')
+    const nav = canvas.getByRole('navigation', { name: 'Neste capítulo' })
+    await expect(within(nav).getByRole('link', { name: 'Seção 1' })).toHaveAttribute('aria-current', 'location')
+    const heading = canvas.getByRole('heading', { name: 'Seção 3' })
+    scroller.scrollTop = heading.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - 10
+    scroller.dispatchEvent(new Event('scroll'))
+    await waitFor(() => expect(within(nav).getByRole('link', { name: 'Seção 3' })).toHaveAttribute('aria-current', 'location'))
+  },
+}
+
+export const WithoutEnoughSectionsThereIsNoOutline: Story = {
+  args: { blocks: [{ type: 'heading', text: 'Única seção' }, { type: 'paragraph', text: 'Texto.' }] },
+  play: async ({ canvas }) => {
+    await expect(canvas.queryByRole('navigation', { name: 'Neste capítulo' })).toBeNull()
+  },
+}
+
+export const FooterAppearsAtTheEndOfTheText: Story = {
+  args: { footer: <button type="button">Finalizar capítulo</button> },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('button', { name: 'Finalizar capítulo' })).toBeVisible()
+  },
+}
+
+export const OutlineMarksTheLastSectionsEvenWhenTheyCannotReachTheTop: Story = {
+  args: { blocks: endingBlocks },
+  decorators: inWidth('1300px'),
+  play: async ({ canvas, userEvent }) => {
+    const nav = canvas.getByRole('navigation', { name: 'Neste capítulo' })
+    for (const name of ['Penúltima seção', 'Última seção', 'Penúltima seção']) {
+      await userEvent.click(within(nav).getByRole('link', { name }))
+      await waitFor(() => expect(canvas.getByRole('heading', { name })).toHaveFocus())
+      await new Promise((resolve) => setTimeout(resolve, 900))
+      await expect(within(nav).getByRole('link', { name })).toHaveAttribute('aria-current', 'location')
+      await expect(within(nav).getAllByRole('link').filter((link) => link.getAttribute('aria-current'))).toHaveLength(1)
+    }
+  },
+}
+
+export const OutlineFollowsTheClickWhenThePageIsAlreadyAtTheEnd: Story = {
+  args: { blocks: endingBlocks },
+  decorators: inWidth('1300px'),
+  play: async ({ canvas, userEvent }) => {
+    const scroller = canvas.getByTestId('scroller')
+    const nav = canvas.getByRole('navigation', { name: 'Neste capítulo' })
+    scroller.scrollTop = scroller.scrollHeight
+    scroller.dispatchEvent(new Event('scroll'))
+    await waitFor(() => expect(within(nav).getByRole('link', { name: 'Última seção' })).toHaveAttribute('aria-current', 'location'))
+    await userEvent.click(within(nav).getByRole('link', { name: 'Penúltima seção' }))
+    await new Promise((resolve) => setTimeout(resolve, 900))
+    await expect(within(nav).getByRole('link', { name: 'Penúltima seção' })).toHaveAttribute('aria-current', 'location')
+    await expect(within(nav).getByRole('link', { name: 'Última seção' })).not.toHaveAttribute('aria-current')
+  },
+}
+
+export const ManualScrollReleasesTheClickedSection: Story = {
+  args: { blocks: endingBlocks },
+  decorators: inWidth('1300px'),
+  play: async ({ canvas, userEvent }) => {
+    const scroller = canvas.getByTestId('scroller')
+    const nav = canvas.getByRole('navigation', { name: 'Neste capítulo' })
+    await userEvent.click(within(nav).getByRole('link', { name: 'Seção 2' }))
+    await new Promise((resolve) => setTimeout(resolve, 900))
+    await expect(within(nav).getByRole('link', { name: 'Seção 2' })).toHaveAttribute('aria-current', 'location')
+    scroller.dispatchEvent(new WheelEvent('wheel', { deltaY: 10 }))
+    scroller.scrollTop = 0
+    scroller.dispatchEvent(new Event('scroll'))
+    await waitFor(() => expect(within(nav).getByRole('link', { name: 'Seção 1' })).toHaveAttribute('aria-current', 'location'))
+  },
+}

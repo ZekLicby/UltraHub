@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUp } from 'lucide-react'
 import { IconButton } from '../IconButton/IconButton'
+import { findScrollParent, prefersReducedMotion } from '../scrollParent'
 import styles from './ScrollToTopButton.module.css'
 
 export interface ScrollToTopButtonProps {
@@ -9,19 +10,6 @@ export interface ScrollToTopButtonProps {
 }
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])'
-
-function findScrollParent(element: HTMLElement): HTMLElement {
-  let parent = element.parentElement
-  while (parent) {
-    const { overflowY } = getComputedStyle(parent)
-    if (overflowY === 'auto' || overflowY === 'scroll') return parent
-    parent = parent.parentElement
-  }
-  return (document.scrollingElement as HTMLElement | null) ?? document.documentElement
-}
-
-const prefersReducedMotion = () =>
-  document.documentElement.dataset.reducedMotion === 'true' || window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 export function ScrollToTopButton({ threshold = 300, label = 'Voltar ao topo' }: ScrollToTopButtonProps) {
   const anchor = useRef<HTMLDivElement>(null)

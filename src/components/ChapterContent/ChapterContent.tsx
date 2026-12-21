@@ -1,5 +1,6 @@
 import { Fragment, type ReactNode } from 'react'
 import { Callout, type CalloutProps } from '../Callout/Callout'
+import { ChapterOutline } from '../ChapterOutline/ChapterOutline'
 import { Tag } from '../Tag/Tag'
 import { Typography } from '../Typography/Typography'
 import styles from './ChapterContent.module.css'
@@ -26,6 +27,7 @@ export interface ChapterContentProps {
   inReview?: boolean
   lang?: string
   renderAudio?: (text: string) => ReactNode
+  footer?: ReactNode
 }
 
 const richHasAudio = (value: RichText): boolean =>
@@ -47,7 +49,7 @@ const blockHasAudio = (item: ChapterBlock): boolean => {
   }
 }
 
-export function ChapterContent({ objective, blocks, sources = [], inReview, lang = 'tr', renderAudio }: ChapterContentProps) {
+export function ChapterContent({ objective, blocks, sources = [], inReview, lang = 'tr', renderAudio, footer }: ChapterContentProps) {
   const text = (value: RichText): ReactNode =>
     (typeof value === 'string' ? [value] : value).map((part, index) =>
       typeof part === 'string' ? (
@@ -66,7 +68,7 @@ export function ChapterContent({ objective, blocks, sources = [], inReview, lang
     switch (item.type) {
       case 'heading':
         return (
-          <Typography key={index} as="h2" variant="subtitle" className={styles.heading}>
+          <Typography key={index} as="h2" variant="subtitle" className={styles.heading} id={`chapter-section-${index}`} tabIndex={-1}>
             {item.text}
           </Typography>
         )
@@ -138,46 +140,57 @@ export function ChapterContent({ objective, blocks, sources = [], inReview, lang
   }
 
   const hasAudio = !!renderAudio && blocks.some((item) => blockHasAudio(item))
+  const outline = blocks.flatMap((item, index) => (item.type === 'heading' ? [{ id: `chapter-section-${index}`, title: item.text }] : []))
 
   return (
-    <article className={styles.content}>
-      {inReview && (
-        <Tag size="sm" color="orange" className={styles.review}>
-          Conteúdo em revisão
-        </Tag>
-      )}
-      <section className={styles.objective} aria-labelledby="chapter-objective">
-        <Typography id="chapter-objective" as="h2" variant="label" uppercase>
-          Objetivo
-        </Typography>
-        <Typography>{text(objective)}</Typography>
-      </section>
-      {hasAudio && (
-        <Callout tone="info" title="Áudio com voz sintética">
-          Os botões de áudio usam a voz em turco do seu navegador e sistema. Ela é sintética, não é gravação de falante nativo, e a qualidade varia de um aparelho para outro.
-        </Callout>
-      )}
-      {blocks.map(block)}
-      {sources.length > 0 && (
-        <section className={styles.sources} aria-labelledby="chapter-sources">
-          <Typography id="chapter-sources" as="h2" variant="label" uppercase>
-            Fontes consultadas
-          </Typography>
-          <ul className={styles.list}>
-            {sources.map((source) => (
-              <li key={source.label}>
-                {source.url ? (
-                  <a href={source.url} target="_blank" rel="noopener noreferrer">
-                    {source.label}
-                  </a>
-                ) : (
-                  source.label
-                )}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-    </article>
+    <div className={styles.layout}>
+      <div className={styles.grid}>
+        {outline.length > 1 && (
+          <div className={styles.outline}>
+            <ChapterOutline items={outline} />
+          </div>
+        )}
+        <article className={styles.content}>
+          {inReview && (
+            <Tag size="sm" color="orange" className={styles.review}>
+              Conteúdo em revisão
+            </Tag>
+          )}
+          <section className={styles.objective} aria-labelledby="chapter-objective">
+            <Typography id="chapter-objective" as="h2" variant="label" uppercase>
+              Objetivo
+            </Typography>
+            <Typography>{text(objective)}</Typography>
+          </section>
+          {hasAudio && (
+            <Callout tone="info" title="Áudio com voz sintética">
+              Os botões de áudio usam a voz em turco do seu navegador e sistema. Ela é sintética, não é gravação de falante nativo, e a qualidade varia de um aparelho para outro.
+            </Callout>
+          )}
+          {blocks.map(block)}
+          {sources.length > 0 && (
+            <section className={styles.sources} aria-labelledby="chapter-sources">
+              <Typography id="chapter-sources" as="h2" variant="label" uppercase>
+                Fontes consultadas
+              </Typography>
+              <ul className={styles.list}>
+                {sources.map((source) => (
+                  <li key={source.label}>
+                    {source.url ? (
+                      <a href={source.url} target="_blank" rel="noopener noreferrer">
+                        {source.label}
+                      </a>
+                    ) : (
+                      source.label
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+          {footer}
+        </article>
+      </div>
+    </div>
   )
 }
