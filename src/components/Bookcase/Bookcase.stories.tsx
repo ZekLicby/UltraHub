@@ -97,3 +97,61 @@ export const SingleShelfHasNoFilter: Story = {
     await expect(canvas.queryByRole('group', { name: 'Filtrar por prateleira' })).toBeNull()
   },
 }
+
+const named = (id: string, title: string): BookcaseShelf => ({
+  id,
+  title,
+  books: [{ id: `${id}-book`, title: `Livro de ${title}`, to: '/destino' }],
+})
+
+const generatedShelves = (count: number) =>
+  Array.from({ length: count }, (_, index) => named(`shelf-${index}`, ['Viagens', 'Negócios', 'Gramática', 'Cultura', 'Música'][index]))
+
+const chipsOf = (canvas: ReturnType<typeof within>) =>
+  within(canvas.getByRole('group', { name: 'Filtrar por prateleira' }))
+    .getAllByRole('button')
+    .map((button) => button.textContent)
+
+export const TwoShelvesGenerateTwoChips: Story = {
+  args: { shelves: generatedShelves(2) },
+  play: async ({ canvas }) => {
+    await expect(chipsOf(canvas)).toEqual(['Todas', 'Viagens', 'Negócios'])
+  },
+}
+
+export const ThreeShelvesGenerateThreeChips: Story = {
+  args: { shelves: generatedShelves(3) },
+  play: async ({ canvas }) => {
+    await expect(chipsOf(canvas)).toEqual(['Todas', 'Viagens', 'Negócios', 'Gramática'])
+  },
+}
+
+export const FiveShelvesGenerateFiveChips: Story = {
+  args: { shelves: generatedShelves(5) },
+  play: async ({ canvas, userEvent }) => {
+    await expect(chipsOf(canvas)).toEqual(['Todas', 'Viagens', 'Negócios', 'Gramática', 'Cultura', 'Música'])
+    const filter = within(canvas.getByRole('group', { name: 'Filtrar por prateleira' }))
+    await userEvent.click(filter.getByRole('button', { name: 'Música' }))
+    await expect(canvas.getAllByRole('region')).toHaveLength(1)
+    await expect(canvas.getByRole('region', { name: 'Música' })).toBeVisible()
+    await expect(canvas.getByRole('link', { name: /Livro de Música/ })).toHaveAttribute('href', '/destino?shelf=shelf-4')
+  },
+}
+
+export const ShelfChipsDoNotDependOnTheStatusFilter: Story = {
+  args: { shelves: generatedShelves(3) },
+  parameters: { initialEntries: ['/?status=done'] },
+  play: async ({ canvas }) => {
+    await expect(chipsOf(canvas)).toEqual(['Todas', 'Viagens', 'Negócios', 'Gramática'])
+    await expect(canvas.getByRole('status')).toHaveTextContent('Nenhum livro com esse status.')
+  },
+}
+
+export const ShelfIdsWithSpecialCharactersAreRestored: Story = {
+  args: { shelves: [named('nível 1/básico', 'Básico'), named('nível 2', 'Avançado')] },
+  parameters: { initialEntries: [`/?shelf=${encodeURIComponent('nível 1/básico')}`] },
+  play: async ({ canvas }) => {
+    await expect(canvas.getAllByRole('region')).toHaveLength(1)
+    await expect(canvas.getByRole('region', { name: 'Básico' })).toBeVisible()
+  },
+}
