@@ -65,7 +65,7 @@ export const pageElements: Record<string, ReactElement> = {
   'japanese-result': <ResultPage />,
   ...Object.fromEntries(
     TURKISH_LEVELS.flatMap((level) =>
-      level.books.flatMap((book) => [
+      level.books.filter((book) => !book.comingSoon).flatMap((book) => [
         [`turkish-book-${book.id}`, <TurkishBookPage key={book.id} book={book} />],
         ...book.chapters.map((chapter) => [
           `turkish-chapter-${book.id}-${chapter.id}`,

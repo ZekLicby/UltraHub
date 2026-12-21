@@ -14,6 +14,7 @@
 
 .book[data-soon] {
   opacity: 0.55;
+  cursor: default;
 }
 
 .header {
@@ -86,12 +87,12 @@
 }
 
 @media (hover: hover) {
-  .book:hover {
+  .book:not([data-soon]):hover {
     z-index: 1;
     transform: scale(1.06);
   }
 
-  .book:hover .cover {
+  .book:not([data-soon]):hover .cover {
     box-shadow: 0.8rem 0.8rem 1.6rem var(--color-border-strong);
     transform: rotateY(-40deg);
   }

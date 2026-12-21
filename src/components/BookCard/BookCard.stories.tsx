@@ -33,6 +33,51 @@ export const ComingSoon: Story = {
   },
 }
 
+const hoverSelectors = (): string[] => {
+  const found: string[] = []
+  const visit = (rules: CSSRuleList) => {
+    for (const rule of Array.from(rules)) {
+      if (rule instanceof CSSStyleRule && rule.selectorText.includes(':hover') && rule.style.transform && rule.style.transform !== 'none') {
+        found.push(rule.selectorText)
+      }
+      else if ('cssRules' in rule) visit((rule as CSSGroupingRule).cssRules)
+    }
+  }
+  for (const sheet of Array.from(document.styleSheets)) {
+    try {
+      visit(sheet.cssRules)
+    } catch {
+      continue
+    }
+  }
+  return found
+}
+
+const reactsToHover = (element: Element) =>
+  hoverSelectors().some((selector) =>
+    selector.split(',').some((part) => element.matches(part.replace(/:hover/g, '').trim())),
+  )
+
+export const ComingSoonHasNoHoverEffect: Story = {
+  args: { to: undefined, title: 'Saudações' },
+  play: async ({ canvas }) => {
+    const book = canvas.getByText('Em breve').closest('[data-soon]') as HTMLElement
+    const cover = canvas.getByText('Saudações').parentElement as HTMLElement
+    await expect(reactsToHover(book)).toBe(false)
+    await expect(reactsToHover(cover)).toBe(false)
+    await expect(getComputedStyle(book).cursor).toBe('default')
+  },
+}
+
+export const AvailableBookReactsToHover: Story = {
+  play: async ({ canvas }) => {
+    const book = canvas.getByRole('link', { name: /Saudações/ })
+    const cover = canvas.getByText('Saudações').parentElement as HTMLElement
+    await expect(reactsToHover(book)).toBe(true)
+    await expect(reactsToHover(cover)).toBe(true)
+  },
+}
+
 export const Numbered: Story = {
   args: { number: 2 },
   play: async ({ canvas }) => {
