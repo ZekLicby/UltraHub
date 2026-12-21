@@ -37,4 +37,25 @@ describe('alphabet book content', () => {
       expect(chapter.content?.inReview).toBe(true)
     }
   })
+
+  it('gives every example a translation', () => {
+    for (const chapter of alphabet.chapters.filter((item) => item.content)) {
+      for (const block of chapter.content!.blocks) {
+        if (block.type === 'example') {
+          expect(block.translation.trim(), `${chapter.id}: ${block.foreign}`).not.toBe('')
+        }
+      }
+    }
+  })
+
+  it('explains the three contexts of the soft g in chapter 5', () => {
+    const table = alphabet.chapters[4].content?.blocks.find((block) => block.type === 'table' && block.caption.includes('Ğ'))
+    expect(table?.type === 'table' && table.rows).toHaveLength(3)
+  })
+
+  it('does not leave placeholder text in written chapters', () => {
+    for (const chapter of alphabet.chapters.filter((item) => item.content)) {
+      expect(JSON.stringify(chapter.content).toLowerCase()).not.toContain('lorem')
+    }
+  })
 })
