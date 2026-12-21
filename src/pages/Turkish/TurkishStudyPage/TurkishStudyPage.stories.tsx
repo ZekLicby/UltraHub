@@ -169,3 +169,15 @@ export const LetterNamesHaveAudio: Story = {
     await expect(await canvas.findByRole('button', { name: 'Ouvir "yumuşak ge" em turco (voz sintética)' })).toBeVisible()
   },
 }
+
+export const ChapterHasAButtonToGoBackToTheTop: Story = {
+  parameters: { initialEntries: [turkishPaths.chapter('alphabet', 'chapter-7')] },
+  play: async ({ canvas }) => {
+    await expect(await canvas.findByText('Conteúdo em revisão')).toBeVisible()
+    await expect(canvas.queryByRole('button', { name: 'Voltar ao topo' })).toBeNull()
+    const scroller = canvas.getByRole('link', { name: 'Voltar' }).closest('main')!
+    scroller.scrollTop = 1500
+    scroller.dispatchEvent(new Event('scroll'))
+    await expect(await canvas.findByRole('button', { name: 'Voltar ao topo' })).toBeVisible()
+  },
+}
