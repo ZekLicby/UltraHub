@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router'
-import { BackLink, Box, ChapterContent, Button, TurkishAudioButton, Typography } from '../../../components'
+import { BackLink, Box, ChapterContent, Button, ScrollToTopButton, TurkishAudioButton, Typography } from '../../../components'
 import type { TurkishChapter } from '../../../modules/turkish/data/levels'
 import {
   getChapterStatus,
@@ -49,6 +49,7 @@ export function TurkishChapterPage({ bookId, chapter }: { bookId: string; chapte
       <Button variant={done ? 'outline' : 'solid'} color={done ? 'gray' : 'green'} onClick={toggle}>
         {done ? 'Marcar como não concluído' : 'Finalizar capítulo'}
       </Button>
+      <ScrollToTopButton />
     </Box>
   )
 }
