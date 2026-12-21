@@ -11,7 +11,7 @@ import {
   resolveJapaneseCourseCheckpointRecovery,
   writeJapaneseCourseProgress,
 } from '../../../modules/japanese/learning/courseProgress'
-import { JAPANESE_N5_CURRICULUM } from '../../../modules/japanese/data/curriculum'
+import { JAPANESE_AVAILABLE_CURRICULA, JAPANESE_COURSE_LEVELS } from '../../../modules/japanese/data/curriculumLevels'
 import { JAPANESE_COURSE_LESSONS_BY_ID } from '../../../modules/japanese/data/courseLessons'
 import { JAPANESE_KANA_COURSE_LESSONS_BY_ID } from '../../../modules/japanese/data/kanaCourse'
 import { createJapaneseStudyPlan, readJapaneseLearningData } from '../../../modules/japanese/learning/progress'
@@ -19,14 +19,6 @@ import { readJapanesePreferences } from '../../../modules/japanese/learning/pref
 import type { JapaneseActivitySkill } from '../../../modules/japanese/learning/types'
 import { japanesePaths } from '../../../navigation/pages'
 import styles from './JapanesePage.module.css'
-
-const jlptLevels = [
-  { level: 'N5', label: 'Fundamentos', status: 'Em andamento' },
-  { level: 'N4', label: 'Básico', status: 'Planejado' },
-  { level: 'N3', label: 'Intermediário', status: 'Planejado' },
-  { level: 'N2', label: 'Avançado', status: 'Planejado' },
-  { level: 'N1', label: 'Proficiência avançada', status: 'Planejado' },
-] as const
 
 const practiceActivityForSkill: Partial<Record<JapaneseActivitySkill, string>> = {
   kana: 'kana',
@@ -59,8 +51,10 @@ export function JapanesePage() {
   const nextCourseKanaLesson = nextCourseStep.kind === 'kana' ? JAPANESE_KANA_COURSE_LESSONS_BY_ID.get(nextCourseStep.id) : undefined
   const nextCourseLesson = nextCourseStep.kind === 'lesson' ? JAPANESE_COURSE_LESSONS_BY_ID.get(nextCourseStep.id) : undefined
   const nextCheckpointUnit = nextCourseStep.kind === 'checkpoint'
-    ? JAPANESE_N5_CURRICULUM.units.find((unit) => unit.id === nextCourseStep.unitId)
+    ? JAPANESE_AVAILABLE_CURRICULA.flatMap((curriculum) => curriculum.units).find((unit) => unit.id === nextCourseStep.unitId)
     : undefined
+  const currentCourseLevel = nextCourseLesson?.level ?? nextCheckpointUnit?.level ?? (nextCourseKanaLesson ? 'N5' : JAPANESE_AVAILABLE_CURRICULA.at(-1)?.level ?? 'N5')
+  const currentCourseStatus = nextCourseStep.kind === 'complete' ? 'concluído' : 'em andamento'
   const plan = createJapaneseStudyPlan(
     data,
     new Date(),
@@ -78,7 +72,7 @@ export function JapanesePage() {
       : nextCourseKanaLesson && recommendation.kind === 'lesson'
         ? 'Próxima etapa · escrita japonesa'
         : recommendation.kind === 'lesson'
-          ? nextCheckpointUnit ? 'Checkpoint · N5' : 'Próxima lição · N5'
+        ? nextCheckpointUnit ? `Checkpoint · ${nextCheckpointUnit.level}` : `Próxima lição · ${nextCourseLesson?.level ?? currentCourseLevel}`
           : 'Próxima prática'
   const recommendationTitle = recommendation.recovery
     ? recommendation.recovery.lessonTitle
@@ -92,7 +86,7 @@ export function JapanesePage() {
     : nextCourseKanaLesson && recommendation.kind === 'lesson'
       ? `${nextCourseKanaLesson.objective} Esta etapa prepara você para ler os exemplos das próximas lições.`
       : recommendation.kind === 'lesson'
-        ? nextCheckpointUnit ? 'Três perguntas formativas com sugestão de retomada' : nextCourseLesson?.objective ?? 'Continue a trilha estruturada N5'
+        ? nextCheckpointUnit ? 'Três perguntas formativas com sugestão de retomada' : nextCourseLesson?.objective ?? `Continue a trilha estruturada ${currentCourseLevel}`
         : recommendation.description
   const goalProgress = Math.min(overview.minutesToday / preferences.dailyGoalMinutes, 1) * 100
   const dueItems = plan.items.length
@@ -116,13 +110,13 @@ export function JapanesePage() {
     }
     if (recommendation.kind === 'lesson' || recommendation.skill === 'reading' || recommendation.skill === 'grammar') {
       if (nextCourseStep.kind === 'checkpoint') {
-        navigate(`${japanesePaths.checkpoint}?unit=${encodeURIComponent(nextCourseStep.unitId)}`)
+        navigate(`${japanesePaths.checkpointForLevel(nextCheckpointUnit?.level ?? currentCourseLevel)}?unit=${encodeURIComponent(nextCourseStep.unitId)}`)
       } else if (nextCourseStep.kind === 'kana') {
         navigate(`${japanesePaths.kanaCourse}&lesson=${encodeURIComponent(nextCourseStep.id)}`)
       } else if (nextCourseStep.kind === 'lesson') {
         navigate(`${japanesePaths.lesson}?lesson=${encodeURIComponent(nextCourseStep.id)}`)
       } else {
-        navigate(japanesePaths.course)
+        navigate(japanesePaths.courseForLevel(currentCourseLevel))
       }
       return
     }
@@ -156,7 +150,7 @@ export function JapanesePage() {
       <Box as="section" className={styles.hero} aria-labelledby="welcome-title">
         <Box as="div" className={styles.heroCopy}>
           <Typography id="welcome-title" as="h2" variant="title" size="2xl">{greeting}, {name}</Typography>
-          <Typography variant="caption">N5 em andamento · {overview.streakDays} {overview.streakDays === 1 ? 'dia' : 'dias'} de sequência</Typography>
+          <Typography variant="caption">{currentCourseLevel} {currentCourseStatus} · {overview.streakDays} {overview.streakDays === 1 ? 'dia' : 'dias'} de sequência</Typography>
           <Typography variant="caption" className={styles.goalEncouragement}>
             {remainingGoal ? `Mais ${remainingGoal} min de estudo para cumprir sua meta diária.` : 'Meta diária concluída. Continue no seu ritmo.'}
           </Typography>
@@ -199,22 +193,30 @@ export function JapanesePage() {
         <Box as="section" className={styles.section} aria-labelledby="jlpt-title">
           <Box as="div" className={styles.sectionHeading}>
             <Box as="div"><Typography id="jlpt-title" as="h2" variant="subtitle">Trilha JLPT</Typography><Typography variant="caption">Conteúdo estruturado por nível.</Typography></Box>
-            <Tag size="sm" color="blue">N5 em andamento</Tag>
+            <Tag size="sm" color={nextCourseStep.kind === 'complete' ? 'green' : 'blue'}>{currentCourseLevel} {currentCourseStatus}</Tag>
           </Box>
           <Box as="ol" className={styles.jlptTrack}>
-            {jlptLevels.map(({ level, label, status }, index) => (
-              <li key={level} data-active={index === 0 || undefined}>
-                {index === 0 ? (
-                  <button type="button" onClick={() => navigate(japanesePaths.course)} aria-label="Abrir a trilha JLPT N5">
-                    <span className={styles.levelCode}>{level}</span><span className={styles.levelLabel}>{label}</span><span className={styles.levelStatus}>{status}</span>
-                  </button>
-                ) : (
-                  <div aria-label={`${level}, ${status.toLocaleLowerCase('pt-BR')}`}>
-                    <span className={styles.levelCode}>{level}</span><span className={styles.levelLabel}>{label}</span><span className={styles.levelStatus}>{status}</span>
-                  </div>
-                )}
-              </li>
-            ))}
+            {JAPANESE_COURSE_LEVELS.map(({ level, title, status }) => {
+              const isActive = currentCourseLevel === level
+              const displayStatus = status === 'planned'
+                ? 'Planejado'
+                : isActive
+                  ? nextCourseStep.kind === 'complete' ? 'Concluído' : 'Em andamento'
+                  : 'Disponível'
+              return (
+                <li key={level} data-active={isActive || undefined}>
+                  {status === 'available' ? (
+                    <button type="button" onClick={() => navigate(japanesePaths.courseForLevel(level))} aria-label={`Abrir a trilha JLPT ${level}`}>
+                      <span className={styles.levelCode}>{level}</span><span className={styles.levelLabel}>{title}</span><span className={styles.levelStatus}>{displayStatus}</span>
+                    </button>
+                  ) : (
+                    <div aria-label={`${level}, planejado`}>
+                      <span className={styles.levelCode}>{level}</span><span className={styles.levelLabel}>{title}</span><span className={styles.levelStatus}>{displayStatus}</span>
+                    </div>
+                  )}
+                </li>
+              )
+            })}
           </Box>
         </Box>
 
@@ -294,7 +296,7 @@ export function JapanesePage() {
         {overview.recentActivities.length === 0 ? (
           <Box as="div" className={styles.emptyState}>
             <Typography variant="body">Sua atividade aparecerá aqui depois da primeira sessão.</Typography>
-            <Button variant="outline" size="sm" onClick={() => navigate(japanesePaths.course)}>Abrir trilha N5</Button>
+            <Button variant="outline" size="sm" onClick={() => navigate(japanesePaths.courseForLevel(currentCourseLevel))}>Abrir trilha {currentCourseLevel}</Button>
           </Box>
         ) : (
           <Box as="ul" className={styles.recentList}>

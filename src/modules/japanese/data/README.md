@@ -1,14 +1,16 @@
 # Conteúdo e currículo de japonês
 
-## Curso N5 v1
+## Percursos N5 e N4 v1
 
 `curriculum.ts` define 10 unidades em sequência. `courseLessons.ts` contém 20 lições originais, com duas lições por unidade. Cada lição inclui objetivo, texto em japonês, tradução de apoio, vocabulário contextual, explicação gramatical, exemplos, pergunta de compreensão com feedback, produção aberta e atividade oral. Algumas lições também incluem foco de kanji com componentes, palavra de contexto e mnemônico identificado como recurso de memória.
 
 `unitCheckpoints.ts` contém um checkpoint formativo ao fim de cada unidade, com três perguntas de compreensão, vocabulário e gramática. Cada pergunta aponta para a lição correspondente para orientar uma retomada quando necessário. Os objetivos e perguntas devem corresponder ao conteúdo ensinado: a Unidade 7 agora verifica uma instrução de direção, e a Unidade 9 verifica o dia alternativo combinado após um convite.
 
-`kanaCourse.ts` organiza 16 microlições de hiragana e katakana intercaladas nas unidades N5 1–9. As etapas partem de grupos básicos e seguem para marcas sonoras, combinações e ritmo. Cada uma inclui som/forma, notas didáticas, exemplos de áudio quando aplicável e uma checagem de recuperação. `courseProgress.ts` persiste tentativas e aprovação localmente. O curso ainda é N5; N4–N1 não têm diagnóstico ou lições de kana implementados.
+`kanaCourse.ts` organiza 16 microlições de hiragana e katakana intercaladas nas unidades N5 1–9. As etapas partem de grupos básicos e seguem para marcas sonoras, combinações e ritmo. Cada uma inclui som/forma, notas didáticas, exemplos de áudio quando aplicável e uma checagem de recuperação. `courseProgress.ts` persiste tentativas e aprovação localmente. O N4 parte do kana estudado no N5 e trabalha kana e kanji dentro de palavras, frases e tarefas. Um diagnóstico de entrada adaptativo por grupos ainda está planejado.
 
 `contentStatus: 'available'` significa que as lições correspondentes podem ser abertas no app. Não significa domínio do conteúdo nem certifica cobertura exaustiva de todos os itens possíveis de um exame JLPT. A sequência é um currículo interno alinhado ao objetivo geral do N5, não uma lista oficial de gramática, vocabulário ou kanji.
+
+`curriculumN4.ts`, `courseLessonsN4.ts` e `unitCheckpointsN4.ts` definem um percurso N4 inicial com 10 unidades, 20 lições e 10 checkpoints formativos. O N4 é liberado após a conclusão do percurso N5. Seus conteúdos trabalham experiências, planos, possibilidade, razões, regras, pedidos, mudanças, condições, opiniões e relatos. A sequência é uma proposta interna orientada às habilidades gerais do nível e ainda precisa de revisão linguística proficiente e validação com estudantes.
 
 `sentenceMining.ts` deriva frases mineráveis dos exemplos gramaticais autorais, preservando o japonês, o sentido em português e a lição de origem. A pessoa salva exemplos completos na lição; apenas esses IDs selecionados ficam elegíveis como novos cartões SRS.
 
@@ -30,6 +32,10 @@
 ## Arquivos relacionados
 
 - `curriculum.ts`: objetivos, sequência, pré-requisitos, foco de cada unidade e IDs das lições.
+- `curriculumN4.ts`: objetivos, sequência, pré-requisitos e focos das unidades N4.
+- `curriculumLevels.ts`: registro de níveis disponíveis e planejados.
+- `courseLessonsN4.ts`: conteúdo das 20 lições N4.
+- `unitCheckpointsN4.ts`: perguntas formativas de compreensão, vocabulário e gramática para as unidades N4.
 - `kanaCourse.ts`: conteúdo das microlições de hiragana/katakana integradas às unidades N5.
 - `courseLessons.ts`: conteúdo didático e exercícios para as 20 lições.
 - `sentenceMining.ts`: exemplos de frase completos, seus sentidos e IDs estáveis usados no SRS.
@@ -41,7 +47,8 @@
 
 ## Referências consultadas
 
-- [JLPT — níveis N1–N5](https://www.jlpt.jp/sp/e/about/levelsummary.html): descreve o N5 em termos gerais como compreensão de expressões e frases típicas em hiragana, katakana e kanji básico, além de conversas curtas e lentas sobre situações familiares.
+- [JLPT — níveis N1–N5](https://www.jlpt.jp/sp/e/about/levelsummary.html): descreve N4 em termos de leitura de temas cotidianos com vocabulário e kanji básicos e compreensão geral de conversas diárias faladas lentamente, e N5 em termos de expressões e textos típicos com kana e kanji básicos. A página apresenta descritores de habilidade, não uma sequência curricular oficial.
+- [Irodori Elementary 1](https://www.irodori.jpf.go.jp/en/elementary01/pdf.html) e [Irodori Elementary 2](https://www.irodori.jpf.go.jp/en/elementary02/pdf.html): referências públicas de materiais comunicativos A2 organizados por temas e tarefas. A2 não é apresentado como equivalente a N4 e o material não é reproduzido.
 - [Irodori Starter — lição 12, notas de gramática](https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_L12.pdf#page=20): referência para `V-ませんか` como convite e `V-ましょう` como proposta compartilhada.
 - [Irodori Starter — lição 17, notas de gramática](https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_L17_au.pdf#page=19): referência para `V-ました` e `V-ませんでした` no passado e para o uso contextual do não passado.
 - [Irodori — sumário do nível Starter A1](https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_contents_en.pdf) e [abordagem](https://www.irodori.jpf.go.jp/en/about.html): referências públicas para estruturar objetivos comunicativos e conteúdos cotidianos; A1 não é tratado como equivalente a N5 e o material não é reproduzido.

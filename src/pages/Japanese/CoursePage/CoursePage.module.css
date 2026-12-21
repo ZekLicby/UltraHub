@@ -7,6 +7,7 @@
 }
 
 .breadcrumb,
+.levelSwitcher,
 .heading,
 .overview,
 .nextLesson,
@@ -19,6 +20,12 @@
 
 .breadcrumb button {
   padding-left: 0;
+}
+
+.levelSwitcher {
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
 }
 
 .heading,
