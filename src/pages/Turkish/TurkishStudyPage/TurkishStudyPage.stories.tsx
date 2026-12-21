@@ -39,7 +39,7 @@ export const BookStatusFollowsItsChapters: Story = {
     await expect(shelf().getAllByRole('link', { name: /Novo/ })).toHaveLength(3)
 
     await openBook()
-    await expect(await canvas.findAllByRole('link', { name: /Novo/ })).toHaveLength(8)
+    await expect(await canvas.findAllByRole('link', { name: /Novo/ })).toHaveLength(7)
     await back()
     await expect(await canvas.findByRole('link', { name: /Alfabeto.*Novo/ })).toBeVisible()
 
@@ -57,7 +57,7 @@ export const BookStatusFollowsItsChapters: Story = {
     await expect(await canvas.findByRole('link', { name: /Alfabeto.*Lendo/ })).toBeVisible()
 
     await openBook()
-    for (const chapter of [/Introdução/, /As 29 letras/, /Pronúncia/, /Regras ortográficas/, /Formação de sílabas/, /Prática e avaliação/]) {
+    for (const chapter of [/Introdução/, /As 29 letras/, /Pronúncia/, /Regras ortográficas/, /Formação de sílabas/]) {
       await finish(chapter)
     }
     await back()
@@ -97,7 +97,7 @@ export const AlphabetChapterShowsItsContent: Story = {
 }
 
 export const ChaptersWithoutContentKeepThePlaceholder: Story = {
-  parameters: { initialEntries: [turkishPaths.chapter('alphabet', 'chapter-8')] },
+  parameters: { initialEntries: [turkishPaths.chapter('greetings', 'chapter-1')] },
   play: async ({ canvas }) => {
     await expect(await canvas.findByRole('button', { name: 'Finalizar capítulo' })).toBeVisible()
     await expect(canvas.queryByText('Conteúdo em revisão')).toBeNull()

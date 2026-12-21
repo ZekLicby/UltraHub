@@ -15,7 +15,7 @@ describe('turkish levels', () => {
     }
   })
 
-  it('has the eight chapters of the alphabet book in order', () => {
+  it('has the seven chapters of the alphabet book in order', () => {
     const alphabet = books.find((book) => book.id === 'alphabet')
     expect(alphabet?.chapters.map((chapter) => chapter.title)).toEqual([
       'Introdução ao alfabeto turco',
@@ -25,7 +25,6 @@ describe('turkish levels', () => {
       'Pronúncia e fonética',
       'Regras ortográficas e caracteres especiais',
       'Formação de sílabas e leitura',
-      'Prática e avaliação',
     ])
   })
 })

@@ -59,7 +59,6 @@ export const TURKISH_LEVELS: TurkishLevel[] = [
             'Pronúncia e fonética',
             'Regras ortográficas e caracteres especiais',
             'Formação de sílabas e leitura',
-            'Prática e avaliação',
           ),
           [ALPHABET_CHAPTER_1, ALPHABET_CHAPTER_2, ALPHABET_CHAPTER_3, ALPHABET_CHAPTER_4, ALPHABET_CHAPTER_5, ALPHABET_CHAPTER_6, ALPHABET_CHAPTER_7],
         ),
