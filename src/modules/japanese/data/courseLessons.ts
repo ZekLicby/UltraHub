@@ -1,5 +1,7 @@
 import { JAPANESE_LESSONS } from './lessons'
 import type { LessonVocabularyItem } from './lessons'
+import { JAPANESE_N4_COURSE_LESSONS } from './courseLessonsN4'
+import type { JapaneseJlptLevel } from './curriculum'
 
 export interface JapaneseCourseKanjiFocus {
   character: string
@@ -13,7 +15,7 @@ export interface JapaneseCourseKanjiFocus {
 export interface JapaneseCourseLesson {
   id: string
   unitId: string
-  level: 'N5'
+  level: JapaneseJlptLevel
   order: number
   title: string
   topic: string
@@ -726,7 +728,7 @@ const morningRoutine = lesson({
   kanjiFocus: [{ character: '駅', reading: 'えき', meaning: 'estação', components: ['馬 e 尺 são componentes gráficos do caractere.'], contextExample: '駅まで あるきます。', mnemonic: 'Imagine um cavalo esperando junto à estação para lembrar a forma. É um mnemônico visual, não a origem nem o significado dos componentes.' }],
 })
 
-export const JAPANESE_COURSE_LESSONS: readonly JapaneseCourseLesson[] = [
+export const JAPANESE_N5_COURSE_LESSONS: readonly JapaneseCourseLesson[] = [
   greetings,
   classroomPhrases,
   selfIntroduction,
@@ -748,6 +750,11 @@ export const JAPANESE_COURSE_LESSONS: readonly JapaneseCourseLesson[] = [
   readNotice,
   n5Checkpoint,
 ].sort((left, right) => left.order - right.order)
+
+export const JAPANESE_COURSE_LESSONS: readonly JapaneseCourseLesson[] = [
+  ...JAPANESE_N5_COURSE_LESSONS,
+  ...JAPANESE_N4_COURSE_LESSONS,
+]
 
 export const JAPANESE_COURSE_LESSONS_BY_ID = new Map(
   JAPANESE_COURSE_LESSONS.map((courseLesson) => [courseLesson.id, courseLesson] as const),

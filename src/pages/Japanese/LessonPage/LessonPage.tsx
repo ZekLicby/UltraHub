@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, BookmarkCheck, BookmarkPlus, Check, ChevronDown,
 import { Navigate, useNavigate, useSearchParams } from 'react-router'
 import { Box, Button, Callout, JapaneseAudioButton, Tag, Textarea, Typography } from '../../../components'
 import { appendLearningActivity, createActivityEvent } from '../../../modules/japanese/learning/analytics'
-import { JAPANESE_N5_CURRICULUM } from '../../../modules/japanese/data/curriculum'
+import { JAPANESE_AVAILABLE_CURRICULA, getJapaneseCurriculum } from '../../../modules/japanese/data/curriculumLevels'
 import { JAPANESE_COURSE_LESSONS, JAPANESE_COURSE_LESSONS_BY_ID } from '../../../modules/japanese/data/courseLessons'
 import { japaneseCourseSentenceId } from '../../../modules/japanese/data/sentenceMining'
 import { getJapaneseKanaCourseItems, JAPANESE_KANA_COURSE_LESSONS } from '../../../modules/japanese/data/kanaCourse'
@@ -49,8 +49,9 @@ function LessonSession({ requestedLessonId }: { requestedLessonId: string | null
 
   const lesson = JAPANESE_COURSE_LESSONS_BY_ID.get(lessonId)
   const unit = lesson
-    ? JAPANESE_N5_CURRICULUM.units.find((candidate) => candidate.id === lesson.unitId)
+    ? getJapaneseCurriculum(lesson.level)?.units.find((candidate) => candidate.id === lesson.unitId)
     : undefined
+  const lessonCount = lesson ? JAPANESE_COURSE_LESSONS.filter((candidate) => candidate.level === lesson.level).length : 0
   const isComplete = lesson ? courseProgress.completedLessonIds.includes(lesson.id) : false
   const isUnlocked = lesson ? isJapaneseCourseLessonUnlocked(lesson.id, courseProgress) : false
   const isCorrect = lesson ? answer === lesson.recallAnswer : false
@@ -88,7 +89,11 @@ function LessonSession({ requestedLessonId }: { requestedLessonId: string | null
     if (!writeJapaneseCourseProgress(updatedProgress)) setStorageWarning(true)
   }
 
-  const goToCourse = () => navigate(japanesePaths.course)
+  const goToCourse = () => navigate(japanesePaths.courseForLevel(lesson?.level ?? 'N5'))
+  const checkpointPath = (unitId: string) => {
+    const unit = JAPANESE_AVAILABLE_CURRICULA.flatMap((curriculum) => curriculum.units).find((candidate) => candidate.id === unitId)
+    return `${japanesePaths.checkpointForLevel(unit?.level ?? lesson?.level ?? 'N5')}?unit=${encodeURIComponent(unitId)}`
+  }
 
   const completeLesson = () => {
     if (!lesson || answer === null || isComplete) return
@@ -103,7 +108,7 @@ function LessonSession({ requestedLessonId }: { requestedLessonId: string | null
       createActivityEvent({
         skill: 'reading',
         kind: 'lesson',
-        label: `N5 · ${lesson.title}`,
+        label: `${lesson.level} · ${lesson.title}`,
         durationSeconds: (now.getTime() - startedAt.current) / 1000,
         correct: answer === lesson.recallAnswer,
       }, now),
@@ -135,7 +140,7 @@ function LessonSession({ requestedLessonId }: { requestedLessonId: string | null
     const followingStep = getNextJapaneseCourseStep(updatedCourseProgress)
     if (followingStep.kind === 'kana') navigate(`${japanesePaths.kanaCourse}&lesson=${encodeURIComponent(followingStep.id)}`)
     else if (followingStep.kind === 'lesson') navigate(`${japanesePaths.lesson}?lesson=${encodeURIComponent(followingStep.id)}`)
-    else if (followingStep.kind === 'checkpoint') navigate(`${japanesePaths.checkpoint}?unit=${encodeURIComponent(followingStep.unitId)}`)
+    else if (followingStep.kind === 'checkpoint') navigate(checkpointPath(followingStep.unitId))
     else goToCourse()
   }
 
@@ -143,12 +148,12 @@ function LessonSession({ requestedLessonId }: { requestedLessonId: string | null
     const followingStep = getNextJapaneseCourseStep(courseProgress)
     if (followingStep.kind === 'kana') navigate(`${japanesePaths.kanaCourse}&lesson=${encodeURIComponent(followingStep.id)}`)
     else if (followingStep.kind === 'lesson') navigate(`${japanesePaths.lesson}?lesson=${encodeURIComponent(followingStep.id)}`)
-    else if (followingStep.kind === 'checkpoint') navigate(`${japanesePaths.checkpoint}?unit=${encodeURIComponent(followingStep.unitId)}`)
+    else if (followingStep.kind === 'checkpoint') navigate(checkpointPath(followingStep.unitId))
     else goToCourse()
   }
 
   if (!requestedLessonId && nextStep.kind === 'checkpoint') {
-    return <Navigate to={`${japanesePaths.checkpoint}?unit=${encodeURIComponent(nextStep.unitId)}`} replace />
+    return <Navigate to={checkpointPath(nextStep.unitId)} replace />
   }
 
   if (!requestedLessonId && nextStep.kind === 'kana') {
@@ -156,7 +161,7 @@ function LessonSession({ requestedLessonId }: { requestedLessonId: string | null
   }
 
   if (!requestedLessonId && nextStep.kind === 'complete') {
-    return <Navigate to={japanesePaths.course} replace />
+    return <Navigate to={japanesePaths.courseForLevel(JAPANESE_AVAILABLE_CURRICULA.at(-1)?.level ?? 'N5')} replace />
   }
 
   if (!lesson || !unit) return null
@@ -165,9 +170,9 @@ function LessonSession({ requestedLessonId }: { requestedLessonId: string | null
     return (
       <Box as="div" className={styles.page}>
         <Callout tone="info" title="Esta etapa ainda está bloqueada">
-          Conclua as etapas de escrita japonesa e as lições anteriores da trilha N5 para chegar a este conteúdo.
+          Conclua as etapas anteriores da trilha {lesson.level} para chegar a este conteúdo.
         </Callout>
-        <Button onClick={goToCourse} startIcon={<ArrowLeft size={16} aria-hidden="true" />}>Voltar à trilha N5</Button>
+        <Button onClick={goToCourse} startIcon={<ArrowLeft size={16} aria-hidden="true" />}>Voltar à trilha {lesson.level}</Button>
       </Box>
     )
   }
@@ -179,17 +184,17 @@ function LessonSession({ requestedLessonId }: { requestedLessonId: string | null
   return (
     <Box as="div" className={styles.page}>
       <Box as="div" className={styles.breadcrumb}>
-        <Button variant="ghost" color="gray" size="sm" startIcon={<ArrowLeft size={16} aria-hidden="true" />} onClick={goToCourse}>Trilha N5</Button>
+        <Button variant="ghost" color="gray" size="sm" startIcon={<ArrowLeft size={16} aria-hidden="true" />} onClick={goToCourse}>Trilha {lesson.level}</Button>
         <ChevronRight size={14} aria-hidden="true" />
         <span>{unit.title}</span>
         <ChevronRight size={14} aria-hidden="true" />
-        <span>Lição {lesson.order} de {JAPANESE_COURSE_LESSONS.length}</span>
+        <span>Lição {lesson.order} de {lessonCount}</span>
       </Box>
 
       <Box as="header" className={styles.heading}>
         <Box as="div" className={styles.headingCopy}>
           <Box as="div" className={styles.eyebrow}>
-            <Tag size="sm" color="blue">N5 · {lesson.order}/{JAPANESE_COURSE_LESSONS.length}</Tag>
+            <Tag size="sm" color="blue">{lesson.level} · {lesson.order}/{lessonCount}</Tag>
             <Typography variant="caption">{lesson.topic}</Typography>
           </Box>
           <Typography as="h1" variant="display" size="2xl">{lesson.title}</Typography>
@@ -510,7 +515,7 @@ function LessonSession({ requestedLessonId }: { requestedLessonId: string | null
         <Button variant="ghost" color="gray" onClick={goToCourse}>Ver todas as etapas</Button>
         {isComplete ? (
           <Button endIcon={<ArrowRight size={16} aria-hidden="true" />} onClick={continueCourse}>
-            {nextStep.kind === 'kana' ? 'Continuar escrita kana' : nextStep.kind === 'lesson' ? 'Continuar para a próxima lição' : nextStep.kind === 'checkpoint' ? 'Fazer checkpoint da unidade' : 'Voltar à trilha N5'}
+            {nextStep.kind === 'kana' ? 'Continuar escrita kana' : nextStep.kind === 'lesson' ? 'Continuar para a próxima lição' : nextStep.kind === 'checkpoint' ? 'Fazer checkpoint da unidade' : `Voltar à trilha ${lesson.level}`}
           </Button>
         ) : (
           <Button disabled={!isCorrect} onClick={completeLesson} endIcon={<Check size={16} aria-hidden="true" />}>

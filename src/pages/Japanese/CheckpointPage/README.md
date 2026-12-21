@@ -1,4 +1,4 @@
-# Checkpoints formativos N5
+# Checkpoints formativos por nível
 
 ## Objetivo
 
@@ -6,7 +6,7 @@ Fechar cada unidade com recuperação ativa e uma indicação prática de conte�
 
 ## O que foi implementado
 
-- `UnitCheckpointPage.tsx` apresenta três questões por unidade: compreensão, vocabulário e gramática.
+- `UnitCheckpointPage.tsx` apresenta três questões por unidade N5 ou N4: compreensão, vocabulário e gramática.
 - A pessoa registra as três respostas antes de receber explicações e recomendações.
 - Cada resultado fica associado à habilidade e à lição relacionada; os erros oferecem um atalho para revisar essa lição.
 - A pergunta de compreensão da Unidade 7 verifica a direção descrita na lição; a da Unidade 9 verifica o dia alternativo combinado após o convite.

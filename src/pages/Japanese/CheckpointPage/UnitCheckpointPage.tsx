@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, CheckCircle2, RotateCcw } from 'lucide-react'
 import { useNavigate, useSearchParams } from 'react-router'
 import { Box, Button, Callout, ProgressBar, Tag, Typography } from '../../../components'
-import { JAPANESE_N5_CURRICULUM } from '../../../modules/japanese/data/curriculum'
+import { JAPANESE_AVAILABLE_CURRICULA, getJapaneseCurriculum } from '../../../modules/japanese/data/curriculumLevels'
 import {
   JAPANESE_CHECKPOINT_SKILL_LABELS,
-  JAPANESE_N5_UNIT_CHECKPOINTS_BY_ID,
+  JAPANESE_UNIT_CHECKPOINTS_BY_ID,
   type JapaneseCheckpointSkill,
 } from '../../../modules/japanese/data/unitCheckpoints'
 import {
@@ -41,8 +41,9 @@ export function UnitCheckpointPage() {
 
 function UnitCheckpointSession({ unitId }: { unitId: string }) {
   const navigate = useNavigate()
-  const checkpoint = JAPANESE_N5_UNIT_CHECKPOINTS_BY_ID.get(unitId)
-  const unit = JAPANESE_N5_CURRICULUM.units.find((candidate) => candidate.id === unitId)
+  const checkpoint = JAPANESE_UNIT_CHECKPOINTS_BY_ID.get(unitId)
+  const unit = JAPANESE_AVAILABLE_CURRICULA.flatMap((curriculum) => curriculum.units).find((candidate) => candidate.id === unitId)
+  const curriculum = unit ? getJapaneseCurriculum(unit.level) : null
   const [progress, setProgress] = useState<JapaneseCourseProgress>(readJapaneseCourseProgress)
   const [selected, setSelected] = useState<Record<string, string>>({})
   const [submitted, setSubmitted] = useState(false)
@@ -69,9 +70,10 @@ function UnitCheckpointSession({ unitId }: { unitId: string }) {
     } else if (nextStep.kind === 'lesson') {
       navigate(`${japanesePaths.lesson}?lesson=${encodeURIComponent(nextStep.id)}`)
     } else if (nextStep.kind === 'checkpoint') {
-      navigate(`${japanesePaths.checkpoint}?unit=${encodeURIComponent(nextStep.unitId)}`)
+      const nextUnit = JAPANESE_AVAILABLE_CURRICULA.flatMap((current) => current.units).find((candidate) => candidate.id === nextStep.unitId)
+      navigate(`${japanesePaths.checkpointForLevel(nextUnit?.level ?? 'N5')}?unit=${encodeURIComponent(nextStep.unitId)}`)
     } else {
-      navigate(japanesePaths.course)
+      navigate(japanesePaths.courseForLevel(JAPANESE_AVAILABLE_CURRICULA.at(-1)?.level ?? 'N5'))
     }
   }
 
@@ -97,7 +99,7 @@ function UnitCheckpointSession({ unitId }: { unitId: string }) {
       createActivityEvent({
         skill: ANALYTICS_SKILL[answer.skill],
         kind: 'lesson',
-        label: `Checkpoint N5 · ${unit.title} · ${JAPANESE_CHECKPOINT_SKILL_LABELS[answer.skill]}`,
+        label: `Checkpoint ${unit.level} · ${unit.title} · ${JAPANESE_CHECKPOINT_SKILL_LABELS[answer.skill]}`,
         durationSeconds: durationPerQuestion,
         correct: answer.correct,
       }, now),
@@ -124,7 +126,7 @@ function UnitCheckpointSession({ unitId }: { unitId: string }) {
   if (!unit || !checkpoint) {
     return (
       <Box as="div" className={styles.page}>
-        <Callout tone="danger" title="Checkpoint não encontrado">Volte à trilha N5 para abrir o checkpoint de uma unidade.</Callout>
+        <Callout tone="danger" title="Checkpoint não encontrado">Volte ao mapa do curso para abrir um checkpoint disponível.</Callout>
         <Button variant="outline" startIcon={<ArrowLeft size={16} aria-hidden="true" />} onClick={() => navigate(japanesePaths.course)}>Voltar à trilha N5</Button>
       </Box>
     )
@@ -136,7 +138,7 @@ function UnitCheckpointSession({ unitId }: { unitId: string }) {
         <Callout tone="info" title="Conclua as etapas da unidade primeiro">
           O checkpoint reúne os assuntos das {unit.kanaLessonIds.length + unit.lessonIds.length} etapas desta unidade, incluindo a prática de escrita. Você pode abri-lo depois de concluir todas elas.
         </Callout>
-        <Button variant="outline" startIcon={<ArrowLeft size={16} aria-hidden="true" />} onClick={() => navigate(japanesePaths.course)}>Voltar à trilha N5</Button>
+        <Button variant="outline" startIcon={<ArrowLeft size={16} aria-hidden="true" />} onClick={() => navigate(japanesePaths.courseForLevel(unit.level))}>Voltar à trilha {unit.level}</Button>
       </Box>
     )
   }
@@ -144,14 +146,14 @@ function UnitCheckpointSession({ unitId }: { unitId: string }) {
   return (
     <Box as="div" className={styles.page}>
       <Box as="div" className={styles.breadcrumb}>
-        <Button variant="ghost" color="gray" size="sm" startIcon={<ArrowLeft size={16} aria-hidden="true" />} onClick={() => navigate(japanesePaths.course)}>Trilha N5</Button>
+        <Button variant="ghost" color="gray" size="sm" startIcon={<ArrowLeft size={16} aria-hidden="true" />} onClick={() => navigate(japanesePaths.courseForLevel(unit.level))}>Trilha {unit.level}</Button>
         <span>·</span>
-        <Typography variant="caption">Unidade {unit.order} de {JAPANESE_N5_CURRICULUM.units.length}</Typography>
+        <Typography variant="caption">Unidade {unit.order} de {curriculum?.units.length ?? unit.order}</Typography>
       </Box>
 
       <Box as="header" className={styles.heading}>
         <Box as="div" className={styles.headingCopy}>
-          <Tag size="sm" color="blue">Checkpoint formativo · Unidade {unit.order}</Tag>
+          <Tag size="sm" color="blue">Checkpoint formativo · {unit.level} · Unidade {unit.order}</Tag>
           <Typography as="h1" variant="display" size="2xl">{unit.title}</Typography>
           <Typography variant="body">Recupere o que estudou sem consultar as lições. O resultado indica o que vale a pena revisar.</Typography>
         </Box>
@@ -260,10 +262,12 @@ function UnitCheckpointSession({ unitId }: { unitId: string }) {
       {storageWarning && <Callout tone="danger" role="alert">Não foi possível salvar todo o progresso neste navegador. Tente continuar novamente para guardar o checkpoint.</Callout>}
 
       <Box as="footer" className={styles.footer}>
-        <Button variant="ghost" color="gray" onClick={() => navigate(japanesePaths.course)}>Voltar à trilha</Button>
+        <Button variant="ghost" color="gray" onClick={() => navigate(japanesePaths.courseForLevel(unit.level))}>Voltar à trilha {unit.level}</Button>
         {submitted ? (
           <Button endIcon={<ArrowRight size={16} aria-hidden="true" />} onClick={continueCourse}>
-            {unit.order === JAPANESE_N5_CURRICULUM.units.length ? 'Concluir trilha N5' : 'Continuar para a próxima unidade'}
+            {unit.order === curriculum?.units.length && getNextJapaneseCourseStep(progress).kind === 'complete'
+              ? `Concluir percurso ${unit.level}`
+              : 'Continuar para a próxima etapa'}
           </Button>
         ) : (
           <Button disabled={!allQuestionsAnswered} onClick={submitCheckpoint} startIcon={<CheckCircle2 size={16} aria-hidden="true" />}>

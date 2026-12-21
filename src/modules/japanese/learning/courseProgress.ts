@@ -1,4 +1,5 @@
-import { JAPANESE_N5_CURRICULUM } from '../data/curriculum'
+import { JAPANESE_N5_CURRICULUM, type JapaneseJlptLevel } from '../data/curriculum'
+import { JAPANESE_AVAILABLE_CURRICULA, JAPANESE_CURRICULUMS_BY_LEVEL } from '../data/curriculumLevels'
 import { JAPANESE_COURSE_LESSONS } from '../data/courseLessons'
 import { JAPANESE_KANA_COURSE_LESSONS } from '../data/kanaCourse'
 import { JAPANESE_COURSE_SENTENCES } from '../data/sentenceMining'
@@ -62,6 +63,9 @@ const emptyProgress = (): JapaneseCourseProgress => ({
   checkpointAttempts: {},
   resolvedCheckpointQuestionIds: [],
 })
+
+const allCourseUnits = () => JAPANESE_AVAILABLE_CURRICULA.flatMap((curriculum) => curriculum.units)
+const findCourseUnit = (unitId: string) => allCourseUnits().find((unit) => unit.id === unitId)
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -127,7 +131,7 @@ export function readJapaneseCourseProgress(): JapaneseCourseProgress {
     const responses = isRecord(parsed.responses)
       ? Object.fromEntries(Object.entries(parsed.responses).filter((entry): entry is [string, string] => typeof entry[1] === 'string'))
       : {}
-    const unitIds = new Set(JAPANESE_N5_CURRICULUM.units.map((unit) => unit.id))
+    const unitIds = new Set(allCourseUnits().map((unit) => unit.id))
     const checkpointAttempts = isRecord(parsed.checkpointAttempts)
       ? Object.fromEntries(Object.entries(parsed.checkpointAttempts)
         .filter(([unitId, attempts]) => unitIds.has(unitId) && Array.isArray(attempts))
@@ -253,8 +257,8 @@ export function getJapaneseCourseCheckpointRecoveryRecommendations(
 ): JapaneseCourseCheckpointRecovery[] {
   const resolved = new Set(progress.resolvedCheckpointQuestionIds)
   const units = unitId
-    ? JAPANESE_N5_CURRICULUM.units.filter((unit) => unit.id === unitId)
-    : JAPANESE_N5_CURRICULUM.units
+    ? allCourseUnits().filter((unit) => unit.id === unitId)
+    : allCourseUnits()
 
   return units.flatMap((unit) => {
     const attempt = getLatestJapaneseCourseCheckpointAttempt(unit.id, progress)
@@ -299,14 +303,24 @@ export type JapaneseCourseNextStep =
   | { kind: 'checkpoint'; unitId: string }
   | { kind: 'complete' }
 
+export function isJapaneseCourseLevelUnlocked(level: JapaneseJlptLevel, progress: JapaneseCourseProgress): boolean {
+  const curriculumIndex = JAPANESE_AVAILABLE_CURRICULA.findIndex((curriculum) => curriculum.level === level)
+  if (curriculumIndex < 0) return false
+  return JAPANESE_AVAILABLE_CURRICULA.slice(0, curriculumIndex).every((curriculum) =>
+    curriculum.units.every((unit) => getJapaneseCourseUnitProgress(unit.id, progress).isComplete),
+  )
+}
+
 export function isJapaneseCourseLessonUnlocked(lessonId: string, progress: JapaneseCourseProgress): boolean {
   const target = JAPANESE_COURSE_LESSONS.find((lesson) => lesson.id === lessonId)
   if (!target) return false
-  const targetUnit = JAPANESE_N5_CURRICULUM.units.find((unit) => unit.id === target.unitId)
+  const targetUnit = findCourseUnit(target.unitId)
   if (!targetUnit) return false
+  const targetIndex = JAPANESE_COURSE_LESSONS.findIndex((lesson) => lesson.id === lessonId)
   return JAPANESE_COURSE_LESSONS
-    .filter((lesson) => lesson.order < target.order)
+    .slice(0, targetIndex)
     .every((lesson) => progress.completedLessonIds.includes(lesson.id)) &&
+    isJapaneseCourseLevelUnlocked(target.level, progress) &&
     targetUnit.kanaLessonIds.every((id) => progress.completedKanaLessonIds.includes(id)) &&
     targetUnit.prerequisites.every((unitId) => getJapaneseCourseUnitProgress(unitId, progress).isComplete)
 }
@@ -315,7 +329,7 @@ export function isJapaneseKanaCourseLessonUnlocked(lessonId: string, progress: J
   const targetIndex = JAPANESE_KANA_COURSE_LESSONS.findIndex((lesson) => lesson.id === lessonId)
   if (targetIndex < 0) return false
   const target = JAPANESE_KANA_COURSE_LESSONS[targetIndex]
-  const targetUnit = JAPANESE_N5_CURRICULUM.units.find((unit) => unit.id === target.unitId)
+  const targetUnit = findCourseUnit(target.unitId)
   if (!targetUnit) return false
   return JAPANESE_KANA_COURSE_LESSONS
     .slice(0, targetIndex)
@@ -324,7 +338,7 @@ export function isJapaneseKanaCourseLessonUnlocked(lessonId: string, progress: J
 }
 
 export function isJapaneseCourseCheckpointUnlocked(unitId: string, progress: JapaneseCourseProgress): boolean {
-  const unit = JAPANESE_N5_CURRICULUM.units.find((candidate) => candidate.id === unitId)
+  const unit = findCourseUnit(unitId)
   if (!unit) return false
   const lessonsComplete = unit.lessonIds.every((lessonId) => progress.completedLessonIds.includes(lessonId)) &&
     unit.kanaLessonIds.every((lessonId) => progress.completedKanaLessonIds.includes(lessonId))
@@ -332,13 +346,21 @@ export function isJapaneseCourseCheckpointUnlocked(unitId: string, progress: Jap
   return lessonsComplete && prerequisitesComplete
 }
 
-export function getNextJapaneseCourseStep(progress: JapaneseCourseProgress): JapaneseCourseNextStep {
-  for (const unit of JAPANESE_N5_CURRICULUM.units) {
-    const nextKanaLessonId = unit.kanaLessonIds.find((lessonId) => !progress.completedKanaLessonIds.includes(lessonId))
-    if (nextKanaLessonId) return { kind: 'kana', id: nextKanaLessonId, unitId: unit.id }
-    const nextLessonId = unit.lessonIds.find((lessonId) => !progress.completedLessonIds.includes(lessonId))
-    if (nextLessonId) return { kind: 'lesson', id: nextLessonId }
-    if (!progress.checkpointAttempts[unit.id]?.length) return { kind: 'checkpoint', unitId: unit.id }
+export function getNextJapaneseCourseStep(
+  progress: JapaneseCourseProgress,
+  level?: JapaneseJlptLevel,
+): JapaneseCourseNextStep {
+  const curriculum = level ? JAPANESE_CURRICULUMS_BY_LEVEL.get(level) : undefined
+  const curricula = level ? curriculum ? [curriculum] : [] : JAPANESE_AVAILABLE_CURRICULA
+  for (const currentCurriculum of curricula) {
+    if (!isJapaneseCourseLevelUnlocked(currentCurriculum.level, progress)) continue
+    for (const unit of currentCurriculum.units) {
+      const nextKanaLessonId = unit.kanaLessonIds.find((lessonId) => !progress.completedKanaLessonIds.includes(lessonId))
+      if (nextKanaLessonId) return { kind: 'kana', id: nextKanaLessonId, unitId: unit.id }
+      const nextLessonId = unit.lessonIds.find((lessonId) => !progress.completedLessonIds.includes(lessonId))
+      if (nextLessonId) return { kind: 'lesson', id: nextLessonId }
+      if (!progress.checkpointAttempts[unit.id]?.length) return { kind: 'checkpoint', unitId: unit.id }
+    }
   }
   return { kind: 'complete' }
 }
@@ -349,7 +371,7 @@ export function getNextJapaneseCourseLessonId(progress: JapaneseCourseProgress):
 }
 
 export function getJapaneseCourseUnitProgress(unitId: string, progress: JapaneseCourseProgress) {
-  const unit = JAPANESE_N5_CURRICULUM.units.find((candidate) => candidate.id === unitId)
+  const unit = findCourseUnit(unitId)
   if (!unit) return { completed: 0, total: 0, lessonCompleted: 0, lessonTotal: 0, kanaCompleted: 0, kanaTotal: 0, checkpointComplete: false, latestCheckpoint: null, isComplete: false }
   const lessonCompleted = unit.lessonIds.filter((lessonId) => progress.completedLessonIds.includes(lessonId)).length
   const kanaCompleted = unit.kanaLessonIds.filter((lessonId) => progress.completedKanaLessonIds.includes(lessonId)).length
