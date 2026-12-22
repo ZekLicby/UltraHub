@@ -1,3 +1,5 @@
+import { JAPANESE_N4_UNIT_CHECKPOINTS } from './unitCheckpointsN4'
+
 export type JapaneseCheckpointSkill = 'comprehension' | 'vocabulary' | 'grammar'
 
 export interface JapaneseCheckpointQuestion {
@@ -406,6 +408,15 @@ export const JAPANESE_N5_UNIT_CHECKPOINTS: readonly JapaneseUnitCheckpoint[] = [
 
 export const JAPANESE_N5_UNIT_CHECKPOINTS_BY_ID = new Map(
   JAPANESE_N5_UNIT_CHECKPOINTS.map((unitCheckpoint) => [unitCheckpoint.unitId, unitCheckpoint] as const),
+)
+
+export const JAPANESE_UNIT_CHECKPOINTS: readonly JapaneseUnitCheckpoint[] = [
+  ...JAPANESE_N5_UNIT_CHECKPOINTS,
+  ...JAPANESE_N4_UNIT_CHECKPOINTS,
+]
+
+export const JAPANESE_UNIT_CHECKPOINTS_BY_ID = new Map(
+  JAPANESE_UNIT_CHECKPOINTS.map((unitCheckpoint) => [unitCheckpoint.unitId, unitCheckpoint] as const),
 )
 
 export const JAPANESE_CHECKPOINT_SKILL_LABELS: Record<JapaneseCheckpointSkill, string> = {

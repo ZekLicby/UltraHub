@@ -115,9 +115,13 @@ const practiceBase = '/languages/japanese/practice'
 export const japanesePaths = {
   practice: practiceBase,
   course: '/languages/japanese/course/n5',
+  courseRoute: '/languages/japanese/course/:level',
+  courseForLevel: (level: string) => `/languages/japanese/course/${level.toLowerCase()}`,
   kanaCourse: `${practiceBase}?activity=kana&mode=course`,
   lesson: '/languages/japanese/lesson',
   checkpoint: '/languages/japanese/course/n5/checkpoint',
+  checkpointRoute: '/languages/japanese/course/:level/checkpoint',
+  checkpointForLevel: (level: string) => `/languages/japanese/course/${level.toLowerCase()}/checkpoint`,
   statistics: '/languages/japanese/statistics',
   review: `${practiceBase}/review`,
   lettersHome: `${practiceBase}/letters`,
@@ -182,9 +186,9 @@ export const japanesePracticePage = detailPage(
 
 export const japaneseDetailPages: PageDefinition[] = [
   japanesePracticePage,
-  detailPage('japanese-course', japanesePaths.course, 'Trilha N5', 'Veja as unidades, objetivos e lições do curso de japonês.'),
+  detailPage('japanese-course', japanesePaths.courseRoute, 'Trilha de japonês', 'Veja as unidades, objetivos e lições do curso de japonês.'),
   detailPage('japanese-lesson', japanesePaths.lesson, 'Lição N5', 'Leia, escute e recupere o conteúdo em contexto.'),
-  detailPage('japanese-checkpoint', japanesePaths.checkpoint, 'Checkpoint N5', 'Recupere os principais conteúdos da unidade e veja o que revisar.'),
+  detailPage('japanese-checkpoint', japanesePaths.checkpointRoute, 'Checkpoint do curso', 'Recupere os principais conteúdos da unidade e veja o que revisar.'),
   detailPage('japanese-statistics', japanesePaths.statistics, 'Estatísticas', 'Acompanhe seu estudo com dados registrados.'),
   detailPage('japanese-review', japanesePaths.review, 'Revisão espaçada', 'Revise hiragana e palavras no momento certo.'),
   detailPage('japanese-letters', japanesePaths.lettersHome, 'Letras', 'Pratique hiragana, um caractere por vez.'),
@@ -255,5 +259,11 @@ export const allPages: PageDefinition[] = [
 
 export const findPageByPath = (pathname: string): PageDefinition | undefined => {
   const normalized = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname
-  return allPages.find((page) => page.path === normalized)
+  const pathnameSegments = normalized.split('/')
+  return allPages.find((page) => {
+    const routeSegments = page.path.split('/')
+    return routeSegments.length === pathnameSegments.length && routeSegments.every((segment, index) =>
+      segment.startsWith(':') || segment === pathnameSegments[index],
+    )
+  })
 }

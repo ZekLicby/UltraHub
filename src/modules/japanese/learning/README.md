@@ -6,7 +6,7 @@ Manter o progresso curricular e as revisões SRS como fluxos relacionados, sem c
 
 ## Vocabulário das lições no SRS
 
-- `catalog.ts` combina o vocabulário geral com palavras presentes nas lições N5 que ainda não tinham um cartão próprio. Os cartões curriculares novos mostram leitura em kana e aceitam a resposta em kana.
+- `catalog.ts` combina o vocabulário geral com palavras presentes nas lições dos níveis curriculares disponíveis que ainda não tinham um cartão próprio. Os cartões curriculares novos mostram leitura em kana e aceitam a resposta em kana.
 - `courseProgress.ts` guarda `savedVocabulary` junto do progresso da trilha. A leitura dos dados antigos trata esse campo ausente como uma lista vazia, sem exigir migração manual.
 - Uma lição concluída continua liberando seu vocabulário automaticamente. A ação “Salvar para revisão SRS” acrescenta palavras de lições abertas à lista elegível; o plano as introduz respeitando a cota diária de novos cartões.
 - `progress.ts` continua priorizando cartões vencidos e registra uma revisão somente depois que a pessoa responde e avalia a recordação.

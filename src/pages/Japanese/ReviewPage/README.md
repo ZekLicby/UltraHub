@@ -7,7 +7,7 @@ Apresentar um item por vez para recuperação ativa, registrar a autoavaliação
 ## Vocabulário das lições
 
 - O plano inclui palavras de lições concluídas e palavras que a pessoa salvou no painel contextual da lição.
-- O catálogo cria cartões para o vocabulário N5 que ainda não existe no catálogo geral. Nessas palavras, o modo sonoro pede a leitura em kana; os cartões já existentes continuam usando seu formato atual.
+- O catálogo cria cartões para vocabulário de lições N5 e N4 que ainda não existe no catálogo geral. Nessas palavras, o modo sonoro pede a leitura em kana; os cartões já existentes continuam usando seu formato atual.
 - O exemplo contextual é recuperado do currículo para a pessoa conferir o uso depois de responder.
 - Salvar uma palavra na lição não cria uma avaliação, não agenda intervalo e não marca acerto. A primeira revisão real começa quando a pessoa recupera a resposta e escolhe uma avaliação.
 - A cota diária de novos vocábulos segue ativa. Uma palavra elegível pode não aparecer imediatamente se a cota já tiver sido consumida.

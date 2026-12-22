@@ -2,12 +2,13 @@
  * Internal, proposed learning sequence for the N5 path.
  * This is a pedagogical course, not an official JLPT grammar or vocabulary list.
  */
+export type JapaneseJlptLevel = 'N5' | 'N4' | 'N3' | 'N2' | 'N1'
 export type JapaneseCurriculumSkill = 'reading' | 'listening' | 'speaking' | 'writing'
 export type JapaneseCurriculumContentStatus = 'planned' | 'sample' | 'available'
 
 export interface JapaneseCurriculumUnit {
   id: string
-  level: 'N5'
+  level: JapaneseJlptLevel
   order: number
   title: string
   theme: string
@@ -25,10 +26,11 @@ export interface JapaneseCurriculumUnit {
 }
 
 export interface JapaneseCurriculumLevel {
-  level: 'N5'
+  level: JapaneseJlptLevel
   title: string
   description: string
   alignmentNote: string
+  contentStatus: 'planned' | 'available'
   units: readonly JapaneseCurriculumUnit[]
 }
 
@@ -37,6 +39,7 @@ export const JAPANESE_N5_CURRICULUM: JapaneseCurriculumLevel = {
   title: 'Fundamentos',
   description: 'Uma sequência inicial para compreender japonês básico e usá-lo em situações familiares.',
   alignmentNote: 'Sequência pedagógica interna orientada ao N5; não representa uma lista oficial de gramática ou vocabulário do JLPT.',
+  contentStatus: 'available',
   units: [
     {
       id: 'n5-first-steps',

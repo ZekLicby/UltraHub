@@ -6,7 +6,7 @@ Apresentar uma etapa do curso de forma compreensível: contexto antes de traduç
 
 ## O que foi implementado
 
-- `LessonPage.tsx` carrega lições pelo ID, mostra posição e objetivo e retorna à trilha N5.
+- `LessonPage.tsx` carrega lições pelo ID, mostra posição e objetivo e retorna à trilha correspondente ao nível da lição.
 - O input japonês tem áudio, tradução sob demanda e vocabulário nas frases da própria lição.
 - Cada item de vocabulário pode ser expandido sem sair da lição. A consulta reúne leitura em kana, significado na frase, áudio do exemplo e notas de kanji vinculadas à lição quando existem.
 - A pessoa pode salvar uma palavra para a fila SRS. A ação marca o vocábulo como elegível, mas não simula uma revisão nem registra uma resposta; a fila mantém o limite diário de novos cartões.
@@ -31,4 +31,4 @@ Apresentar uma etapa do curso de forma compreensível: contexto antes de traduç
 - O detalhe de kanji depende dos focos cadastrados naquela lição. Quando não há associação explícita, a interface informa a ausência de nota em vez de inventar componentes ou leituras.
 - Palavras salvas ficam no progresso local do curso e podem entrar na fila conforme a cota diária; salvar não garante que o cartão apareça imediatamente na próxima tela de revisão.
 - Frases salvas são opt-in e entram com limite de uma frase nova por dia, independente das cotas de palavras e kana.
-- O curso N5 v1 tem 20 lições de idioma e 16 etapas curriculares de kana. O conteúdo ainda precisa de revisão linguística proficiente e validação de uso com iniciantes.
+- O N5 v1 tem 20 lições de idioma e 16 etapas curriculares de kana. O N4 v1 tem 20 lições organizadas em 10 unidades. Os dois percursos ainda precisam de revisão linguística proficiente e validação de uso com iniciantes.

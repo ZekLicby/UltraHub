@@ -1,4 +1,4 @@
-# Mapa da trilha N5
+# Mapa das trilhas JLPT
 
 ## Objetivo
 
@@ -6,7 +6,10 @@ Permitir que um iniciante veja o percurso, os objetivos de cada unidade, as liç
 
 ## O que foi implementado
 
-- `CoursePage.tsx` apresenta as 10 unidades, 20 lições, 16 etapas de kana e 10 checkpoints do percurso N5.
+- O mapa usa um percurso por nível. O N5 mantém suas etapas curriculares; o N4 adiciona 10 unidades, 20 lições e 10 checkpoints e só é liberado após a conclusão do N5.
+- N3–N1 aparecem como planejados sem lições simuladas. O conteúdo N4 é uma proposta pedagógica interna e permanece sujeito a validação linguística e com estudantes.
+
+- `CoursePage.tsx` apresenta as 10 unidades, 20 lições, 16 etapas de kana e 10 checkpoints do percurso N5. No N4, apresenta 10 unidades, 20 lições e 10 checkpoints.
 - Cada unidade lista objetivos “consigo fazer”, resumo, estado e contagem de etapas concluídas.
 - Hiragana e katakana aparecem em microlições com ordem progressiva: formas básicas, marcas sonoras, combinações, sons estrangeiros e ritmo. Essas etapas vêm antes das lições de idioma da unidade em que serão usadas.
 - A prática guiada tem apresentação com áudio, traçado livre e recordação ativa por áudio. Cada sessão precisa de pelo menos 80% de acerto para registrar a etapa e liberar a próxima.
@@ -20,4 +23,4 @@ Permitir que um iniciante veja o percurso, os objetivos de cada unidade, as liç
 
 ## Limites
 
-O progresso curricular persiste localmente. Em instalações com progresso anterior, etapas de kana são consideradas concluídas quando a pessoa já tinha avançado em lições ou checkpoints daquela unidade. Concluir uma microlição registra estudo e um resultado local de prática, não domínio duradouro. O mapa mostra o curso N5 v1; N4–N1 ainda não têm lições nem diagnóstico de entrada.
+O progresso curricular persiste localmente. Em instalações com progresso anterior, etapas de kana são consideradas concluídas quando a pessoa já tinha avançado em lições ou checkpoints daquela unidade. Concluir uma microlição registra estudo e um resultado local de prática, não domínio duradouro. O N4 parte do kana estudado no N5; o diagnóstico de entrada adaptativo por grupos de kana ainda está planejado.
