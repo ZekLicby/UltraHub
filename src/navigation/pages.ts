@@ -1,6 +1,7 @@
 import { QUIZ_CATEGORIES } from '../modules/codeQuest/categories'
 import type { QuestionCategory } from '../modules/codeQuest/data/questions'
-import { Atom, Code, House, Landmark, Languages, MessageSquareText, Palette, Pencil, Puzzle, type LucideIcon } from 'lucide-react'
+import { TURKISH_LEVELS } from '../modules/turkish/data/levels'
+import { Atom, Code, House, Landmark, Languages, MessageSquareText, MoonStar, Palette, Pencil, Puzzle, type LucideIcon } from 'lucide-react'
 
 export interface PageDefinition {
   id: string
@@ -27,6 +28,15 @@ export const homePage: PageDefinition = {
   title: 'Início',
   description: 'Visão geral dos módulos de estudo do UltraHub.',
 }
+
+const turkishBase = '/languages/turkish'
+
+export const turkishPaths = {
+  home: turkishBase,
+  study: `${turkishBase}/study`,
+  book: (bookId: string) => `${turkishBase}/study/${bookId}`,
+  chapter: (bookId: string, chapterId: string) => `${turkishBase}/study/${bookId}/${chapterId}`,
+} as const
 
 export const navigation: NavigationGroup[] = [
   {
@@ -87,6 +97,14 @@ export const navigation: NavigationGroup[] = [
         icon: Landmark,
         title: 'Japonês',
         description: 'Prática de kana, vocabulário e frases em japonês.',
+      },
+      {
+        id: 'turkish',
+        path: turkishBase,
+        label: 'Turco',
+        icon: MoonStar,
+        title: 'Turco',
+        description: 'Alfabeto, vocabulário e gramática do turco.',
       },
     ],
   },
@@ -202,6 +220,23 @@ export const quizDetailPages:PageDefinition[] = QUIZ_CATEGORIES.flatMap((categor
   ]
 })
 
+export const turkishDetailPages: PageDefinition[] = [
+  detailPage('turkish-study', turkishPaths.study, 'Turco: estudo', 'Escolha um livro para estudar.'),
+  ...TURKISH_LEVELS.flatMap((level) =>
+    level.books.filter((book) => !book.comingSoon).flatMap((book) => [
+      detailPage(`turkish-book-${book.id}`, turkishPaths.book(book.id), book.title, level.title),
+      ...book.chapters.map((chapter) =>
+        detailPage(
+          `turkish-chapter-${book.id}-${chapter.id}`,
+          turkishPaths.chapter(book.id, chapter.id),
+          chapter.title,
+          book.title,
+        ),
+      ),
+    ]),
+  ),
+]
+
 export const notFoundPage: PageDefinition = {
   id: 'not-found',
   path: '*',
@@ -219,18 +254,16 @@ export const allPages: PageDefinition[] = [
   ...heuristicsDetailPages,
   ...promptingDetailPages,
   ...quizDetailPages,
+  ...turkishDetailPages,
 ]
 
 export const findPageByPath = (pathname: string): PageDefinition | undefined => {
   const normalized = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname
-  const exactMatch = allPages.find((page) => page.path === normalized)
-  if (exactMatch) return exactMatch
-
-  const currentSegments = normalized.split('/').filter(Boolean)
+  const pathnameSegments = normalized.split('/')
   return allPages.find((page) => {
-    const routeSegments = page.path.split('/').filter(Boolean)
-    return routeSegments.length === currentSegments.length && routeSegments.every((segment, index) =>
-      segment.startsWith(':') || segment === currentSegments[index],
+    const routeSegments = page.path.split('/')
+    return routeSegments.length === pathnameSegments.length && routeSegments.every((segment, index) =>
+      segment.startsWith(':') || segment === pathnameSegments[index],
     )
   })
 }

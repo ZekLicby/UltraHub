@@ -1,0 +1,10 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+}
+
+.finish {
+  align-self: flex-start;
+}

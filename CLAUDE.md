@@ -4,108 +4,91 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Comandos
 
-- `npm run dev` — servidor Vite
-- `npm run build` — `tsc -b && vite build` (o typecheck roda como parte do build; use `npx tsc -b` para checar só os tipos)
-- `npm run lint` — ESLint
-- `npm run storybook` — Storybook em http://localhost:6006
-- `npx vitest --project storybook run` — roda todas as stories como testes (Chromium headless via Playwright)
-- `npx vitest --project storybook run src/App.stories.tsx` — roda uma story/arquivo específico
+Node.js 24 ou superior (exigência do `ts-fsrs` v6).
 
-Não há suíte de testes além das stories: cada story com `play` é um teste.
+- `npm run dev` · `npm run build` (inclui typecheck; só os tipos: `npx tsc -b`) · `npm run lint`
+- `npm test` — unitários + stories; rode após mudar telas
+- `npm run test:unit` — testes de lógica e proteções do projeto (`src/**/*.test.ts`, `scripts/**/*.test.ts`)
+- `npm run storybook` — http://localhost:6006
+- `npm run test:stories -- [arquivo]` — stories como testes (cada story com `play` é um teste)
+- Use os scripts do `npm` em vez de `npx vitest`: no Windows, caminho iniciado em `c:` minúsculo quebra o Vitest, e `scripts/run-vitest.mjs` corrige isso.
 
 ## Arquitetura
 
-O app React 19 + TypeScript + Vite em `src/` é um esqueleto: `App.tsx` mínimo (sem providers, rotas, fetch ou portais), tokens em `src/tokens/` e componentes em `src/components/`. O CSS global fica em `src/index.css` (só reset básico, base `1rem = 10px` e cores do `body` vindas dos tokens); o tema claro/escuro vem das variáveis injetadas por `injectTokens()`. Os arquivos de exemplo do template (Vite e Storybook) foram removidos.
+Hub de módulos de estudo em React 19 + TypeScript + Vite, sem backend. Rotas em `src/AppRoutes.tsx`; lógica e dados em `src/modules/`, telas em `src/pages/<Modulo>/<Nome>/`, tokens em `src/tokens/`, componentes em `src/components/`.
 
-As pastas `heuristicasNielsen/`, `learnJP/` e `pooGame/` são projetos independentes em HTML/CSS/JS puro, sem relação com o app React. Estão no `.gitignore` e não devem ser adicionadas ao git; não fazem parte do build nem do lint do Vite.
-
-### Pasta `docs/` (somente local)
-
-Está no `.gitignore`: serve apenas como referência local e não sobe ao git. Estrutura atual:
-
-```
-docs/
-├── debito-tecnico/                  (vazia)
-├── historias/                       histórias de usuário/atividades técnicas
-│   └── variaveis.txt                pedido de design tokens: cores com tema, espaçamentos (grid), fontSizes, larguras de tela (desk/tablet/mobile)
-└── refinamento/                     análises em linguagem simples para decisão
-    ├── 01-heuristicasNielsen.md
-    ├── 02-pooGame.md
-    ├── 03-learnJP.md
-    └── 04-padroes-variaveis.md      padrões extraídos dos 3 projetos + proposta de tokens
-```
-
-O projeto vai virar um hub de mini projetos (módulos) para estudo; `heuristicasNielsen`, `pooGame` e `learnJP` serão integrados. O usuário tem pouca bagagem técnica: os refinamentos devem explicar termos e terminar com tabela de decisões.
+`docs/` é referência local, fora do git (débito técnico, histórias e refinamentos). O usuário tem pouca bagagem técnica: refinamentos explicam os termos e terminam com tabela de decisões. `heuristicasNielsen`, `learnJP` e `pooGame` são os projetos HTML/CSS/JS de origem dos módulos; também ignorados pelo git, não os adicione.
 
 ### Tokens de design (`src/tokens/`)
 
-Fonte única dos valores de design; **sempre use esses tokens** em vez de valores soltos (`#fff`, `16px`, `480px`) em componentes, stories e CSS-in-JS. Importe de `src/tokens` (`index.ts` reexporta tudo).
+**Use sempre os tokens** (cores, `spacing`, `fontSizes`, `breakpoints`/`mediaQueries`), nunca valores soltos, em componentes, stories e CSS-in-JS. Importe de `src/tokens`.
 
-- `colors.ts` — `colors.light` / `colors.dark`, com chaves por nome de cor (`gray`, `blue`, `green`, `red`, `orange`), escala `100`–`900` (maior = mais escuro) e `black` absoluto. Ex.: `colors.dark.blue[600]`.
-- `spacing.ts` — escala `spacing[1..7]` em px (base 4px, vinda do pooGame).
-- `fontSizes.ts` — `xs`..`2xl` em rem.
-- `breakpoints.ts` — `breakpoints` (números) e `mediaQueries` (strings para `matchMedia`/`@media`; variáveis CSS não funcionam dentro de `@media`).
-
-`src/index.css` define `:root { font-size: 62.5% }`, ou seja, **1rem = 10px** (o texto base fica no `body`). Ao escrever tamanhos em rem, pense nessa base (1.6rem = 16px).
+- **1rem = 10px** (`:root { font-size: 62.5% }`).
+- Variáveis CSS geradas por `injectTokens()` (`main.tsx` e `.storybook/preview.tsx`); tema escuro pelo sistema ou `data-theme` no `<html>`.
+- Variáveis CSS não funcionam em `@media`.
 
 ### Componentes (`src/components/`)
 
-`Box` (só repassa props para um elemento, `<section>` por padrão, ou o da prop `as`; sem props de layout, o estilo vem de `style`/CSS Module), `Typography`, `Button`, `Input`, `Select`, `ProgressBar`, `WindowFrame` e `Tag`, cada um em sua pasta com `.tsx`, `.module.css` (quando precisa de estados CSS) e `.stories.tsx`. Eles leem variáveis CSS geradas dos tokens (`injectTokens()` em `main.tsx` e em `.storybook/preview.tsx`; tema escuro via sistema ou `data-theme` no `<html>`). Componentes novos devem seguir o mesmo padrão e usar só tokens. Levantamento e pendências em `docs/resultados/componentes-padronizaveis.md`.
+Uma pasta por componente (`.tsx`, `.module.css` se preciso, `.stories.tsx`), exportado em `index.ts`; consulte-o para a lista. `Box` renderiza `<section>` (ou o da prop `as`) e não tem props de layout: estilo via `style`/CSS Module.
 
 ### Layout e navegação
 
-- `src/layout/`: uma pasta por componente (`src/layout/<Nome>/<Nome>.tsx`, `.module.css`, `.stories.tsx`) e um `index.ts` que reexporta todos, igual a `src/components/`. Peças: `AppShell` (estado de sidebar recolhida e página ativa), `Header`, `Sidebar`, `NotificationsMenu` e `ProfileMenu`. Com a sidebar recolhida, os textos **não são renderizados** (só ícones, com `aria-label`).
-- Em telas até 1024px (`mediaQueries.compact`, via `useMediaQuery`), a `Sidebar` sai e entra a `BottomNav` (barra inferior, como em React Native) com um botão de menu que abre o `MobileMenu` (bottom sheet com `@radix-ui/react-dialog`) listando módulos e páginas. O botão de recolher a sidebar também some. Novos itens da barra inferior entram em `BottomNav.tsx`.
-- Roteamento com `react-router`: `src/App.tsx` só monta o `BrowserRouter`; as rotas ficam em `src/AppRoutes.tsx` (o `AppShell` é a rota de layout e renderiza `<Outlet />`). Os itens de navegação são `NavLink` (o `aria-current="page"` vem da rota). As stories usam `MemoryRouter` (decorator em `.storybook/preview.tsx`); use `parameters.initialEntries` para abrir numa URL específica.
-- `src/navigation/pages.ts`: fonte única das páginas e grupos (Tech, Design, Línguas), cada página com `path`. Uma nova tela = entrada ali + componente em `src/pages/` (hoje `PlaceholderPage`); título/descrição do header e rota derivam da mesma definição. Rotas desconhecidas caem em `NotFoundPage`. Em produção, o servidor precisa devolver `index.html` para qualquer caminho (SPA fallback).
-- `src/mocks/`: dados mockados (notificações). O perfil ainda não tem página.
-- Bibliotecas adotadas: `lucide-react` (ícones) e `@radix-ui/react-popover` / `react-collapsible` / `react-dialog` (popovers, grupos expansíveis e bottom sheet). Popovers renderizam em portal, então testes de `play` devem usar `screen` para consultar o conteúdo.
+- `src/layout/` segue o padrão de `components/`; `AppShell` é a rota de layout. Sidebar recolhida não renderiza textos (só ícones com `aria-label`).
+- Até 1024px (`mediaQueries.compact`), a `Sidebar` dá lugar à `BottomNav` + `MobileMenu`; itens novos da barra entram em `BottomNav.tsx`.
+- `src/navigation/pages.ts` é a fonte única de páginas, grupos e caminhos (rota e título derivam dali); o elemento de cada página vai em `src/pages/pageElements.tsx`.
+- `/profile` (preferências): a lógica está em `modules/japanese/learning/preferences.ts`, mas tema, texto, contraste e movimento valem para o app inteiro.
+- Produção precisa de SPA fallback para `index.html`.
+- Ícones: `lucide-react`; popovers, diálogos e expansíveis: Radix. Conteúdo em portal se consulta com `screen` no `play`.
 
-### Módulo Japonês (port do learnJP)
+## Módulos
 
-- Lógica e dados em `src/modules/japanese/`: `data/` (grupos de hiragana e palavras, em TS), `game/` (`deck.ts`, `pools.ts`, `answers.ts` puros; `reducer.ts` + `GameProvider`/`gameContext.ts` com `useReducer` + Context; o provider envolve as rotas em `AppRoutes`) e `learning/` (catálogo de cartões, fila diária, persistência local e agendamento FSRS com `ts-fsrs`).
-- Telas em `src/pages/Japanese/<Nome>/` (uma pasta por componente, como em `components/`), uma rota por tela (`japanesePaths` em `navigation/pages.ts`): painel → revisão diária (`/practice/review`) ou treino livre de letras/palavras → partida → resultado. A revisão e a partida são imersivas; sessões de treino livre sem estado redirecionam aos módulos.
-- A tela inicial do módulo mostra revisões vencidas, novos cartões, cartões acompanhados, revisões de hoje e precisão dos últimos 7 dias. A revisão diária mistura itens vencidos com até 5 hiraganas e 5 cartões de vocabulário novos por dia. As modalidades de leitura e significado de uma palavra têm cartões SRS separados.
-- `ts-fsrs` agenda cada cartão e cada avaliação salva o novo estado e um evento de revisão. A sessão de revisão permanece em memória; o progresso fica em `localStorage` na chave `ultrahub-japanese-progress`.
-- `ts-fsrs` v6 exige Node.js 24 ou superior; o requisito também está declarado em `package.json`.
-- Componentes genéricos criados para o jogo: `CardGrid` (grade de cartões), `ChoiceButton` (alternativa selecionável ou quadradinho de navegação), `ActionCard` (link, botão ou estático), `ToggleChip`, `Slider`, `ConfirmDialog` (`@radix-ui/react-alert-dialog`), `BackLink`; `Input` ganhou `success`.
-- O fluxo completo é testado em `src/pages/Japanese/JapaneseGame/JapaneseGame.stories.tsx` (o play lê o card na tela e responde pelo dataset).
-- A pasta `learnJP/` continua só como referência; sessões de partida não são persistidas. Até existir backend, o progresso de aprendizagem e o tema usam somente `localStorage`.
+### Novos módulos de linguagem (regra importante)
 
-### Módulo Heurísticas de Nielsen (port do heuristicasNielsen)
+**Não use o módulo Japonês como modelo.** Ele ainda não é um padrão do projeto. Até ser padronizado, toda linguagem nova segue a base dos outros módulos:
 
-- Página na sidebar (grupo Design): `/design/heuristics` (`ModuleHome`: Suas atividades + Estude e pratique), `/practice` (intro, resumo das heurísticas, quantidade 5–40), `/game` (imersiva, tela cheia) e `/result` (pontuação + gabarito completo).
-- Lógica e dados em `src/modules/heuristics/`: `data/` (as 10 heurísticas e 40 perguntas, em TS, chaves em inglês), `game/` (`rounds.ts` monta as rodadas positivas, negativas e diretas; `reducer.ts` + `HeuristicsGameProvider`/`gameContext.ts`) e `mockups/` (os 40 mockups viraram componentes React sobre `WindowFrame`, com CSS por tokens, então seguem o tema claro/escuro).
-- Telas em `src/pages/Heuristics/<Nome>/`; o fluxo é testado em `HeuristicsGame/HeuristicsGame.stories.tsx` e os mockups/banco de perguntas em `mockups/Mockups.stories.tsx`.
-- Compartilhados com o módulo Japonês: `PracticeScreen`, `ModuleHome`, `Modal` (`components/`) e `utils/shuffle.ts`. Nas respostas, o jogo não mostra certo/errado durante a partida (só no gabarito); é possível voltar e trocar a resposta pelos quadradinhos.
+- Tela inicial `ModuleHome`, com **Suas atividades** e **Estude e pratique** (o que não existir aparece "Em breve", via `practiceDisabled`).
+- Fluxo `/practice` → `/game` (imersiva) → `/result`.
+- `modules/<modulo>/` com `data/` e `game/` (`reducer.ts` + Provider/Context).
+- Não replique painel, trilha, SRS, checkpoints ou áudio sem pedido explícito.
 
-### Quizzes de Tech: TypeScript, Node.js e POO (port do pooGame)
+### Heurísticas, Quizzes de Tech e Prompting
 
-- Três jogos independentes no grupo Tech, um por categoria (`QUIZ_CATEGORIES` em `src/modules/codeQuest/categories.ts`), cada um com `/tech/<categoria>` (`ModuleHome`), `/practice` (modos Rápido/Treino/Desafio + personalizado com dificuldade e quantidade), `/game` (imersiva, tela cheia) e `/result`. Caminhos por `quizPaths(categoria)` e páginas de detalhe geradas em `navigation/pages.ts`; os elementos por categoria são gerados em `pages/pageElements.tsx`.
-- Lógica e dados em `src/modules/codeQuest/`: `data/questions.ts` (180 perguntas, 60 por categoria), `game/` (`quiz.ts` filtra por categoria/dificuldade e monta a sessão com alternativas embaralhadas e ids estáveis; `labels.ts`; `reducer.ts` + `QuizProvider`/`quizContext.ts`). A sessão guarda a `category`; `/game` e `/result` de outra categoria ou sem sessão redirecionam para o `/practice`.
-- Telas em `src/pages/Quiz/<Nome>/` (recebem `category` por prop); fluxo testado em `QuizGame/QuizGame.stories.tsx` (o play lê a pergunta na tela e responde pelo dataset).
-- Componentes genéricos criados: `CodeBlock`, `Callout` (dica/feedback), `RadioCardGroup` (radios nativos como cartões), `Divider`; `ChoiceButton` ganhou `status` (`correct`/`incorrect`).
+Seguem o fluxo acima; `/game` é tela cheia e há story do fluxo completo em `*Game.stories.tsx`.
 
-### Módulo Prompting (quiz de tipos de prompt)
+- **Heurísticas** (`/design/heuristics`, `modules/heuristics/`): 10 heurísticas, 40 perguntas e 40 mockups sobre `WindowFrame`. Certo/errado só no gabarito; dá para voltar e trocar respostas.
+- **Quizzes** (`/tech/<categoria>`: TypeScript, Node.js, POO; `modules/codeQuest/`, telas em `pages/Quiz/`): um só código, parametrizado por `category`; 60 perguntas por categoria. Sem sessão da categoria, `/game` e `/result` redirecionam ao `/practice`.
+- **Prompting** (`/tech/prompting`, `modules/prompting/`): 40 perguntas, 2 por tipo de prompt; sem modos nem dificuldade; reaproveita utilitários do `codeQuest`. Enunciado, exemplo e dica não podem citar o nome do tipo da resposta.
 
-- Página na sidebar (grupo Tech): `/tech/prompting` (`ModuleHome`; o card de estudo segue "Em breve"), `/practice` (só a quantidade: 5, 10, 15 ou 20, sem dificuldade nem modos), `/game` (imersiva, tela cheia, sem tags de assunto e dificuldade) e `/result` (treinar erros, novo quiz e voltar ao módulo). Caminhos em `promptingPaths` e páginas de detalhe em `promptingDetailPages` (`navigation/pages.ts`).
-- Lógica e dados em `src/modules/prompting/`: `data/promptTypes.ts` (20 tipos, nomes em inglês, com sigla em CoT, ToT, RAG e ReAct), `data/questions.ts` (40 perguntas, 2 por tipo: uma `example` com o prompt e outra `description`; cada uma com 3 alternativas erradas escolhidas à mão, dica e explicação; os diagramas são texto com setas em `CodeBlock`) e `game/` (`quiz.ts` embaralha as alternativas com ids estáveis; `reducer.ts` + `PromptingProvider`/`promptingContext.ts`, sem modo, categoria ou dificuldade).
-- Telas em `src/pages/Prompting/<Nome>/`, parecidas com as de `Quiz/`, e reaproveitando `ALLOWED_QUESTION_COUNTS`, `optionLetter`, `calculatePercentage` e `getClassification` do `codeQuest`. O fluxo é testado em `PromptingGame/PromptingGame.stories.tsx` e o banco de perguntas em `modules/prompting/data/QuestionBank.stories.tsx`.
-- `ModuleHome` aceita `practiceDisabled` (card de prática desabilitado, com a tag "Em breve") e `practiceTo` opcional.
-- Em novas perguntas, o enunciado, o exemplo e a dica não podem citar o nome do tipo da resposta (a story do banco valida isso).
+### Japonês (`/languages/japanese`)
 
-### Storybook
+Painel, trilha N5 (kana → lições → checkpoint), revisão SRS (FSRS), estatísticas, prática paralela e treino livre de letras/palavras.
 
-- Config em `.storybook/`; `preview.tsx` importa `../src/index.css` para que as stories usem o CSS real. Se o app ganhar providers, portais ou chamadas de rede, adicione-os ali (decorators/MSW) em vez de contornar em cada story.
-- As stories ficam colocadas ao lado dos componentes (`*.stories.tsx`) e são descobertas por `../src/**/*.stories.*` e `*.mdx`.
-- O projeto `storybook` do Vitest é definido em `vite.config.ts` (plugin `storybookTest`).
-- Stories geradas por IA usam `tags: ['ai-generated']`; mantenha `'needs-work'` junto enquanto não passarem no Vitest.
-- Em `play`, `canvas` e `userEvent` vêm dos argumentos; `expect` vem de `storybook/test`.
+- **Antes de alterar**, leia o `README.md` da área e atualize-o junto. Design: `untitled.pen` (só via Pencil), com os tokens do projeto.
+- **Código**: `modules/japanese/` (`data/` currículo, `game/` treino livre, `learning/` SRS e progresso, `audio/`).
+- **Regras**: kana exige 80%; checkpoint não tem nota mínima; lição exige acertar a compreensão. Revisões vencidas vêm primeiro; novos por dia: 5 hiraganas, 5 palavras, 1 frase.
+- **Honestidade**: N4–N1 são só planejados; não invente progresso nem dados; não apresente voz sintética, gravação local ou roteiro como áudio nativo, correção automática ou IA.
+- **Currículo**: cada unidade combina contexto, explicação, prática, recuperação ativa, produção e revisão, e termina num checkpoint que indica o que retomar. Concluir conteúdo não é prova de retenção; listas internas não são listas oficiais do JLPT, e nível JLPT não significa fluência.
+- **Estado**: o N5 ainda não foi revisado por pessoa proficiente nem validado com iniciantes. Um novo nível só aparece como disponível com currículo definido e revisado, e usa um diagnóstico curto de kana para retomar só os grupos fracos.
+- **Persistência**: chaves `ultrahub-japanese-*`; mudanças de formato precisam ler o progresso antigo.
+- Há HTML cru e estilos inline nessas telas; não copie.
+
+## Storybook
+
+- `.storybook/preview.tsx` carrega o CSS real e o `MemoryRouter` (URL inicial: `parameters.initialEntries`). Providers, portais ou mocks globais entram ali, não em cada story. Não adicione router em story (`src/stories.test.ts` barra).
+- Stories geradas por IA: `tags: ['ai-generated']`, mais `'needs-work'` até passarem no Vitest.
+- Em `play`, `canvas` e `userEvent` vêm dos argumentos; `expect` de `storybook/test`.
+
+## Fluxo de branches
+
+- Branches de trabalho saem da `develop`, e os pull requests vão para ela.
+- A `main` só recebe o pacote da `develop`, por um único pull request: cada merge nela publica na Vercel.
 
 ## Preferências de trabalho
 
-- **Componentes base primeiro**: antes de qualquer elemento HTML cru (`div`, `section`, `p`, `span`, `button`...) ou de um componente novo, use os de `src/components/` (`Box` para contêineres e agrupamentos, `Typography` para textos, `Button`/`IconButton` para ações, `Tag`, `Input`, `ProgressBar`...). Se o base não cobrir o caso (ex.: precisar de outro elemento HTML ou de uma prop), evolua o componente base em vez de contorná-lo com HTML cru ou estilos inline repetidos.
-- **Persistência apenas em `localStorage`** até existirem atividades que implementem chamadas a backend. Não crie APIs, banco, cookies de sessão nem libs de dados remotos antes disso. Envolva leitura e escrita em `try/catch` (o storage pode estar bloqueado) e use chaves com prefixo `ultrahub-` (ex.: `ultrahub-theme`).
-- **Sem comentários no código**, a menos que uma regra muito específica seja implementada ou um aviso seja necessário (ex.: componente comentado que poderá ser reativado por decisão futura). Não use comentários para descrever o que o código já diz; prefira bons nomes. Exceção atual: o `font-size: 62.5%` em `src/index.css`.
-- **Todo o código em inglês**: identificadores (variáveis, funções, objetos, chaves, props, nomes de stories, classes CSS) e comentários. Só ficam em português os textos que o usuário final enxerga (labels, mensagens, conteúdo de exemplo nas stories) e a documentação em `docs/`/`CLAUDE.md`.
-- Ao apresentar opções para uma decisão de implementação, **sempre inclua possibilidades de bibliotecas já existentes** (com prós e contras) ao lado da solução feita à mão, para o usuário decidir.
+- **README antes de cada commit**: verifique se a implementação toca em algum tópico que o `README.md` já tem e, se tocar, atualize-o. Não adicione tópicos novos sem solicitação do usuário.
+- **Componentes base primeiro**: use os de `src/components/` antes de HTML cru ou componente novo. Se não cobrirem o caso, evolua o componente base em vez de contorná-lo.
+- **Persistência só em `localStorage`** até haver atividade de backend (nada de APIs, banco, cookies de sessão ou libs de dados remotos). Use `try/catch` e prefixo `ultrahub-`.
+- **Sem comentários no código**, salvo regra muito específica ou aviso necessário. Exceção atual: `font-size: 62.5%` em `src/index.css`.
+- **Código em inglês** (incluindo classes CSS, nomes de stories e comentários); em português só textos visíveis ao usuário e a documentação (`docs/`, `CLAUDE.md`).
+- **Commits em português do Brasil**: título e descrição da mensagem de commit são escritos em pt-BR; o rodapé de coautoria segue o formato padrão.
+- Em decisões de implementação, **inclua sempre opções de bibliotecas existentes** (prós e contras) ao lado da solução feita à mão.

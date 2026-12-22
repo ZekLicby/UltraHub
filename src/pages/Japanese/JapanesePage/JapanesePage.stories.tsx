@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { MemoryRouter, Outlet, Route, Routes } from 'react-router'
+import { Outlet, Route, Routes } from 'react-router'
 import { JapanesePage } from './JapanesePage'
 
 const meta = {
@@ -7,15 +7,14 @@ const meta = {
   component: JapanesePage,
   decorators: [
     (Story) => (
-      <MemoryRouter initialEntries={['/']}>
-        <Routes>
-          <Route element={<Outlet context={{ user: { name: 'Estudante' } }} />}>
-            <Route path="/" element={<Story />} />
-          </Route>
-        </Routes>
-      </MemoryRouter>
+      <Routes>
+        <Route element={<Outlet context={{ user: { name: 'Estudante' } }} />}>
+          <Route path="/languages/japanese" element={<Story />} />
+        </Route>
+      </Routes>
     ),
   ],
+  parameters: { initialEntries: ['/languages/japanese'] },
 } satisfies Meta<typeof JapanesePage>
 
 export default meta

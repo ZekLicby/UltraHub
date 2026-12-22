@@ -1,0 +1,118 @@
+.book {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 14rem;
+  min-width: 0;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-sm);
+  perspective: 90rem;
+  text-decoration: none;
+  transition: transform 220ms ease;
+}
+
+.book[data-soon] {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.header {
+  position: absolute;
+  top: calc(var(--space-2) + var(--space-1) / 2);
+  right: var(--space-1);
+  left: var(--space-2);
+  display: flex;
+  align-items: center;
+}
+
+.tag {
+  display: flex;
+  margin-left: auto;
+}
+
+.page,
+.cover {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border-radius: 2px var(--radius-sm) var(--radius-sm) 2px;
+}
+
+.page {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: var(--space-2);
+  border: 1px solid var(--color-border-strong);
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 0.9rem,
+      color-mix(in srgb, var(--color-text-subtle) 25%, var(--color-on-solid)) 0.9rem 1rem
+    ),
+    var(--color-on-solid);
+  color: var(--c-solid);
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+}
+
+.cover {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2);
+  border-left: var(--space-2) solid var(--c-solid-hover);
+  background: var(--c-solid);
+  box-shadow: 3px 0 0 -1px var(--color-border-strong);
+  overflow-wrap: break-word;
+  transform-origin: left center;
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.book:focus-visible {
+  z-index: 1;
+  outline: 3px solid var(--color-focus);
+  outline-offset: 4px;
+  transform: scale(1.06);
+}
+
+.book:focus-visible .cover {
+  box-shadow: 0.8rem 0.8rem 1.6rem var(--color-border-strong);
+  transform: rotateY(-40deg);
+}
+
+@media (hover: hover) {
+  .book:not([data-soon]):hover {
+    z-index: 1;
+    transform: scale(1.06);
+  }
+
+  .book:not([data-soon]):hover .cover {
+    box-shadow: 0.8rem 0.8rem 1.6rem var(--color-border-strong);
+    transform: rotateY(-40deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book,
+  .book .cover {
+    transition: none;
+  }
+
+  .book:hover,
+  .book:focus-visible,
+  .book:hover .cover,
+  .book:focus-visible .cover {
+    transform: none;
+  }
+}
+
+:global(:root[data-reduced-motion='true']) .book,
+:global(:root[data-reduced-motion='true']) .book .cover {
+  transform: none;
+}

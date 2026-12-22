@@ -1,0 +1,230 @@
+.layout {
+  container: chapter / inline-size;
+  align-self: stretch;
+  width: 100%;
+}
+
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 76ch;
+  margin-inline: auto;
+}
+
+.outline {
+  min-width: 0;
+}
+
+@container chapter (min-width: 940px) {
+  .grid {
+    display: grid;
+    max-width: none;
+    grid-template-columns: minmax(0, 76ch) 22rem;
+    column-gap: var(--space-6);
+    justify-content: center;
+    align-items: start;
+  }
+
+  .outline {
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    top: calc(var(--space-7) - var(--space-5) + var(--space-3));
+  }
+
+  .content {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 76ch;
+  min-width: 0;
+}
+
+.review {
+  align-self: flex-start;
+}
+
+.heading {
+  margin-top: var(--space-3);
+  scroll-margin-top: calc(var(--space-7) + var(--space-2));
+}
+
+.heading:focus {
+  outline: none;
+}
+
+.foreign {
+  font-weight: 700;
+}
+
+.objective,
+.sources {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.objective {
+  border-left: var(--space-1) solid var(--color-blue-solid);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: var(--space-5);
+  color: var(--color-text);
+  font-size: var(--font-size-md);
+  line-height: 1.5;
+}
+
+.sources a {
+  color: var(--color-blue-soft-text);
+  overflow-wrap: anywhere;
+}
+
+.tableWrap {
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.tableWrap:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+}
+
+.table caption {
+  padding: var(--space-3) var(--space-4);
+  color: var(--color-text-muted);
+  font-weight: 600;
+  text-align: left;
+}
+
+.table th,
+.table td {
+  padding: var(--space-2) var(--space-4);
+  border-top: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table th {
+  background: var(--color-surface-alt);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.example {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  align-items: center;
+  margin: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.exampleForeign {
+  color: var(--color-text);
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+}
+
+.exampleDetails {
+  display: flex;
+  flex: 1 1 16rem;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: flex-start;
+  min-width: 0;
+  color: var(--color-text);
+  font-size: var(--font-size-md);
+}
+
+.exampleNote {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.exampleWord {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.sourcesTrigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.sourcesTrigger:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 4px;
+}
+
+.sourcesChevron {
+  flex-shrink: 0;
+  transition: transform 140ms ease;
+}
+
+.sourcesTrigger[data-state='open'] .sourcesChevron {
+  transform: rotate(180deg);
+}
+
+.sourcesPanel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-2);
+}
+
+.sourcesGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sourcesChevron {
+    transition: none;
+  }
+}

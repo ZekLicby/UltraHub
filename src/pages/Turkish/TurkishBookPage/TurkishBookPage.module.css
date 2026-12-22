@@ -1,0 +1,11 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+}
+
+
+.chapters {
+  align-self: stretch;
+}

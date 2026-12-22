@@ -1,75 +1,87 @@
-# React + TypeScript + Vite
+# UltraHub
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Hub de módulos de estudo que roda no navegador, sem backend. Cada módulo reúne prática sobre um assunto, em telas que funcionam no computador e no celular, com tema claro e escuro.
 
-Currently, two official plugins are available:
+## Módulos
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Grupo | Módulo | O que oferece |
+| --- | --- | --- |
+| Tech | TypeScript, Node.js e POO | Quizzes com modos prontos ou personalizados |
+| Tech | Prompting | Quiz para identificar tipos de prompt |
+| Design | Heurísticas de Nielsen | Jogo com situações de interface e gabarito comentado |
+| Línguas | Japonês | Trilha N5, revisão espaçada, estatísticas, prática paralela e treino de letras e palavras |
+| Línguas | Turco | Estante de estudo do nível 1, com livros futuros desativados ("Em breve") e livros divididos em capítulos, status calculado a partir deles, filtro e reinício do progresso por livro e por estante; os capítulos 1 a 7 do livro de alfabeto têm texto real (em revisão), com áudio de voz sintética do navegador em turco e sumário "Neste capítulo"; os exercícios e a prática vêm em breve |
 
-## React Compiler
+## Pré-requisitos
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Node.js 24 ou superior
+- npm
 
-## Expanding the ESLint configuration
+## Como rodar
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+O terminal mostra o endereço local do app.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Comando | O que faz |
+| --- | --- |
+| `npm run dev` | Sobe o servidor de desenvolvimento |
+| `npm run build` | Verifica os tipos e gera a versão final em `dist/` |
+| `npm run preview` | Serve localmente a versão gerada |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Testes e qualidade
+
+| Comando | O que faz |
+| --- | --- |
+| `npm run lint` | Analisa o código com ESLint |
+| `npm test` | Roda os testes unitários e, em seguida, as stories |
+| `npm run test:unit` | Roda os testes unitários de lógica |
+| `npm run storybook` | Abre o Storybook em http://localhost:6006 |
+| `npm run test:stories` | Roda as stories como testes no navegador |
+
+Antes de rodar as stories como testes pela primeira vez, instale o navegador usado por elas:
+
+```bash
+npx playwright install chromium
+```
+
+No GitHub, o workflow [`ci.yml`](.github/workflows/ci.yml) roda lint, build e todos os testes em cada pull request e em cada push na `main` ou na `develop`.
+
+## Tecnologias
+
+- React 19, TypeScript e Vite
+- React Router para as rotas
+- Radix UI para popovers, diálogos e seções expansíveis
+- lucide-react para os ícones
+- ts-fsrs para o agendamento da revisão espaçada
+- Storybook e Vitest para os testes
+
+## Estrutura de pastas
 
 ```
+src/
+├── components/   componentes base reutilizáveis
+├── layout/       cabeçalho, barra lateral e navegação
+├── modules/      lógica e dados de cada módulo
+├── navigation/   páginas, grupos e caminhos
+├── pages/        telas
+└── tokens/       cores, espaçamentos, fontes e larguras de tela
+```
+
+## Armazenamento dos dados
+
+Progresso e preferências ficam apenas no `localStorage` do navegador. Não há conta nem sincronização entre dispositivos, e limpar os dados do navegador apaga o progresso.
+
+## Como adicionar um módulo
+
+1. Crie a tela inicial com o componente `ModuleHome`, que traz **Suas atividades** e **Estude e pratique**.
+2. Siga o fluxo prática → partida → resultado.
+3. Coloque a lógica e os dados em `src/modules/<modulo>/` e as telas em `src/pages/<Modulo>/`.
+4. Registre as páginas em `src/navigation/pages.ts` e os elementos em `src/pages/pageElements.tsx`.
+
+O módulo Japonês tem uma estrutura própria e **não deve ser usado como modelo**, inclusive para novas linguagens.
+
+As regras detalhadas de código estão no [CLAUDE.md](CLAUDE.md).
