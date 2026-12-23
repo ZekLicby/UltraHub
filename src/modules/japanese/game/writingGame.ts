@@ -1,5 +1,9 @@
-export interface WritingGameWord {
+export type WritingCueId = 'dog' | 'cat' | 'water'
+
+export interface WritingGamePrompt {
   id: string
+  cue: WritingCueId
+  accessibleDescription: string
   reading: string
   kanji: string
   meaning: string
@@ -7,45 +11,35 @@ export interface WritingGameWord {
   exampleMeaning: string
 }
 
-export interface WritingGameRound {
-  id: string
-  word: WritingGameWord
-  character: string
-  characterIndex: number
-}
-
-export const WRITING_GAME_WORDS: WritingGameWord[] = [
+export const WRITING_GAME_PROMPTS: WritingGamePrompt[] = [
   {
-    id: 'atama',
-    reading: 'あたま',
-    kanji: '頭',
-    meaning: 'cabeça',
-    example: '頭がいたいです。',
-    exampleMeaning: 'Minha cabeça dói.',
+    id: 'dog',
+    cue: 'dog',
+    accessibleDescription: 'Ilustração de um cachorro',
+    reading: 'いぬ',
+    kanji: '犬',
+    meaning: 'cachorro',
+    example: '犬がいます。',
+    exampleMeaning: 'Há um cachorro.',
   },
   {
-    id: 'kami',
-    reading: 'かみ',
-    kanji: '髪',
-    meaning: 'cabelo',
-    example: '髪が長いです。',
-    exampleMeaning: 'O cabelo é comprido.',
+    id: 'cat',
+    cue: 'cat',
+    accessibleDescription: 'Ilustração de um gato',
+    reading: 'ねこ',
+    kanji: '猫',
+    meaning: 'gato',
+    example: '猫がいます。',
+    exampleMeaning: 'Há um gato.',
   },
   {
-    id: 'me',
-    reading: 'め',
-    kanji: '目',
-    meaning: 'olho',
-    example: '目が大きいです。',
-    exampleMeaning: 'Os olhos são grandes.',
+    id: 'water',
+    cue: 'water',
+    accessibleDescription: 'Ilustração de água',
+    reading: 'みず',
+    kanji: '水',
+    meaning: 'água',
+    example: '水を飲みます。',
+    exampleMeaning: 'Bebo água.',
   },
 ]
-
-export const WRITING_GAME_ROUNDS: WritingGameRound[] = WRITING_GAME_WORDS.flatMap((word) =>
-  [...word.reading].map((character, characterIndex) => ({
-    id: `${word.id}-${characterIndex}`,
-    word,
-    character,
-    characterIndex,
-  })),
-)

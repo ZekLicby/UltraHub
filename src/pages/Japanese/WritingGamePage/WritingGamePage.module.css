@@ -13,13 +13,13 @@
 .heading,
 .progressBlock,
 .sectionHeading,
-.wordContext,
-.contextText,
+.cueCard,
+.answerReveal,
+.answerText,
 .example,
 .practiceHeading,
 .boardActions,
 .checkActions,
-.selfCheck,
 .completion {
   display: flex;
   flex-direction: column;
@@ -51,7 +51,6 @@
 
 .wordRail,
 .mainPanel,
-.wordContext,
 .traceBoard,
 .completion {
   border: 1px solid var(--color-border);
@@ -79,8 +78,9 @@
 
 .wordItem {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
   padding: var(--space-3);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
@@ -96,10 +96,25 @@
   border-color: var(--color-green-border);
 }
 
-.railReading {
-  color: var(--color-text);
-  font-size: var(--font-size-lg);
-  font-weight: 650;
+.cueThumbnail,
+.cueIllustration {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: var(--radius-lg);
+  color: var(--color-blue-solid);
+  background: var(--color-blue-soft);
+}
+
+.cueThumbnail {
+  width: 3rem;
+  height: 3rem;
+}
+
+.cueIllustration {
+  width: 9rem;
+  height: 9rem;
+  border-radius: var(--radius-full);
 }
 
 .wordStatus {
@@ -121,24 +136,33 @@
   padding: var(--space-4);
 }
 
-.wordContext {
+.cueCard {
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background: var(--color-surface-alt);
+}
+
+.answerReveal {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-4);
-  background: var(--color-surface-alt);
+  border: 1px solid var(--color-blue-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-blue-soft);
 }
 
-.contextText {
+.answerText {
   align-items: flex-start;
   gap: var(--space-1);
 }
 
-.currentReading {
+.answerReading {
   color: var(--color-text);
-  font-size: clamp(2.4rem, 6vw, 3.6rem);
-  font-weight: 600;
+  font-size: clamp(2.5rem, 7vw, 4rem);
+  font-weight: 650;
   line-height: 1.12;
 }
 
@@ -166,11 +190,6 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
-}
-
-.practiceHeading h2 span {
-  color: var(--color-blue-solid);
-  font-size: 1.4em;
 }
 
 .traceBoard {
@@ -206,7 +225,7 @@
   display: grid;
   place-items: center;
   color: var(--color-text);
-  font-size: clamp(11rem, 28vw, 17rem);
+  font-size: clamp(5rem, 13vw, 9rem);
   line-height: 1;
   opacity: 0.14;
   pointer-events: none;
@@ -215,6 +234,14 @@
 
 .traceGuide[data-visible] {
   opacity: 0.38;
+}
+
+.traceHint {
+  z-index: 1;
+  color: var(--color-text-subtle);
+  font-size: var(--font-size-xl);
+  opacity: 0.7;
+  pointer-events: none;
 }
 
 .traceCanvas {
@@ -230,10 +257,6 @@
 .checkActions {
   justify-content: flex-end;
   flex-wrap: wrap;
-}
-
-.selfCheck {
-  gap: var(--space-3);
 }
 
 .characterRail {
@@ -324,6 +347,14 @@
   .wordRail > :last-child {
     grid-column: 1 / -1;
   }
+
+  .wordItem {
+    justify-content: center;
+  }
+
+  .wordStatus {
+    display: none;
+  }
 }
 
 @media (max-width: 600px) {
@@ -347,8 +378,22 @@
     padding: var(--space-3);
   }
 
-  .wordContext {
+  .cueCard,
+  .answerReveal {
     padding: var(--space-3);
+  }
+
+  .cueIllustration {
+    width: 7rem;
+    height: 7rem;
+  }
+
+  .answerReveal {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .answerReveal > :nth-child(2) {
+    justify-self: start;
   }
 
   .traceBoard {

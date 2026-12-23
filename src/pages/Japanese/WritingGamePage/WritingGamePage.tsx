@@ -1,12 +1,31 @@
 import { useRef, useState, type PointerEvent } from 'react'
-import { Check, Eraser, RotateCcw, Sparkles } from 'lucide-react'
+import { Cat, Check, Dog, Droplets, Eraser, RotateCcw, Sparkles, type LucideIcon } from 'lucide-react'
 import { useNavigate } from 'react-router'
 import { BackLink, Box, Button, Callout, JapaneseAudioButton, ProgressBar, Tag, Typography } from '../../../components'
-import { WRITING_GAME_ROUNDS, WRITING_GAME_WORDS } from '../../../modules/japanese/game/writingGame'
+import { WRITING_GAME_PROMPTS, type WritingCueId, type WritingGamePrompt } from '../../../modules/japanese/game/writingGame'
 import { appendLearningActivity, createActivityEvent } from '../../../modules/japanese/learning/analytics'
 import { readJapaneseLearningData, writeJapaneseLearningData } from '../../../modules/japanese/learning/progress'
 import { japanesePaths } from '../../../navigation/pages'
 import styles from './WritingGamePage.module.css'
+
+const cueIcons: Record<WritingCueId, LucideIcon> = {
+  dog: Dog,
+  cat: Cat,
+  water: Droplets,
+}
+
+function CueIllustration({ prompt, thumbnail = false }: { prompt: WritingGamePrompt; thumbnail?: boolean }) {
+  const Icon = cueIcons[prompt.cue]
+  return (
+    <span
+      className={thumbnail ? styles.cueThumbnail : styles.cueIllustration}
+      role="img"
+      aria-label={prompt.accessibleDescription}
+    >
+      <Icon size={thumbnail ? 24 : 76} strokeWidth={1.5} aria-hidden="true" />
+    </span>
+  )
+}
 
 export function WritingGamePage() {
   const navigate = useNavigate()
@@ -16,12 +35,13 @@ export function WritingGamePage() {
   const recordedRef = useRef(false)
   const [roundIndex, setRoundIndex] = useState(0)
   const [hasInk, setHasInk] = useState(false)
-  const [practicedOnPaper, setPracticedOnPaper] = useState(false)
-  const [checked, setChecked] = useState(false)
+  const [revealed, setRevealed] = useState(false)
   const [showModel, setShowModel] = useState(true)
   const [completed, setCompleted] = useState(false)
-  const round = WRITING_GAME_ROUNDS[roundIndex]
-  const total = WRITING_GAME_ROUNDS.length
+  const [rememberedCount, setRememberedCount] = useState(0)
+  const [reviewCount, setReviewCount] = useState(0)
+  const prompt = WRITING_GAME_PROMPTS[roundIndex]
+  const total = WRITING_GAME_PROMPTS.length
 
   const point = (event: PointerEvent<HTMLCanvasElement>) => {
     const canvas = canvasRef.current
@@ -52,7 +72,6 @@ export function WritingGamePage() {
     position.context.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--color-blue-solid').trim()
     drawingRef.current = true
     setHasInk(true)
-    setChecked(false)
   }
 
   const draw = (event: PointerEvent<HTMLCanvasElement>) => {
@@ -72,8 +91,6 @@ export function WritingGamePage() {
     const context = canvas?.getContext('2d')
     if (canvas && context) context.clearRect(0, 0, canvas.width, canvas.height)
     setHasInk(false)
-    setPracticedOnPaper(false)
-    setChecked(false)
   }
 
   const finishSession = () => {
@@ -85,7 +102,7 @@ export function WritingGamePage() {
         createActivityEvent({
           skill: 'writing',
           kind: 'writing',
-          label: 'Jogo de escrita guiada · kana em contexto',
+          label: 'Escrita por imagem · vocabulário em japonês',
           durationSeconds: (now.getTime() - startedAtRef.current) / 1000,
         }, now),
       )
@@ -95,19 +112,28 @@ export function WritingGamePage() {
     setCompleted(true)
   }
 
-  const confirmSelfCheck = () => {
+  const rateAnswer = (remembered: boolean) => {
+    if (remembered) setRememberedCount((count) => count + 1)
+    else setReviewCount((count) => count + 1)
+
     if (roundIndex + 1 >= total) {
       finishSession()
       return
     }
+
     clearCanvas()
+    setRevealed(false)
+    setShowModel(true)
     setRoundIndex((index) => index + 1)
   }
 
   const restart = () => {
     clearCanvas()
     setRoundIndex(0)
+    setRevealed(false)
     setShowModel(true)
+    setRememberedCount(0)
+    setReviewCount(0)
     setCompleted(false)
     startedAtRef.current = Date.now()
     recordedRef.current = false
@@ -120,9 +146,10 @@ export function WritingGamePage() {
         <Box as="section" className={styles.completion}>
           <Box as="div" className={styles.completionIcon} aria-hidden="true"><Check size={28} /></Box>
           <Tag size="sm" color="green">Sessão concluída</Tag>
-          <Typography as="h1" variant="display" size="2xl" align="center">Você praticou cada caractere</Typography>
+          <Typography as="h1" variant="display" size="2xl" align="center">Você praticou cada palavra</Typography>
           <Typography variant="body" align="center">
-            A atividade foi registrada como prática de escrita. Continue revendo as formas e usando as palavras em frases.
+            Na sua autoavaliação, {rememberedCount} de {total} {rememberedCount === 1 ? 'palavra foi' : 'palavras foram'} lembrada{rememberedCount === 1 ? '' : 's'} antes de revelar a resposta.
+            {reviewCount > 0 && ` ${reviewCount} ${reviewCount === 1 ? 'palavra ficou' : 'palavras ficaram'} para revisar.`}
           </Typography>
           <Box as="div" className={styles.completionActions}>
             <Button startIcon={<RotateCcw size={16} aria-hidden="true" />} onClick={restart}>Jogar novamente</Button>
@@ -139,93 +166,88 @@ export function WritingGamePage() {
 
       <Box as="header" className={styles.header}>
         <Box as="div" className={styles.heading}>
-          <Tag size="sm" color="blue">Escrita · hiragana em contexto</Tag>
-          <Typography as="h1" variant="display" size="2xl">Jogo de escrita guiada</Typography>
-          <Typography variant="body">Ouça a palavra, pratique cada kana e acompanhe uma forma de cada vez.</Typography>
+          <Tag size="sm" color="blue">Escrita · recordação ativa</Tag>
+          <Typography as="h1" variant="display" size="2xl">Escreva pela imagem</Typography>
+          <Typography variant="body">Observe a ilustração, escreva a palavra em japonês e só então revele a resposta.</Typography>
         </Box>
         <Box as="div" className={styles.progressBlock}>
           <ProgressBar
             value={roundIndex + 1}
             max={total}
-            label={`Caractere ${roundIndex + 1} de ${total}`}
+            label={`Desafio ${roundIndex + 1} de ${total}`}
             showPercentage
           />
-          <Typography variant="caption">Uma sessão curta com palavras do corpo.</Typography>
+          <Typography variant="caption">Prática de vocabulário e escrita em hiragana.</Typography>
         </Box>
       </Box>
 
       <Box as="div" className={styles.workspace}>
-        <Box as="aside" className={styles.wordRail} aria-label="Palavras desta sessão">
+        <Box as="aside" className={styles.wordRail} aria-label="Ilustrações desta sessão">
           <Box as="div" className={styles.sectionHeading}>
-            <Typography as="h2" variant="subtitle">Palavras</Typography>
+            <Typography as="h2" variant="subtitle">Dicas visuais</Typography>
             <Tag size="sm" color="gray">N5</Tag>
           </Box>
-          {WRITING_GAME_WORDS.map((word) => {
-            const item = WRITING_GAME_ROUNDS.find((candidate) => candidate.word.id === word.id)
-            if (!item) return null
-            const wordRounds = WRITING_GAME_ROUNDS.filter((candidate) => candidate.word.id === word.id)
-            const firstRound = WRITING_GAME_ROUNDS.findIndex((candidate) => candidate.word.id === item.word.id)
-            const isCurrent = round.word.id === word.id
-            const isDone = roundIndex >= firstRound + wordRounds.length
+          {WRITING_GAME_PROMPTS.map((item, index) => {
+            const isCurrent = roundIndex === index
+            const isDone = roundIndex > index
             return (
-              <Box as="div" key={word.id} className={styles.wordItem} data-current={isCurrent || undefined} data-done={isDone || undefined}>
-                <Box as="div" className={styles.wordItemTop}>
-                  <Typography as="span" lang="ja" className={styles.railReading}>{word.reading}</Typography>
-                  <span className={styles.wordStatus} aria-label={isDone ? 'Palavra praticada' : isCurrent ? 'Palavra atual' : 'Próxima palavra'}>
-                    {isDone ? <Check size={14} aria-hidden="true" /> : `${wordRounds.length} kana`}
-                  </span>
-                </Box>
-                <Typography variant="caption"><span lang="ja">{word.kanji}</span> · {word.meaning}</Typography>
+              <Box as="div" key={item.id} className={styles.wordItem} data-current={isCurrent || undefined} data-done={isDone || undefined}>
+                <CueIllustration prompt={item} thumbnail />
+                <span className={styles.wordStatus} aria-label={isDone ? 'Desafio concluído' : isCurrent ? 'Desafio atual' : 'Próximo desafio'}>
+                  {isDone ? <Check size={14} aria-hidden="true" /> : `${index + 1}`}
+                </span>
               </Box>
             )
           })}
-          <Callout tone="info" title="Aprenda em contexto">
-            A forma aparece dentro de uma palavra e de uma frase curta, sem depender de romaji.
+          <Callout tone="info" title="Tente lembrar primeiro">
+            Use o que reconhece na imagem. Romaji e tradução não aparecem como pista.
           </Callout>
         </Box>
 
-        <Box as="section" className={styles.mainPanel} aria-labelledby="current-word-title">
-          <Box as="div" className={styles.wordContext}>
-            <Box as="div" className={styles.contextText}>
-              <Typography variant="label">PALAVRA {WRITING_GAME_WORDS.findIndex((word) => word.id === round.word.id) + 1} DE {WRITING_GAME_WORDS.length}</Typography>
-              <Typography as="h2" id="current-word-title" lang="ja" className={styles.currentReading}>{round.word.reading}</Typography>
-              <Typography variant="body"><span lang="ja" className={styles.kanjiInline}>{round.word.kanji}</span> · {round.word.meaning}</Typography>
-            </Box>
-            <JapaneseAudioButton text={round.word.reading} label="Ouvir palavra" />
-            <Box as="div" className={styles.example}>
-              <Typography variant="caption">Exemplo em contexto</Typography>
-              <Typography as="p" lang="ja" variant="subtitle">{round.word.example}</Typography>
-              <Typography variant="caption">{round.word.exampleMeaning}</Typography>
-              <JapaneseAudioButton text={round.word.example} label="Ouvir frase" />
-            </Box>
+        <Box as="section" className={styles.mainPanel} aria-labelledby="picture-prompt-title">
+          <Box as="div" className={styles.cueCard}>
+            <Tag size="sm" color="blue">Desafio {roundIndex + 1}</Tag>
+            <CueIllustration prompt={prompt} />
+            <Typography as="h2" id="picture-prompt-title" variant="subtitle" align="center">
+              Como se escreve esta palavra em japonês?
+            </Typography>
+            <Typography variant="caption" align="center">Escreva a resposta em hiragana no quadro.</Typography>
           </Box>
 
           <Box as="div" className={styles.practiceHeading}>
             <Box as="div">
-              <Typography as="h2" variant="subtitle">Escreva <span lang="ja">{round.character}</span></Typography>
-              <Typography variant="caption">Trace sobre o guia ou pratique no papel.</Typography>
+              <Typography as="h2" variant="subtitle">Sua tentativa</Typography>
+              <Typography variant="caption">
+                {revealed ? 'Compare o que escreveu com a resposta e pratique os traços.' : 'A resposta fica escondida até você tentar.'}
+              </Typography>
             </Box>
-            <Button
-              size="sm"
-              variant="outline"
-              startIcon={<Sparkles size={16} aria-hidden="true" />}
-              aria-pressed={showModel}
-              onClick={() => setShowModel((visible) => !visible)}
-            >
-              {showModel ? 'Ocultar modelo' : 'Mostrar modelo'}
-            </Button>
+            {revealed && (
+              <Button
+                size="sm"
+                variant="outline"
+                startIcon={<Sparkles size={16} aria-hidden="true" />}
+                aria-pressed={showModel}
+                onClick={() => setShowModel((visible) => !visible)}
+              >
+                {showModel ? 'Ocultar modelo' : 'Mostrar modelo'}
+              </Button>
+            )}
           </Box>
 
           <Box as="div" className={styles.traceBoard}>
             <div className={styles.gridLines} aria-hidden="true" />
-            <span lang="ja" aria-hidden="true" className={styles.traceGuide} data-visible={showModel || undefined}>{round.character}</span>
+            {revealed ? (
+              <span lang="ja" aria-hidden="true" className={styles.traceGuide} data-visible={showModel || undefined}>{prompt.reading}</span>
+            ) : (
+              <span className={styles.traceHint} aria-hidden="true">書く</span>
+            )}
             <canvas
               ref={canvasRef}
               className={styles.traceCanvas}
               width={640}
               height={400}
               role="img"
-              aria-label={`Área de escrita para traçar o hiragana ${round.character}`}
+              aria-label={`Quadro para escrever em hiragana a palavra representada por ${prompt.accessibleDescription}`}
               onPointerDown={startDrawing}
               onPointerMove={draw}
               onPointerUp={stopDrawing}
@@ -234,40 +256,52 @@ export function WritingGamePage() {
           </Box>
 
           <Box as="div" className={styles.boardActions}>
-            <Typography variant="caption">Use o traço como prática. A comparação é feita por você.</Typography>
+            <Typography variant="caption">
+              {revealed ? 'A comparação é sua. O jogo não avalia os traços.' : 'Use o mouse, o toque ou pratique no papel.'}
+            </Typography>
             <Button variant="ghost" color="gray" size="sm" startIcon={<Eraser size={16} aria-hidden="true" />} onClick={clearCanvas}>Limpar</Button>
           </Box>
 
-          {!checked ? (
+          {!revealed ? (
             <Box as="div" className={styles.checkActions}>
               <Button
                 variant="outline"
-                onClick={() => { beginSession(); setPracticedOnPaper(true); setChecked(true) }}
+                onClick={() => { beginSession(); setRevealed(true) }}
               >
-                Pratiquei no papel
+                Tentei no papel
               </Button>
-              <Button disabled={!hasInk && !practicedOnPaper} onClick={() => setChecked(true)}>
-                Conferir minha prática
+              <Button disabled={!hasInk} onClick={() => setRevealed(true)}>
+                Revelar resposta
               </Button>
             </Box>
           ) : (
-            <Box as="div" className={styles.selfCheck}>
-              <Callout tone="info" title="Compare com o modelo">
-                O jogo não avalia a ordem nem a precisão dos traços. Escolha como quer seguir.
+            <>
+              <Box as="div" className={styles.answerReveal} aria-live="polite">
+                <Box as="div" className={styles.answerText}>
+                  <Typography variant="label">RESPOSTA</Typography>
+                  <Typography as="p" lang="ja" className={styles.answerReading}>{prompt.reading}</Typography>
+                  <Typography variant="body"><span lang="ja" className={styles.kanjiInline}>{prompt.kanji}</span> · {prompt.meaning}</Typography>
+                </Box>
+                <JapaneseAudioButton text={prompt.reading} label="Ouvir palavra" />
+                <Box as="div" className={styles.example}>
+                  <Typography variant="caption">Exemplo em contexto</Typography>
+                  <Typography as="p" lang="ja" variant="subtitle">{prompt.example}</Typography>
+                  <Typography variant="caption">{prompt.exampleMeaning}</Typography>
+                  <JapaneseAudioButton text={prompt.example} label="Ouvir frase" />
+                </Box>
+              </Box>
+              <Callout tone="info" title="Como foi sua recordação?">
+                Esta avaliação é sua. O jogo não reconhece a caligrafia nem compara os traços automaticamente.
               </Callout>
               <Box as="div" className={styles.checkActions}>
-                <Button variant="outline" color="gray" onClick={clearCanvas} startIcon={<RotateCcw size={16} aria-hidden="true" />}>
-                  Tentar de novo
-                </Button>
-                <Button onClick={confirmSelfCheck} startIcon={<Check size={16} aria-hidden="true" />}>
-                  Consegui escrever
-                </Button>
+                <Button variant="outline" color="gray" onClick={() => rateAnswer(false)}>Preciso revisar</Button>
+                <Button onClick={() => rateAnswer(true)} startIcon={<Check size={16} aria-hidden="true" />}>Lembrei e escrevi</Button>
               </Box>
-            </Box>
+            </>
           )}
 
-          <Box as="div" className={styles.characterRail} role="list" aria-label="Caracteres desta sessão">
-            {WRITING_GAME_ROUNDS.map((item, index) => (
+          <Box as="div" className={styles.characterRail} role="list" aria-label="Progresso dos desafios">
+            {WRITING_GAME_PROMPTS.map((item, index) => (
               <Box
                 as="div"
                 key={item.id}
@@ -276,9 +310,9 @@ export function WritingGamePage() {
                 data-done={index < roundIndex || undefined}
                 role="listitem"
                 aria-current={index === roundIndex ? 'step' : undefined}
-                aria-label={`${item.character}, ${index < roundIndex ? 'concluído' : index === roundIndex ? 'atual' : 'próximo'}`}
+                aria-label={`Desafio ${index + 1}, ${index < roundIndex ? 'concluído' : index === roundIndex ? 'atual' : 'próximo'}`}
               >
-                {index < roundIndex ? <Check size={17} aria-hidden="true" /> : <span lang="ja">{item.character}</span>}
+                {index < roundIndex ? <Check size={17} aria-hidden="true" /> : <span>{index + 1}</span>}
               </Box>
             ))}
           </Box>
@@ -287,4 +321,3 @@ export function WritingGamePage() {
     </Box>
   )
 }
-

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
+import { Dog } from 'lucide-react'
 import { ActionCard, Box, Button, Callout, Input, JapaneseAudioButton, Tag, Textarea, Typography } from '../../../components'
 import { HIRAGANA_GROUPS } from '../../../modules/japanese/data/hiragana'
 import { appendLearningActivity, createActivityEvent } from '../../../modules/japanese/learning/analytics'
@@ -546,11 +547,11 @@ export function WritingPanel() {
       <Typography as="h2" variant="subtitle">Conecte duas ações com 〜て</Typography>
       <Typography variant="body">Escreva duas frases curtas sobre sua rotina. Tente usar o padrão da lição sem consultar a tradução.</Typography>
       <ActionCard
-        title="Jogar: escrita de hiragana"
+        title="Jogar: escrever pela imagem"
         to={japanesePaths.writingGame}
-        visual={<Typography as="span" lang="ja" size="xl" weight="semibold" color="inherit">あ</Typography>}
+        visual={<Dog size={24} aria-hidden="true" />}
       >
-        Pratique kana com um guia de traçado, áudio e palavras em contexto.
+        Lembre a palavra em japonês a partir de uma ilustração, escreva e depois confira.
       </ActionCard>
       <Textarea
         label="Seu texto em japonês"

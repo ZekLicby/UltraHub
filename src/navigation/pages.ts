@@ -192,7 +192,7 @@ export const japaneseDetailPages: PageDefinition[] = [
   detailPage('japanese-letters-config', japanesePaths.lettersConfig, 'Letras: modo livre', 'Escolha os grupos e a quantidade de cards.'),
   detailPage('japanese-words', japanesePaths.wordsHome, 'Palavras', 'Pratique palavras simples escritas em hiragana.'),
   detailPage('japanese-words-config', japanesePaths.wordsConfig, 'Palavras: modo livre', 'Escolha as categorias e a quantidade de palavras.'),
-  detailPage('japanese-writing-game', japanesePaths.writingGame, 'Jogo de escrita guiada', 'Pratique hiragana com áudio, palavras e traçado.', true),
+  detailPage('japanese-writing-game', japanesePaths.writingGame, 'Jogo de escrita guiada', 'Escreva palavras japonesas a partir de ilustrações.', true),
   detailPage('japanese-game', japanesePaths.game, 'Partida', 'Responda os cards um a um.', true),
   detailPage('japanese-result', japanesePaths.result, 'Resultado', 'Revise seus acertos e erros.'),
 ]
