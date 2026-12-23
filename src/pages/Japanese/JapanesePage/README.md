@@ -11,6 +11,7 @@ Traduzir as pranchetas Dashboard Desktop e Dashboard Mobile de `untitled.pen` pa
 - Mostrar a trilha JLPT N5–N1, indicando N5 como atual e os níveis posteriores como próximos ou planejados, sem inventar porcentagens de domínio.
 - Resumir escuta, leitura, fala e escrita usando eventos reais. Habilidades sem avaliações aparecem sem taxa de acerto.
 - Preservar a trilha paralela de conversação guiada, shadowing/pronúncia, escrita e ditado.
+- Oferecer acesso direto ao caderno de escrita em **Prática paralela**. Ao concluir uma sessão, a atividade aparece no histórico de escrita. O treino livre mantém a sequência do curso e o agendamento do SRS intactos.
 - No mobile, priorizar a próxima atividade, meta, revisões, habilidades e práticas paralelas; a navegação compacta continua sendo responsabilidade do AppShell.
 
 ## O que foi feito

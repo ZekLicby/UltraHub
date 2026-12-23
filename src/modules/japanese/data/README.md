@@ -12,6 +12,10 @@
 
 `sentenceMining.ts` deriva frases mineráveis dos exemplos gramaticais autorais, preservando o japonês, o sentido em português e a lição de origem. A pessoa salva exemplos completos na lição; apenas esses IDs selecionados ficam elegíveis como novos cartões SRS.
 
+`writingVocabulary.ts` organiza o treino livre em 10 temas de 14 palavras. Cada entrada tem uma ilustração, leitura em kana, grafia de referência, significado e exemplo traduzido. O identificador da ilustração distingue palavras com a mesma leitura, como 髪 e 紙. Os temas são independentes da progressão do JLPT.
+
+`writing/` guarda as ilustrações e os traços usados pelo caderno, com as licenças em `credits.txt`. Para atualizar os dados, consulte o [guia de implementação](../../../../IMPLEMENTACAO_JOGO_ESCRITA_JAPONESA.md).
+
 ## Decisões pedagógicas e de implementação
 
 - O percurso parte de sons, kana e interação inicial e avança por apresentações, objetos, rotina, alimentação, família, lugares, transporte, passado e planos.
@@ -48,4 +52,4 @@
 
 ## Validação pendente
 
-As lições são uma primeira edição autoral e passaram por uma revisão editorial interna de alinhamento entre objetivos, conteúdo e checkpoints. Antes de apresentar o curso como conteúdo curricular validado, ainda convém revisar as explicações e exemplos com uma pessoa proficiente em japonês e observar um estudante iniciante usando o percurso. A prática de traçado é livre e não ensina nem verifica ordem dos traços. O JLPT informa habilidades gerais por nível, sem oferecer uma sequência pedagógica oficial a ser copiada.
+As lições são uma primeira edição autoral e passaram por uma revisão editorial interna de alinhamento entre objetivos, conteúdo e checkpoints. Antes de apresentar o curso como conteúdo curricular validado, ainda convém revisar as explicações e exemplos com uma pessoa proficiente em japonês e observar um estudante iniciante usando o percurso. O traçado das lições é livre. O caderno de escrita demonstra a ordem dos traços e deixa a comparação da caligrafia a cargo do estudante. O JLPT informa habilidades gerais por nível, sem oferecer uma sequência pedagógica oficial a ser copiada.
