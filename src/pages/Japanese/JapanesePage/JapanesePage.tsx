@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, Headphones, Mic2, PenLine, RotateCcw, Target } from 'lucide-react'
+import { ArrowRight, BookOpen, Headphones, Mic2, NotebookPen, PenLine, RotateCcw, Target } from 'lucide-react'
 import { useNavigate, useOutletContext } from 'react-router'
 import { Box, Button, Callout, ProgressBar, Tag, Typography } from '../../../components'
 import { buildJapaneseOverview, getJapaneseSkillLabel, recommendJapaneseStudy } from '../../../modules/japanese/learning/analytics'
@@ -280,6 +280,9 @@ export function JapanesePage() {
             </button>
             <button type="button" onClick={() => navigate(`${japanesePaths.practice}?activity=writing`)}>
               <span className={styles.parallelIcon}><PenLine size={18} aria-hidden="true" /></span><span><Typography variant="label">Escrita</Typography><Typography variant="caption">Ditado + prática de frases</Typography></span><ArrowRight size={16} aria-hidden="true" />
+            </button>
+            <button type="button" onClick={() => navigate(japanesePaths.writingGame)}>
+              <span className={styles.parallelIcon}><NotebookPen size={18} aria-hidden="true" /></span><span><Typography variant="label">Caderno de escrita</Typography><Typography variant="caption">Imagens e traços · kana e kanji</Typography></span><ArrowRight size={16} aria-hidden="true" />
             </button>
           </Box>
           <Button className={styles.mobileListening} variant="outline" startIcon={<Headphones size={16} aria-hidden="true" />} onClick={() => navigate(`${japanesePaths.practice}?activity=dictation`)}>Escuta e ditado</Button>

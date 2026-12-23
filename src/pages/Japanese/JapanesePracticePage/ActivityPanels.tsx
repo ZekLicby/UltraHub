@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
-import { Dog } from 'lucide-react'
+import { NotebookPen } from 'lucide-react'
 import { ActionCard, Box, Button, Callout, Input, JapaneseAudioButton, Tag, Textarea, Typography } from '../../../components'
 import { HIRAGANA_GROUPS } from '../../../modules/japanese/data/hiragana'
 import { appendLearningActivity, createActivityEvent } from '../../../modules/japanese/learning/analytics'
@@ -543,16 +543,16 @@ export function WritingPanel() {
 
   return (
     <Box as="div" className={styles.activityPanel}>
+      <ActionCard
+        title="Caderno de escrita"
+        to={japanesePaths.writingGame}
+        visual={<NotebookPen size={24} aria-hidden="true" />}
+      >
+        Siga a ordem dos traços ou escreva de memória a partir de uma imagem.
+      </ActionCard>
       <Tag size="sm" color="blue">Produção escrita</Tag>
       <Typography as="h2" variant="subtitle">Conecte duas ações com 〜て</Typography>
       <Typography variant="body">Escreva duas frases curtas sobre sua rotina. Tente usar o padrão da lição sem consultar a tradução.</Typography>
-      <ActionCard
-        title="Jogar: escrever pela imagem"
-        to={japanesePaths.writingGame}
-        visual={<Dog size={24} aria-hidden="true" />}
-      >
-        Lembre a palavra em japonês a partir de uma ilustração, escreva e depois confira.
-      </ActionCard>
       <Textarea
         label="Seu texto em japonês"
         value={value}

@@ -28,6 +28,7 @@ export const Default: Story = {
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('heading', { name: 'Visão geral' })).toBeVisible()
     await expect(canvas.getByRole('button', { name: 'Abrir a trilha JLPT N5' })).toBeVisible()
+    await expect(canvas.getByRole('button', { name: /Caderno de escrita/ })).toBeVisible()
     await expect(canvas.queryByRole('button', { name: /N4/ })).toBeNull()
     await expect(canvas.getByText('Sua atividade aparecerá aqui depois da primeira sessão.')).toBeVisible()
   },

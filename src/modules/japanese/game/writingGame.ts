@@ -1,45 +1,39 @@
-export type WritingCueId = 'dog' | 'cat' | 'water'
+import { shuffle } from '../../../utils/shuffle'
+import { WRITING_TOPICS, type WritingTopic, type WritingWord } from '../data/writingVocabulary'
+import { appendLearningActivity, createActivityEvent } from '../learning/analytics'
+import { readJapaneseLearningData, writeJapaneseLearningData } from '../learning/progress'
 
-export interface WritingGamePrompt {
-  id: string
-  cue: WritingCueId
-  accessibleDescription: string
-  reading: string
-  kanji: string
-  meaning: string
-  example: string
-  exampleMeaning: string
+export type WritingMode = 'guided' | 'recall'
+export type WritingRating = 'practiced' | 'remembered' | 'review'
+export type WritingResults = Record<string, WritingRating>
+export interface InkStroke {
+  cell: number
+  path: string
 }
 
-export const WRITING_GAME_PROMPTS: WritingGamePrompt[] = [
-  {
-    id: 'dog',
-    cue: 'dog',
-    accessibleDescription: 'Ilustração de um cachorro',
-    reading: 'いぬ',
-    kanji: '犬',
-    meaning: 'cachorro',
-    example: '犬がいます。',
-    exampleMeaning: 'Há um cachorro.',
-  },
-  {
-    id: 'cat',
-    cue: 'cat',
-    accessibleDescription: 'Ilustração de um gato',
-    reading: 'ねこ',
-    kanji: '猫',
-    meaning: 'gato',
-    example: '猫がいます。',
-    exampleMeaning: 'Há um gato.',
-  },
-  {
-    id: 'water',
-    cue: 'water',
-    accessibleDescription: 'Ilustração de água',
-    reading: 'みず',
-    kanji: '水',
-    meaning: 'água',
-    example: '水を飲みます。',
-    exampleMeaning: 'Bebo água.',
-  },
-]
+export const writingVocabulary = WRITING_TOPICS.flatMap(topic => topic.words)
+
+export function mixedTopic(): WritingTopic {
+  return { id: 'mix', title: 'Temas misturados', words: shuffle(writingVocabulary).slice(0, 14) }
+}
+
+export function nextUnfinishedWord(words: WritingWord[], results: WritingResults, current: number) {
+  const next = words.findIndex((word, index) => index > current && !results[word.cue])
+  return next < 0 ? words.findIndex(word => !results[word.cue]) : next
+}
+
+export function matchesWritingAnswer(input: string, word: WritingWord) {
+  const answer = input.normalize('NFKC').replace(/\s/g, '')
+  return answer === word.reading || answer === word.spelling
+}
+
+export function registerWritingSession(topic: WritingTopic, mode: WritingMode, startedAt: number) {
+  const now = new Date()
+  const event = createActivityEvent({
+    skill: 'writing',
+    kind: 'writing',
+    label: `${mode === 'guided' ? 'Escrita guiada' : 'Escrita de memória'} · ${topic.title}`,
+    durationSeconds: (now.getTime() - startedAt) / 1000,
+  }, now)
+  return writeJapaneseLearningData(appendLearningActivity(readJapaneseLearningData(), event))
+}
