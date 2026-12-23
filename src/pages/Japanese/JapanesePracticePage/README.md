@@ -9,6 +9,7 @@ Dar um lugar próprio para exercícios de kana, kanji, pronúncia, conversação
 - `JapanesePracticePage.tsx` usa abas navegáveis por URL (`?activity=`) e adapta a navegação a desktop e mobile. O acesso iniciado na Unidade 1 preserva um retorno direto ao mapa N5 (`from=course`).
 - O modo curricular `?activity=kana&mode=course&lesson=...` abre `KanaCoursePanel` dentro do AppShell e do mesmo visual da prática; ele avança junto às unidades N5 e volta ao próximo passo do currículo.
 - `ActivityPanels.tsx` implementa reconhecimento e traçado de hiragana/katakana, kanji em contexto, gravação local de shadowing, roleplay guiado, ditado por áudio e produção escrita com autoavaliação.
+- A atividade de escrita também oferece o `WritingGamePage`, uma sessão guiada de seis kana dentro das palavras あたま, かみ e め, com áudio, frase contextual, traçado livre e autoavaliação antes de avançar.
 - `KanaCoursePanel.tsx` ensina kana em 16 etapas N5 curtas: apresenta grupos progressivos, usa áudio e uma pista temporária de leitura, oferece traçado livre e termina com até 12 perguntas de recuperação ativa. A etapa é registrada com pelo menos 80% de acerto.
 - `KanaPanel` mantém o treino livre, com seleção de sistema e prática de grupos básicos, marcas sonoras, combinações e sons de empréstimos.
 - O exercício de kana eleva a dificuldade de reconhecimento por alternativas para resposta digitada após três acertos consecutivos e retorna ao reconhecimento após erro.
@@ -25,6 +26,7 @@ Dar um lugar próprio para exercícios de kana, kanji, pronúncia, conversação
 - A etapa guiada reduz o apoio de romaji ao usá-lo somente na apresentação dos grupos; a pergunta de recordação é respondida pelo som e pela forma japonesa. O critério de 80% libera a sequência, mas não é tratado como prova de retenção.
 - Roleplay oferece respostas contextualizadas e feedback local; não se apresenta como conversa com IA.
 - Escrita registra a prática e oferece critérios de autoavaliação; não atribui uma nota automática sem modelo de correção.
+- O minigame de escrita mantém o caractere visível como referência, permite ocultar o modelo e inclui uma alternativa para praticar no papel. A pessoa confirma a própria prática porque o app não faz reconhecimento de caligrafia.
 
 ## Limites atuais
 
