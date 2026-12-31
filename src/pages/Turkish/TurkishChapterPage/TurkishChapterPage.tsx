@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router'
 import { BackLink, Box, ChapterContent, Button, ScrollToTopButton, TurkishAudioButton } from '../../../components'
-import type { TurkishChapter } from '../../../modules/turkish/data/levels'
+import { TURKISH_LEVELS, type TurkishChapter } from '../../../modules/turkish/data/levels'
 import {
   getChapterStatus,
   readChapterStatuses,
@@ -10,9 +10,17 @@ import {
 import { turkishPaths } from '../../../navigation/pages'
 import styles from './TurkishChapterPage.module.css'
 
+const numbersBook = TURKISH_LEVELS.flatMap((level) => level.books).find((book) => book.id === 'numbers')
+
 export function TurkishChapterPage({ bookId, chapter }: { bookId: string; chapter: TurkishChapter }) {
   const chapterId = chapter.id
-  const { search } = useLocation()
+  const location = useLocation()
+  const params = new URLSearchParams(location.search)
+  const from = params.get('from')
+  params.delete('from')
+  const rest = params.toString()
+  const search = rest ? `?${rest}` : ''
+  const cameFromNumbers = !!numbersBook?.chapters.some((item) => from === turkishPaths.chapter(numbersBook.id, item.id))
   const [done, setDone] = useState(() => getChapterStatus(readChapterStatuses(), bookId, chapterId) === 'done')
 
   useEffect(() => {
@@ -34,7 +42,7 @@ export function TurkishChapterPage({ bookId, chapter }: { bookId: string; chapte
 
   return (
     <Box as="div" className={styles.screen}>
-      <BackLink sticky to={`${turkishPaths.book(bookId)}${search}`}>Voltar</BackLink>
+      <BackLink sticky to={cameFromNumbers ? `${from}${search}` : `${turkishPaths.book(bookId)}${search}`}>Voltar</BackLink>
       <ChapterContent {...chapter.content} renderAudio={(text) => <TurkishAudioButton text={text} />} footer={finishButton} />
       <ScrollToTopButton />
     </Box>
