@@ -1,5 +1,6 @@
 import type { ChapterContentProps } from '../../../components'
 import { ALPHABET_CHAPTER_1, ALPHABET_CHAPTER_2, ALPHABET_CHAPTER_3, ALPHABET_CHAPTER_4, ALPHABET_CHAPTER_5, ALPHABET_CHAPTER_6, ALPHABET_CHAPTER_7 } from './alphabet/chapters'
+import { NUMBERS_CHAPTER_1 } from './numbers/chapters'
 
 export type ChapterContentData = Omit<ChapterContentProps, 'lang'>
 
@@ -49,6 +50,11 @@ export const TURKISH_LEVELS: TurkishLevel[] = [
       },
       comingSoon('greetings', 'Saudações e despedidas'),
       comingSoon('introductions', 'Apresentações'),
+      {
+        id: 'numbers',
+        title: 'Números',
+        chapters: bookChapters([['Os números de 0 a 9', NUMBERS_CHAPTER_1]]),
+      },
     ],
   },
 ]

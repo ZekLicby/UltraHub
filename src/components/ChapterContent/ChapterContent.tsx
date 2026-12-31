@@ -1,6 +1,7 @@
 import { Fragment, type ReactNode } from 'react'
 import * as Collapsible from '@radix-ui/react-collapsible'
 import { ChevronDown } from 'lucide-react'
+import { Link, useLocation } from 'react-router'
 import { Callout, type CalloutProps } from '../Callout/Callout'
 import { ChapterOutline } from '../ChapterOutline/ChapterOutline'
 import { Tag } from '../Tag/Tag'
@@ -16,6 +17,7 @@ export type ChapterBlock =
   | { type: 'table'; caption: string; columns: string[]; rows: RichText[][] }
   | { type: 'callout'; tone?: CalloutProps['tone']; title: string; text: RichText }
   | { type: 'example'; foreign: string; translation: string; focus?: string; note?: RichText }
+  | { type: 'link'; label: string; to: string }
 
 export type ChapterSourceRole = 'supports' | 'to-verify'
 
@@ -60,6 +62,13 @@ const blockHasAudio = (item: ChapterBlock): boolean => {
 }
 
 export function ChapterContent({ objective, blocks, sources = [], inReview, lang = 'tr', renderAudio, footer }: ChapterContentProps) {
+  const { pathname, search } = useLocation()
+  const linkTarget = (to: string) => {
+    const params = new URLSearchParams(search)
+    params.set('from', pathname)
+    return `${to}?${params.toString()}`
+  }
+
   const text = (value: RichText): ReactNode =>
     (typeof value === 'string' ? [value] : value).map((part, index) =>
       typeof part === 'string' ? (
@@ -125,6 +134,12 @@ export function ChapterContent({ objective, blocks, sources = [], inReview, lang
           <Callout key={index} tone={item.tone} title={item.title}>
             {text(item.text)}
           </Callout>
+        )
+      case 'link':
+        return (
+          <Typography key={index}>
+            <Link to={linkTarget(item.to)}>{item.label}</Link>
+          </Typography>
         )
       case 'example':
         return (
