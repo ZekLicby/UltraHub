@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, screen, waitFor, within } from 'storybook/test'
 import { AppRoutes } from '../../../AppRoutes'
 import { TURKISH_LEVELS } from '../../../modules/turkish/data/levels'
-import { CHAPTERS_STORAGE_KEY } from '../../../modules/turkish/progress/bookStatus'
+import { CHAPTERS_STORAGE_KEY, getBookStatus } from '../../../modules/turkish/progress/bookStatus'
 import { turkishPaths } from '../../../navigation/pages'
 
 const meta = {
@@ -37,7 +37,8 @@ export const BookStatusFollowsItsChapters: Story = {
       await userEvent.click(await canvas.findByRole('button', { name: 'Finalizar capítulo' }))
       await back()
     }
-    await expect(shelf().getAllByRole('link', { name: /Novo/ })).toHaveLength(1)
+    const newBooks = TURKISH_LEVELS[0].books.filter((book) => !book.comingSoon && getBookStatus(book, {}) === 'new')
+    await expect(shelf().getAllByRole('link', { name: /Novo/ })).toHaveLength(newBooks.length)
 
     await openBook()
     await expect(await canvas.findAllByRole('link', { name: /Novo/ })).toHaveLength(7)
@@ -83,6 +84,48 @@ export const BackKeepsTheStatusFilter: Story = {
     await userEvent.click(await canvas.findByRole('link', { name: 'Voltar' }))
     await expect(await canvas.findByRole('button', { name: 'Novos' })).toHaveAttribute('aria-pressed', 'true')
     await expect(canvas.queryByRole('link', { name: /Alfabeto/ })).toBeNull()
+  },
+}
+
+export const NumbersLinkOpensTheLettersChapter: Story = {
+  parameters: { initialEntries: [`${turkishPaths.chapter('numbers', 'chapter-1')}?status=new`] },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(await canvas.findByRole('link', { name: /As 29 letras do alfabeto, no livro/ }))
+    await expect(await canvas.findByRole('table', { name: 'As 29 letras do alfabeto turco' })).toBeVisible()
+    await expect(canvas.queryByRole('link', { name: 'Voltar aos Números' })).toBeNull()
+  },
+}
+
+export const BackReturnsToTheNumbersChapterKeepingTheFilters: Story = {
+  parameters: { initialEntries: [`${turkishPaths.chapter('numbers', 'chapter-1')}?status=new`] },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(await canvas.findByRole('link', { name: /As 29 letras do alfabeto, no livro/ }))
+    await userEvent.click(await canvas.findByRole('link', { name: 'Voltar' }))
+    await expect(await canvas.findByRole('link', { name: /As 29 letras do alfabeto, no livro/ })).toBeVisible()
+    await userEvent.click(canvas.getByRole('link', { name: 'Voltar' }))
+    await userEvent.click(await canvas.findByRole('link', { name: 'Voltar' }))
+    await expect(await canvas.findByRole('button', { name: 'Novos' })).toHaveAttribute('aria-pressed', 'true')
+  },
+}
+
+export const BackGoesToTheBookWithoutTheNumbersOrigin: Story = {
+  parameters: { initialEntries: [turkishPaths.chapter('alphabet', 'chapter-2')] },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(await canvas.findByRole('link', { name: 'Voltar' }))
+    await expect(await canvas.findByRole('link', { name: /Introdução/ })).toBeVisible()
+  },
+}
+
+export const ChangingPageOpensAtTheTop: Story = {
+  parameters: { initialEntries: [turkishPaths.chapter('alphabet', 'chapter-7')] },
+  play: async ({ canvas, userEvent }) => {
+    await expect(await canvas.findByText('Conteúdo em revisão')).toBeVisible()
+    const scroller = canvas.getByRole('link', { name: 'Voltar' }).closest('main')!
+    scroller.scrollTop = 1500
+    await expect(scroller.scrollTop).toBeGreaterThan(0)
+    await userEvent.click(canvas.getByRole('link', { name: 'Voltar' }))
+    await expect(await canvas.findByRole('link', { name: /Introdução/ })).toBeVisible()
+    await waitFor(() => expect(scroller.scrollTop).toBe(0))
   },
 }
 

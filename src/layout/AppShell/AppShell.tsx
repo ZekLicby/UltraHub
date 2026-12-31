@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import { useMediaQuery } from '../../hooks/useMediaQuery'
 import { applyJapanesePreferences, readJapanesePreferences } from '../../modules/japanese/learning/preferences'
@@ -20,6 +20,7 @@ export interface AppShellProps {
 
 export function AppShell({ groups, notifications, user }: AppShellProps) {
   const [collapsed, setCollapsed] = useState(false)
+  const contentRef = useRef<HTMLElement>(null)
   const compact = useMediaQuery(mediaQueries.compact)
   const { pathname } = useLocation()
   const page = findPageByPath(pathname) ?? notFoundPage
@@ -27,6 +28,10 @@ export function AppShell({ groups, notifications, user }: AppShellProps) {
   useEffect(() => {
     applyJapanesePreferences(readJapanesePreferences())
   }, [])
+
+  useEffect(() => {
+    contentRef.current?.scrollTo({ top: 0, left: 0 })
+  }, [pathname])
 
   useEffect(() => {
     if (!page.immersive) exitFullscreen()
@@ -57,7 +62,7 @@ export function AppShell({ groups, notifications, user }: AppShellProps) {
       />
       <div className={styles.body}>
         {!compact && <Sidebar groups={groups} collapsed={collapsed} />}
-        <main className={styles.content}>
+        <main ref={contentRef} className={styles.content}>
           <Outlet context={{ user }} />
         </main>
       </div>
