@@ -1,6 +1,6 @@
-import { ArrowLeft, ArrowRight, Check, LockKeyhole } from 'lucide-react'
+import { ArrowRight, Check, LockKeyhole } from 'lucide-react'
 import { useNavigate, useParams } from 'react-router'
-import { Box, Button, Callout, ProgressBar, Tag, Typography } from '../../../components'
+import { BackLink, Box, Button, Callout, ProgressBar, Tag, Typography } from '../../../components'
 import { JAPANESE_COURSE_LEVELS, getJapaneseCourseLevel } from '../../../modules/japanese/data/curriculumLevels'
 import { JAPANESE_COURSE_LESSONS } from '../../../modules/japanese/data/courseLessons'
 import { JAPANESE_KANA_COURSE_LESSONS } from '../../../modules/japanese/data/kanaCourse'
@@ -59,11 +59,7 @@ export function CoursePage() {
 
   return (
     <Box as="div" className={styles.page}>
-      <Box as="div" className={styles.breadcrumb}>
-        <Button variant="ghost" color="gray" size="sm" startIcon={<ArrowLeft size={16} aria-hidden="true" />} onClick={() => navigate('/languages/japanese')}>
-          Voltar ao japonês
-        </Button>
-      </Box>
+      <BackLink to="/languages/japanese">Voltar ao japonês</BackLink>
 
       <Box as="nav" className={styles.levelSwitcher} aria-label="Níveis do curso de japonês">
         {JAPANESE_COURSE_LEVELS.map((definition) => (
@@ -74,9 +70,11 @@ export function CoursePage() {
             color={definition.level === level ? 'blue' : 'gray'}
             disabled={definition.status === 'planned'}
             aria-current={definition.level === level ? 'page' : undefined}
+            aria-label={`${definition.level} · ${definition.title}${definition.status === 'planned' ? ' · Planejado' : ''}`}
             onClick={() => navigate(japanesePaths.courseForLevel(definition.level))}
           >
-            {definition.level} · {definition.title}
+            {definition.level}
+            <span className={styles.levelTitle}>{definition.title}</span>
           </Button>
         ))}
       </Box>
@@ -99,8 +97,7 @@ export function CoursePage() {
             </Box>
             <Box as="div" className={styles.overview}>
               <Typography variant="label">Progresso da trilha {curriculum.level}</Typography>
-              <Typography variant="caption">{completedSteps} de {totalSteps} etapas concluídas</Typography>
-              <ProgressBar value={completedSteps} max={Math.max(totalSteps, 1)} label={`Etapas da trilha ${curriculum.level} concluídas`} color="blue" size="sm" />
+              <ProgressBar value={completedSteps} max={Math.max(totalSteps, 1)} label={`${completedSteps} de ${totalSteps} etapas concluídas`} color="blue" size="sm" />
               <Typography variant="caption">Lições e checkpoints registram estudo. Retenção é acompanhada nas revisões.</Typography>
             </Box>
           </Box>

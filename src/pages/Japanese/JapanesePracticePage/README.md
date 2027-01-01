@@ -8,6 +8,7 @@ Dar um lugar próprio para exercícios de kana, kanji, pronúncia, conversação
 
 - `JapanesePracticePage.tsx` usa abas navegáveis por URL (`?activity=`) e adapta a navegação a desktop e mobile. O acesso iniciado na Unidade 1 preserva um retorno direto ao mapa N5 (`from=course`).
 - O modo curricular `?activity=kana&mode=course&lesson=...` abre `KanaCoursePanel` dentro do AppShell e do mesmo visual da prática; ele avança junto às unidades N5 e volta ao próximo passo do currículo.
+- `JapanesePracticePage` centraliza a prática e oferece um único link de retorno à trilha no cabeçalho de kana. A grade considera o tamanho do texto ao reservar espaço para cada forma e seu botão de áudio.
 - `ActivityPanels.tsx` implementa reconhecimento e traçado de hiragana/katakana, kanji em contexto, gravação local de shadowing, roleplay guiado, ditado por áudio e produção escrita com autoavaliação.
 - `KanaCoursePanel.tsx` ensina kana em 16 etapas N5 curtas: apresenta grupos progressivos, usa áudio e uma pista temporária de leitura, oferece traçado livre e termina com até 12 perguntas de recuperação ativa. A etapa é registrada com pelo menos 80% de acerto.
 - `KanaPanel` mantém o treino livre, com seleção de sistema e prática de grupos básicos, marcas sonoras, combinações e sons de empréstimos.

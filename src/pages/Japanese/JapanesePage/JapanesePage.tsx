@@ -7,6 +7,7 @@ import {
   getSavedJapaneseCourseSentenceIds,
   getJapaneseCourseCheckpointRecoveryRecommendations,
   getNextJapaneseCourseStep,
+  isJapaneseCourseLevelUnlocked,
   readJapaneseCourseProgress,
   resolveJapaneseCourseCheckpointRecovery,
   writeJapaneseCourseProgress,
@@ -89,7 +90,8 @@ export function JapanesePage() {
         ? nextCheckpointUnit ? 'Três perguntas formativas com sugestão de retomada' : nextCourseLesson?.objective ?? `Continue a trilha estruturada ${currentCourseLevel}`
         : recommendation.description
   const goalProgress = Math.min(overview.minutesToday / preferences.dailyGoalMinutes, 1) * 100
-  const dueItems = plan.items.length
+  const dueItems = plan.dueCount
+  const reviewStatus = dueItems === 0 ? 'Em dia' : `${dueItems} ${dueItems === 1 ? 'pendente' : 'pendentes'}`
   const name = user?.name?.trim() || 'estudante'
   const now = new Date()
   const date = new Intl.DateTimeFormat('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }).format(now)
@@ -173,10 +175,11 @@ export function JapanesePage() {
           <Target size={18} aria-hidden="true" />
           <span><Typography variant="caption">Meta diária</Typography><Typography variant="label">{overview.minutesToday}/{preferences.dailyGoalMinutes} min</Typography></span>
         </Box>
-        <Box as="div" className={styles.mobileMetric}>
+        <Button variant="ghost" className={styles.mobileMetric} onClick={() => navigate(japanesePaths.review)}>
           <RotateCcw size={18} aria-hidden="true" />
-          <span><Typography variant="caption">Revisões</Typography><Typography variant="label">{dueItems} pendentes</Typography></span>
-        </Box>
+          <span><Typography variant="caption">Revisões</Typography><Typography variant="label">{reviewStatus}</Typography></span>
+          <ArrowRight size={16} aria-hidden="true" />
+        </Button>
       </Box>
 
       <Box as="div" className={styles.mobileNext}>
@@ -190,24 +193,26 @@ export function JapanesePage() {
       </Box>
 
       <Box as="div" className={styles.studyGrid}>
-        <Box as="section" className={styles.section} aria-labelledby="jlpt-title">
+        <Box as="section" className={`${styles.section} ${styles.course}`} aria-labelledby="jlpt-title">
           <Box as="div" className={styles.sectionHeading}>
             <Box as="div"><Typography id="jlpt-title" as="h2" variant="subtitle">Trilha JLPT</Typography><Typography variant="caption">Conteúdo estruturado por nível.</Typography></Box>
             <Tag size="sm" color={nextCourseStep.kind === 'complete' ? 'green' : 'blue'}>{currentCourseLevel} {currentCourseStatus}</Tag>
           </Box>
           <Box as="ol" className={styles.jlptTrack}>
-            {JAPANESE_COURSE_LEVELS.map(({ level, title, status }) => {
+            {JAPANESE_COURSE_LEVELS.map(({ level, title, status }, index) => {
               const isActive = currentCourseLevel === level
-              const displayStatus = status === 'planned'
-                ? 'Planejado'
-                : isActive
-                  ? nextCourseStep.kind === 'complete' ? 'Concluído' : 'Em andamento'
-                  : 'Disponível'
+              let displayStatus = 'Planejado'
+              if (status === 'available') {
+                if (isActive) displayStatus = nextCourseStep.kind === 'complete' ? 'Concluído' : 'Em andamento'
+                else if (!isJapaneseCourseLevelUnlocked(level, courseProgress)) displayStatus = `Após o ${JAPANESE_COURSE_LEVELS[index - 1].level}`
+                else if (getNextJapaneseCourseStep(courseProgress, level).kind === 'complete') displayStatus = 'Concluído'
+                else displayStatus = 'Disponível'
+              }
               return (
                 <li key={level} data-active={isActive || undefined}>
                   {status === 'available' ? (
-                    <button type="button" onClick={() => navigate(japanesePaths.courseForLevel(level))} aria-label={`Abrir a trilha JLPT ${level}`}>
-                      <span className={styles.levelCode}>{level}</span><span className={styles.levelLabel}>{title}</span><span className={styles.levelStatus}>{displayStatus}</span>
+                    <button type="button" onClick={() => navigate(japanesePaths.courseForLevel(level))} aria-label={`Abrir a trilha JLPT ${level}`} aria-describedby={`level-status-${level}`}>
+                      <span className={styles.levelCode}>{level}</span><span className={styles.levelLabel}>{title}</span><span id={`level-status-${level}`} className={styles.levelStatus}>{displayStatus}</span>
                     </button>
                   ) : (
                     <div aria-label={`${level}, planejado`}>
@@ -220,20 +225,20 @@ export function JapanesePage() {
           </Box>
         </Box>
 
-        <Box as="section" className={styles.section} aria-labelledby="reviews-title">
+        <Box as="section" className={`${styles.section} ${styles.reviews}`} aria-labelledby="reviews-title">
           <Box as="div" className={styles.sectionHeading}>
             <Box as="div"><Typography id="reviews-title" as="h2" variant="subtitle">Revisões de hoje</Typography><Typography variant="caption">Recupere o que você aprendeu no momento certo.</Typography></Box>
-            <Tag size="sm" color={plan.dueCount ? 'orange' : 'gray'}>{plan.dueCount ? `${plan.dueCount} pendentes` : 'Em dia'}</Tag>
+            <Tag size="sm" color={dueItems ? 'orange' : 'gray'}>{reviewStatus}</Tag>
           </Box>
           <Box as="div" className={styles.reviewSummary}>
-            <Typography as="p" size="2xl" color="blue-solid" className={styles.reviewCount} weight="bold">{plan.dueCount}</Typography>
+            <Typography as="p" size="2xl" color="blue-solid" className={styles.reviewCount} weight="bold">{dueItems}</Typography>
             <Box as="div">
-              <Typography variant="label">{plan.dueCount === 1 ? 'item aguardando revisão' : 'cards prontos para recuperação ativa'}</Typography>
-              <Typography variant="caption">{plan.dueCount ? 'Revisão agendada para hoje' : 'Nenhuma revisão vencida agora'}</Typography>
+              <Typography variant="label">{dueItems === 1 ? 'item aguardando revisão' : 'itens aguardando revisão'}</Typography>
+              <Typography variant="caption">{dueItems ? 'Revisão agendada para hoje' : 'Nenhuma revisão vencida agora'}</Typography>
             </Box>
           </Box>
-          <Button variant={plan.dueCount ? 'solid' : 'outline'} onClick={() => navigate(japanesePaths.review)}>
-            {plan.dueCount ? 'Revisar agora' : plan.items.length ? 'Aprender novos itens' : 'Ver sessão de estudo'}
+          <Button variant={dueItems ? 'solid' : 'outline'} onClick={() => navigate(japanesePaths.review)}>
+            {dueItems ? 'Revisar agora' : plan.items.length ? 'Aprender novos itens' : 'Ver sessão de estudo'}
           </Button>
           <Typography variant="caption" color="text-subtle">Agendamento SRS inspirado em FSRS.</Typography>
         </Box>

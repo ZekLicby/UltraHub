@@ -13,7 +13,7 @@ Fechar cada unidade com recuperação ativa e uma indicação prática de conte�
 - Abrir uma sugestão registra as questões daquele grupo como retomada iniciada e navega diretamente para a lição. Depois disso, o dashboard não repete a mesma sugestão; refazer o checkpoint permite verificar a recuperação.
 - Os checkpoints alimentam as métricas existentes de leitura, vocabulário e gramática.
 - Depois de registrar uma tentativa, a próxima unidade é liberada sem nota de corte. É possível refazer o checkpoint; o histórico recente é mantido no armazenamento local.
-- `UnitCheckpointPage.module.css` aplica os tokens do UltraHub e adapta o resultado para mobile.
+- `UnitCheckpointPage.module.css` organiza o cabeçalho e o resultado conforme o espaço disponível. Em telas estreitas, a barra de progresso ocupa a largura da coluna e as opções de resposta têm pelo menos 44 px de altura.
 
 ## Decisões e limites
 

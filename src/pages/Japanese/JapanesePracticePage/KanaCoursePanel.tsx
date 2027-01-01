@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, RotateCcw } from 'lucide-react'
+import { ArrowRight, RotateCcw } from 'lucide-react'
 import { useNavigate } from 'react-router'
 import { Box, Button, Callout, JapaneseAudioButton, ProgressBar, Tag, Typography } from '../../../components'
 import {
@@ -140,7 +140,6 @@ export function KanaCoursePanel({ lessonId }: { lessonId: string | null }) {
         <Callout tone="success" title="Etapas de kana do N5 concluídas">
           Você já percorreu os grupos de hiragana e katakana desta trilha. Continue praticando a leitura nos textos e use a revisão para os caracteres que ainda confundem.
         </Callout>
-        <Button variant="outline" startIcon={<ArrowLeft size={16} aria-hidden="true" />} onClick={() => navigate(japanesePaths.course)}>Voltar à trilha N5</Button>
       </Box>
     )
   }
@@ -151,7 +150,6 @@ export function KanaCoursePanel({ lessonId }: { lessonId: string | null }) {
         <Callout tone="info" title="Esta etapa ainda está bloqueada">
           Siga as etapas de kana anteriores e conclua o checkpoint da unidade anterior para chegar a este conteúdo.
         </Callout>
-        <Button variant="outline" startIcon={<ArrowLeft size={16} aria-hidden="true" />} onClick={() => navigate(japanesePaths.course)}>Ver trilha N5</Button>
       </Box>
     )
   }
@@ -162,10 +160,6 @@ export function KanaCoursePanel({ lessonId }: { lessonId: string | null }) {
 
   return (
     <Box as="div" className={styles.panel}>
-      <Button className={styles.back} variant="ghost" color="gray" size="sm" startIcon={<ArrowLeft size={16} aria-hidden="true" />} onClick={() => navigate(japanesePaths.course)}>
-        Voltar à trilha N5
-      </Button>
-
       <Box as="header" className={styles.heading}>
         <Box as="div" className={styles.headingCopy}>
           <Box as="div" className={styles.tags}>
@@ -196,7 +190,7 @@ export function KanaCoursePanel({ lessonId }: { lessonId: string | null }) {
             <Box as="div" className={styles.itemGrid}>
               {items.map((item) => (
                 <Box as="div" key={item.character} className={styles.item}>
-                  <Typography as="span" lang="ja" className={styles.character}>{item.character}</Typography>
+                  <Typography as="span" lang="ja" size="xl" weight="semibold">{item.character}</Typography>
                   <Typography variant="caption">{item.reading}</Typography>
                   <JapaneseAudioButton text={item.character} label="Ouvir" />
                 </Box>

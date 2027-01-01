@@ -4,6 +4,8 @@
 
 Apresentar um item por vez para recuperação ativa, registrar a autoavaliação e deixar o escalonador FSRS calcular a próxima revisão depois da resposta.
 
+O cartão inclui as bordas e o espaçamento interno na largura total. Quando o espaço é reduzido, a resposta e o botão de conferência ficam em coluna. As quatro avaliações de recordação se reorganizam em duas linhas.
+
 ## Vocabulário das lições
 
 - O plano inclui palavras de lições concluídas e palavras que a pessoa salvou no painel contextual da lição.

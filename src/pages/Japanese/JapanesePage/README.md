@@ -20,6 +20,8 @@ Traduzir as pranchetas Dashboard Desktop e Dashboard Mobile de `untitled.pen` pa
 - `JapanesePage.module.css` reproduz a hierarquia das pranchetas desktop/mobile e adapta colunas e informação para telas estreitas.
 - Os valores vêm de `buildJapaneseOverview`, `createJapaneseStudyPlan` e das preferências locais. Sem dados, a tela mantém estados vazios e não usa números de demonstração.
 - A rota principal leva à recomendação atual, e a ação de revisão abre a sessão FSRS integrada ao AppShell. Ao abrir uma retomada de checkpoint, as questões relacionadas deixam de ser recomendadas, sem registrar domínio ou conclusão.
+- A trilha JLPT se adapta à largura disponível dentro do painel. No celular, os cinco níveis continuam visíveis, o cartão de revisões abre a sessão e a atividade recente aparece no fim da página. O contador considera apenas revisões vencidas, mesmo quando há itens novos para estudar.
+- Antes de concluir o N5, o botão do N4 permite consultar o mapa e indica o pré-requisito. Ao avançar, o N5 aparece como concluído. Os cenários em `JapaneseLayout.stories.tsx` cobrem os dois estados e conferem se o conteúdo cabe na largura disponível.
 
 ## Limites atuais
 

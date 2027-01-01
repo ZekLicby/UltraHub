@@ -1,0 +1,8 @@
+.frame {
+  width: min(100%, 26rem);
+  margin-inline: auto;
+}
+
+.desktop {
+  width: min(100%, 80rem);
+}
