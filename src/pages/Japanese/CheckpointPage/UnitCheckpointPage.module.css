@@ -1,4 +1,5 @@
 .page {
+  container: checkpoint / inline-size;
   display: flex;
   width: min(100%, 72rem);
   flex-direction: column;
@@ -25,6 +26,7 @@
 
 .breadcrumb {
   align-items: center;
+  flex-wrap: wrap;
   gap: var(--space-2);
   color: var(--color-text-muted);
 }
@@ -54,9 +56,16 @@
 
 .headingCopy {
   max-width: 48rem;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.headingCopy > span {
+  white-space: normal;
 }
 
 .overview {
+  box-sizing: border-box;
   flex: 0 1 20rem;
   min-width: 14rem;
   padding: var(--space-3);
@@ -91,7 +100,7 @@
 
 .options > button {
   justify-content: flex-start;
-  min-height: 2.75rem;
+  min-height: 4.4rem;
   text-align: left;
 }
 
@@ -147,7 +156,11 @@
   flex: 0 0 auto;
 }
 
-@media (max-width: 700px) {
+@container checkpoint (max-width: 65rem) {
+  .questionHeader {
+    flex-wrap: wrap;
+  }
+
   .heading,
   .footer,
   .recommendationRow {
@@ -156,7 +169,8 @@
   }
 
   .overview {
-    width: 100%;
+    flex: auto;
+    min-width: 0;
   }
 
   .recommendationRow > button,

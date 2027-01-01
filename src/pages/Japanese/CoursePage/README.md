@@ -19,7 +19,7 @@ Permitir que um iniciante veja o percurso, os objetivos de cada unidade, as liç
 - O mapa mostra se o checkpoint está pendente, concluído ou pode ser refeito, e resume o resultado mais recente.
 - A ação principal leva à primeira lição ainda não concluída, ou informa a conclusão do percurso.
 - Cada lição exige acerto no exercício de compreensão; uma resposta incorreta mostra explicação e permite tentar novamente antes de concluir.
-- `CoursePage.module.css` usa os tokens existentes e reorganiza o conteúdo em coluna no mobile.
+- `CoursePage.module.css` adapta a navegação à largura da trilha. Em telas compactas, o seletor mantém cinco botões na mesma linha, com nomes completos para leitores de tela. O cabeçalho informa o nível selecionado e o resumo de progresso inclui as bordas e o espaçamento na largura disponível.
 
 ## Limites
 

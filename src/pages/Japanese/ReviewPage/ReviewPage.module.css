@@ -1,4 +1,5 @@
 .screen {
+  container: review / inline-size;
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
@@ -40,6 +41,7 @@
 }
 
 .panel {
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
@@ -66,6 +68,7 @@
 }
 
 .promptText {
+  overflow-wrap: anywhere;
   margin: 0;
   font-size: clamp(3.2rem, 10vw, 5.6rem);
   font-weight: 500;
@@ -184,7 +187,7 @@
   margin: var(--space-5) auto;
 }
 
-@media (max-width: 700px) {
+@container review (max-width: 65rem) {
   .pageHeading,
   .cardHeading {
     align-items: flex-start;
@@ -226,6 +229,9 @@
 
   .gradeButtons > button,
   .summaryActions > button {
+    min-width: 0;
+    padding-inline: var(--space-1);
+    overflow-wrap: anywhere;
     flex: 1 1 calc(50% - var(--space-2));
   }
 
