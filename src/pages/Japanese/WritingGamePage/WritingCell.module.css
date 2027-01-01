@@ -1,0 +1,95 @@
+.cell {
+  position: relative;
+  box-sizing: border-box;
+  min-width: 0;
+  aspect-ratio: 1;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  overflow: hidden;
+}
+
+.cell[data-filled] {
+  border-color: var(--color-blue-border);
+}
+
+.cell:has(.pad:active) {
+  border-color: var(--color-blue-solid);
+}
+
+.pad {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  user-select: none;
+  cursor: crosshair;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  -webkit-touch-callout: none;
+}
+
+.axis {
+  stroke: var(--color-border);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+  vector-effect: non-scaling-stroke;
+}
+
+.model {
+  stroke: color-mix(in srgb, var(--color-text-muted) 40%, var(--color-surface));
+}
+
+:global([data-high-contrast='true']) .model {
+  stroke: var(--color-text-subtle);
+}
+
+.ink {
+  stroke: var(--color-blue-solid);
+}
+
+.traced {
+  stroke: var(--color-text);
+}
+
+.tracing {
+  stroke: var(--color-orange-solid);
+  stroke-dasharray: 1;
+  animation: trace 650ms ease-out both;
+}
+
+@keyframes trace {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tracing { animation: none; }
+}
+
+:global([data-reduced-motion='true']) .tracing {
+  animation: none;
+}
+
+.cell .play {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--color-blue-soft-text);
+  background: var(--color-blue-soft);
+  border-radius: 0 0 var(--radius-md);
+}
+
+.cell .play:focus-visible {
+  outline-offset: -3px;
+}
+
+.counter {
+  position: absolute;
+  top: var(--space-1);
+  right: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  pointer-events: none;
+}
