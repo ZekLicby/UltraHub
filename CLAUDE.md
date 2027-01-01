@@ -61,14 +61,15 @@ Seguem o fluxo acima; `/game` é tela cheia e há story do fluxo completo em `*G
 
 ### Japonês (`/languages/japanese`)
 
-Painel, trilha N5 (kana → lições → checkpoint), revisão SRS (FSRS), estatísticas, prática paralela e treino livre de letras/palavras.
+Painel, trilhas N5 (kana → lições → checkpoint) e N4 (lições → checkpoint, liberada ao concluir o N5), revisão SRS (FSRS), estatísticas, prática paralela e treino livre de letras/palavras.
 
 - **Antes de alterar**, leia o `README.md` da área e atualize-o junto. Design: `untitled.pen` (só via Pencil), com os tokens do projeto.
 - **Código**: `modules/japanese/` (`data/` currículo, `game/` treino livre, `learning/` SRS e progresso, `audio/`).
 - **Regras**: kana exige 80%; checkpoint não tem nota mínima; lição exige acertar a compreensão. Revisões vencidas vêm primeiro; novos por dia: 5 hiraganas, 5 palavras, 1 frase.
-- **Honestidade**: N4–N1 são só planejados; não invente progresso nem dados; não apresente voz sintética, gravação local ou roteiro como áudio nativo, correção automática ou IA.
+- **Níveis**: `data/curriculumLevels.ts` registra quais estão disponíveis ou planejados; o conteúdo de um nível novo fica em arquivos próprios, como os `*N4.ts`.
+- **Honestidade**: N3–N1 são só planejados; não invente progresso nem dados; não apresente voz sintética, gravação local ou roteiro como áudio nativo, correção automática ou IA.
 - **Currículo**: cada unidade combina contexto, explicação, prática, recuperação ativa, produção e revisão, e termina num checkpoint que indica o que retomar. Concluir conteúdo não é prova de retenção; listas internas não são listas oficiais do JLPT, e nível JLPT não significa fluência.
-- **Estado**: o N5 ainda não foi revisado por pessoa proficiente nem validado com iniciantes. Um novo nível só aparece como disponível com currículo definido e revisado, e usa um diagnóstico curto de kana para retomar só os grupos fracos.
+- **Estado**: N5 e N4 ainda não foram revisados por pessoa proficiente nem validados com estudantes, e o N4 ainda não tem o diagnóstico de kana. Daqui em diante, um novo nível só aparece como disponível com currículo definido e revisado, e usa um diagnóstico curto de kana para retomar só os grupos fracos.
 - **Persistência**: chaves `ultrahub-japanese-*`; mudanças de formato precisam ler o progresso antigo.
 - Há HTML cru e estilos inline nessas telas; não copie.
 

@@ -9,7 +9,7 @@ Hub de módulos de estudo que roda no navegador, sem backend. Cada módulo reún
 | Tech | TypeScript, Node.js e POO | Quizzes com modos prontos ou personalizados |
 | Tech | Prompting | Quiz para identificar tipos de prompt |
 | Design | Heurísticas de Nielsen | Jogo com situações de interface e gabarito comentado |
-| Línguas | Japonês | Trilha N5, revisão espaçada, estatísticas, prática paralela e treino de letras e palavras |
+| Línguas | Japonês | Trilhas N5 e N4 (o N4 é liberado ao concluir o N5), com 10 unidades, 20 lições e 10 checkpoints cada; revisão espaçada, estatísticas, prática paralela e treino de letras e palavras. O conteúdo ainda aguarda revisão por pessoa proficiente; N3 a N1 estão planejados |
 | Línguas | Turco | Estante de estudo do nível 1, com livros futuros desativados ("Em breve") e livros divididos em capítulos, status calculado a partir deles, filtro e reinício do progresso por livro e por estante; os capítulos 1 a 7 do livro de alfabeto e o capítulo 1 do livro de números (0 a 9) têm texto real (em revisão), com áudio de voz sintética do navegador em turco e sumário "Neste capítulo"; os exercícios e a prática vêm em breve |
 
 ## Pré-requisitos
