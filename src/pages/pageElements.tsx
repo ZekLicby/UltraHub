@@ -23,6 +23,7 @@ import { ResultPage } from './Japanese/ResultPage/ResultPage'
 import { WordsConfigPage } from './Japanese/WordsConfigPage/WordsConfigPage'
 import { WordsHomePage } from './Japanese/WordsHomePage/WordsHomePage'
 import { ReviewPage } from './Japanese/ReviewPage/ReviewPage'
+import { WritingGamePage } from './Japanese/WritingGamePage/WritingGamePage'
 import { PlaceholderPage } from './PlaceholderPage'
 import { PromptingGamePage } from './Prompting/PromptingGamePage/PromptingGamePage'
 import { PromptingPage } from './Prompting/PromptingPage/PromptingPage'
@@ -62,6 +63,7 @@ export const pageElements: Record<string, ReactElement> = {
   'japanese-words-config': <WordsConfigPage />,
   'japanese-review': <ReviewPage />,
   'japanese-game': <GamePage />,
+  'japanese-writing-game': <WritingGamePage />,
   'japanese-result': <ResultPage />,
   ...Object.fromEntries(
     TURKISH_LEVELS.flatMap((level) =>
