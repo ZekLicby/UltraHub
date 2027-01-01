@@ -53,6 +53,15 @@
 - [Irodori Starter — lição 17, notas de gramática](https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_L17_au.pdf#page=19): referência para `V-ました` e `V-ませんでした` no passado e para o uso contextual do não passado.
 - [Irodori — sumário do nível Starter A1](https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_contents_en.pdf) e [abordagem](https://www.irodori.jpf.go.jp/en/about.html): referências públicas para estruturar objetivos comunicativos e conteúdos cotidianos; A1 não é tratado como equivalente a N5 e o material não é reproduzido.
 
+## Próximas etapas
+
+- Revisar o N5 e o N4 com pessoa proficiente e observar estudantes usando os percursos.
+- Validar as 16 etapas de kana com iniciantes: tamanho, feedback, critério de 80% e transição entre os grupos.
+- Criar o diagnóstico curto de kana na entrada dos níveis posteriores, recomendando só os grupos com baixo desempenho.
+- Avaliar demonstração da ordem dos traços, áudio nativo e feedback de fala e escrita antes de oferecer avaliação automática.
+- Ampliar kanji e palavras em contexto, sem apresentar listas internas como oficiais do JLPT.
+- Definir e revisar os currículos N3, N2 e N1 antes de disponibilizá-los, com conversação, pronúncia e escrita avançando junto com vocabulário e gramática.
+
 ## Validação pendente
 
 As lições são uma primeira edição autoral e passaram por uma revisão editorial interna de alinhamento entre objetivos, conteúdo e checkpoints. Antes de apresentar o curso como conteúdo curricular validado, ainda convém revisar as explicações e exemplos com uma pessoa proficiente em japonês e observar um estudante iniciante usando o percurso. A prática de traçado é livre e não ensina nem verifica ordem dos traços. O JLPT informa habilidades gerais por nível, sem oferecer uma sequência pedagógica oficial a ser copiada.
